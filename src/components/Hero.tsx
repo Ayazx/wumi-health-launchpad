@@ -46,11 +46,6 @@ const Hero = ({ variant = 'trust' }: HeroProps) => {
         <div className="grid grid-cols-1 lg:grid-cols-2 gap-12 items-center">
           {/* Left Column - Content */}
           <div className="order-2 lg:order-1">
-            <div className="mb-6">
-              <div className="inline-flex items-center px-3 py-1 rounded-full bg-wumi-primary/10 text-wumi-primary text-sm font-medium mb-6">
-                ✨ Now in Early Access
-              </div>
-            </div>
             
             <h1 className="text-h1 font-bold text-neutral-900 mb-6 leading-tight">
               {content.headline.split(' ').map((word, index) => {
