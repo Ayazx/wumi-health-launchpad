@@ -1,5 +1,6 @@
 import { Button } from '@/components/ui/button';
 import { ArrowRight, Play } from 'lucide-react';
+import wumiLogoMark from '@/assets/wumi-logo-mark.png';
 
 interface HeroProps {
   variant?: 'trust' | 'urgency' | 'clinician';
@@ -104,16 +105,16 @@ const Hero = ({ variant = 'trust' }: HeroProps) => {
             <div className="relative">
               {/* Main Product Card */}
               <div className="bg-white/60 rounded-2xl shadow-wumi border border-neutral-300/50 p-6 transform rotate-2 hover:rotate-0 transition-transform duration-slow">
-                <div className="flex items-center justify-between mb-4">
-                  <div className="flex items-center space-x-3">
-                    <div className="w-10 h-10 bg-gradient-hero rounded-lg"></div>
-                    <div>
-                      <h3 className="font-semibold text-neutral-900">Wumi Health</h3>
-                      <p className="text-sm text-neutral-500">Practice Dashboard</p>
+                  <div className="flex items-center justify-between mb-4">
+                    <div className="flex items-center space-x-3">
+                      <img src={wumiLogoMark} alt="Wumi Health Logo" className="w-10 h-10" />
+                      <div>
+                        <h3 className="font-semibold text-neutral-900">Wumi Health</h3>
+                        <p className="text-sm text-neutral-500">Practice Dashboard</p>
+                      </div>
                     </div>
+                    <div className="w-3 h-3 bg-wumi-primary rounded-full animate-pulse"></div>
                   </div>
-                  <div className="w-3 h-3 bg-wumi-primary rounded-full animate-pulse"></div>
-                </div>
                 
                 {/* Mock Dashboard Content */}
                 <div className="space-y-4">

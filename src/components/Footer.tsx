@@ -1,4 +1,5 @@
 import { Button } from '@/components/ui/button';
+import wumiLogo from '@/assets/wumi-logo-full.png';
 import { Input } from '@/components/ui/input';
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from '@/components/ui/select';
 import { useState } from 'react';
@@ -78,11 +79,8 @@ const Footer = () => {
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12">
           <div className="grid grid-cols-1 md:grid-cols-4 gap-8">
             {/* Company Info */}
-            <div className="col-span-1 md:col-span-2">
-              <div className="flex items-center space-x-2 mb-4">
-                <div className="w-8 h-8 bg-white/20 rounded-lg"></div>
-                <span className="font-bold text-xl">Wumi Health</span>
-              </div>
+            <div className="md:col-span-2">
+              <img src={wumiLogo} alt="Wumi Health" className="h-8 w-auto mb-4" />
               <p className="text-white/80 mb-4 max-w-md">
                 The all-in-one practice management platform designed specifically for 
                 small and medium healthcare practices.

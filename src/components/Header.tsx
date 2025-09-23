@@ -1,6 +1,7 @@
 import { useState } from 'react';
 import { Button } from '@/components/ui/button';
 import { Menu, X } from 'lucide-react';
+import wumiLogo from '@/assets/wumi-logo-full.png';
 
 const Header = () => {
   const [isMenuOpen, setIsMenuOpen] = useState(false);
@@ -11,9 +12,8 @@ const Header = () => {
         <div className="flex items-center justify-between h-16">
           {/* Logo */}
           <div className="flex-shrink-0">
-            <a href="/" className="flex items-center space-x-2">
-              <div className="w-8 h-8 bg-gradient-hero rounded-lg"></div>
-              <span className="font-bold text-xl text-neutral-900">Wumi Health</span>
+            <a href="/" className="flex items-center">
+              <img src={wumiLogo} alt="Wumi Health" className="h-8 w-auto" />
             </a>
           </div>
 
