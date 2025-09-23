@@ -137,7 +137,7 @@ const Index = () => {
             </p>
           </div>
           
-          <div className="relative h-96 rounded-3xl overflow-hidden bg-white/20 backdrop-blur-sm border border-white/30">
+          <div className="relative w-full aspect-video rounded-3xl overflow-hidden bg-white/20 backdrop-blur-sm border border-white/30 min-h-[500px]">
             <iframe 
               src='https://my.spline.design/aheadpill-xQjiHPmn027EVKhwM56Ghm3Z/' 
               frameBorder='0' 
