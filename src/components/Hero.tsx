@@ -39,9 +39,10 @@ const Hero = ({ variant = 'trust' }: HeroProps) => {
           frameBorder='0' 
           width='100%' 
           height='100%'
+          allow='autoplay; fullscreen'
         />
       </div>
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10 pointer-events-auto">
+      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10 pointer-events-none">
         <div className="grid grid-cols-1 lg:grid-cols-2 gap-12 items-center">
           {/* Left Column - Content */}
           <div className="order-2 lg:order-1">
@@ -72,11 +73,11 @@ const Hero = ({ variant = 'trust' }: HeroProps) => {
             </p>
             
             <div className="flex flex-col sm:flex-row gap-4 mb-12">
-              <Button variant="hero" size="xl" className="group">
+              <Button variant="hero" size="xl" className="group pointer-events-auto">
                 {content.primaryCta}
                 <ArrowRight className="ml-2 h-5 w-5 transition-transform group-hover:translate-x-1" />
               </Button>
-              <Button variant="ghost" size="xl" className="group">
+              <Button variant="ghost" size="xl" className="group pointer-events-auto">
                 <Play className="mr-2 h-5 w-5" />
                 {content.secondaryCta}
               </Button>
