@@ -75,10 +75,11 @@ const About = () => {
       </section>
 
       {/* Mission & Values */}
-      <section className="py-16">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-          <div className="text-center mb-12">
-            <h2 className="text-h2 font-bold text-neutral-900 mb-4">Our Mission</h2>
+      <section className="py-20 bg-gradient-to-br from-neutral-50 to-white relative overflow-hidden">
+        <div className="absolute inset-0 bg-grid-pattern opacity-[0.02]"></div>
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative">
+          <div className="text-center mb-16">
+            <h2 className="text-h2 font-bold text-neutral-900 mb-6">Our Mission</h2>
             <p className="text-lead text-neutral-700 max-w-3xl mx-auto">
               To give small and medium healthcare practices the same powerful tools 
               that large health systems use, without the complexity or cost.
@@ -86,34 +87,34 @@ const About = () => {
           </div>
           
           <div className="grid grid-cols-1 md:grid-cols-3 gap-8">
-            <div className="text-center">
-              <div className="w-16 h-16 bg-wumi-primary/10 rounded-2xl flex items-center justify-center mx-auto mb-4">
-                <div className="w-8 h-8 bg-wumi-primary rounded-lg"></div>
+            <div className="group text-center bg-white rounded-3xl p-8 shadow-lg hover:shadow-2xl hover:-translate-y-2 transition-all duration-300 border border-neutral-100/50">
+              <div className="w-20 h-20 bg-gradient-to-br from-wumi-primary to-wumi-primary/70 rounded-3xl flex items-center justify-center mx-auto mb-6 shadow-lg shadow-wumi-primary/25 group-hover:scale-110 transition-transform duration-300">
+                <div className="w-10 h-10 bg-white rounded-2xl shadow-inner"></div>
               </div>
-              <h3 className="text-h3 font-semibold text-neutral-900 mb-3">Simplicity First</h3>
-              <p className="text-neutral-700">
+              <h3 className="text-h3 font-semibold text-neutral-900 mb-4 group-hover:text-wumi-primary transition-colors">Simplicity First</h3>
+              <p className="text-neutral-700 leading-relaxed">
                 Technology should be intuitive, not overwhelming. We build tools that 
                 make complex workflows simple.
               </p>
             </div>
             
-            <div className="text-center">
-              <div className="w-16 h-16 bg-wumi-secondary/10 rounded-2xl flex items-center justify-center mx-auto mb-4">
-                <div className="w-8 h-8 bg-wumi-secondary rounded-lg"></div>
+            <div className="group text-center bg-white rounded-3xl p-8 shadow-lg hover:shadow-2xl hover:-translate-y-2 transition-all duration-300 border border-neutral-100/50">
+              <div className="w-20 h-20 bg-gradient-to-br from-wumi-secondary to-wumi-secondary/70 rounded-3xl flex items-center justify-center mx-auto mb-6 shadow-lg shadow-wumi-secondary/25 group-hover:scale-110 transition-transform duration-300">
+                <div className="w-10 h-10 bg-white rounded-2xl shadow-inner"></div>
               </div>
-              <h3 className="text-h3 font-semibold text-neutral-900 mb-3">Patient-Centered</h3>
-              <p className="text-neutral-700">
+              <h3 className="text-h3 font-semibold text-neutral-900 mb-4 group-hover:text-wumi-secondary transition-colors">Patient-Centered</h3>
+              <p className="text-neutral-700 leading-relaxed">
                 Every feature we build serves one purpose: helping clinicians provide 
                 better patient care.
               </p>
             </div>
             
-            <div className="text-center">
-              <div className="w-16 h-16 bg-wumi-accent/10 rounded-2xl flex items-center justify-center mx-auto mb-4">
-                <div className="w-8 h-8 bg-wumi-accent rounded-lg"></div>
+            <div className="group text-center bg-white rounded-3xl p-8 shadow-lg hover:shadow-2xl hover:-translate-y-2 transition-all duration-300 border border-neutral-100/50">
+              <div className="w-20 h-20 bg-gradient-to-br from-wumi-accent to-wumi-accent/70 rounded-3xl flex items-center justify-center mx-auto mb-6 shadow-lg shadow-wumi-accent/25 group-hover:scale-110 transition-transform duration-300">
+                <div className="w-10 h-10 bg-white rounded-2xl shadow-inner"></div>
               </div>
-              <h3 className="text-h3 font-semibold text-neutral-900 mb-3">Accessible</h3>
-              <p className="text-neutral-700">
+              <h3 className="text-h3 font-semibold text-neutral-900 mb-4 group-hover:text-wumi-accent transition-colors">Accessible</h3>
+              <p className="text-neutral-700 leading-relaxed">
                 Powerful practice management shouldn't be limited to large health systems. 
                 We make it affordable for everyone.
               </p>

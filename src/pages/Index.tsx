@@ -15,10 +15,11 @@ const Index = () => {
       <Hero variant="trust" />
 
       {/* Value Pillars Section */}
-      <section className="py-16 bg-neutral-100">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-          <div className="text-center mb-12">
-            <h2 className="text-h2 font-bold text-neutral-900 mb-4">
+      <section className="py-20 bg-gradient-to-br from-neutral-50 to-neutral-100/50 relative overflow-hidden">
+        <div className="absolute inset-0 bg-grid-pattern opacity-[0.02]"></div>
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative">
+          <div className="text-center mb-16 animate-fade-in">
+            <h2 className="text-h2 font-bold text-neutral-900 mb-6">
               Why Wumi Health?
             </h2>
             <p className="text-lead text-neutral-700 max-w-3xl mx-auto">
@@ -29,46 +30,46 @@ const Index = () => {
           
           <div className="grid grid-cols-1 md:grid-cols-3 gap-8">
             {/* Save Time */}
-            <div className="bg-white rounded-2xl shadow-wumi p-8 text-center hover:shadow-xl transition-shadow">
-              <div className="w-16 h-16 bg-wumi-primary/10 rounded-2xl flex items-center justify-center mx-auto mb-6">
-                <Clock className="h-8 w-8 text-wumi-primary" />
+            <div className="group bg-white rounded-3xl shadow-wumi p-8 text-center hover:shadow-2xl hover:-translate-y-2 transition-all duration-300 hover:bg-gradient-to-br hover:from-white hover:to-wumi-primary/5 border border-neutral-100/50">
+              <div className="w-20 h-20 bg-gradient-to-br from-wumi-primary to-wumi-primary/70 rounded-3xl flex items-center justify-center mx-auto mb-6 shadow-lg shadow-wumi-primary/25 group-hover:scale-110 transition-transform duration-300">
+                <Clock className="h-10 w-10 text-white" />
               </div>
-              <h3 className="text-h3 font-bold text-neutral-900 mb-4">Save Clinicians' Time</h3>
-              <p className="text-neutral-700 mb-6">
+              <h3 className="text-h3 font-bold text-neutral-900 mb-4 group-hover:text-wumi-primary transition-colors">Save Clinicians' Time</h3>
+              <p className="text-neutral-700 mb-6 leading-relaxed">
                 Our AI scribe and automated workflows save 2+ hours per day on administrative tasks, 
                 letting you focus on patient care instead of paperwork.
               </p>
-              <div className="text-wumi-primary font-semibold text-sm">
+              <div className="inline-flex items-center justify-center bg-wumi-primary/10 text-wumi-primary font-semibold text-sm px-4 py-2 rounded-full">
                 Average time saved: 2.3 hours/day
               </div>
             </div>
 
             {/* Reduce Leakage */}
-            <div className="bg-white rounded-2xl shadow-wumi p-8 text-center hover:shadow-xl transition-shadow">
-              <div className="w-16 h-16 bg-wumi-secondary/10 rounded-2xl flex items-center justify-center mx-auto mb-6">
-                <DollarSign className="h-8 w-8 text-wumi-secondary" />
+            <div className="group bg-white rounded-3xl shadow-wumi p-8 text-center hover:shadow-2xl hover:-translate-y-2 transition-all duration-300 hover:bg-gradient-to-br hover:from-white hover:to-wumi-secondary/5 border border-neutral-100/50">
+              <div className="w-20 h-20 bg-gradient-to-br from-wumi-secondary to-wumi-secondary/70 rounded-3xl flex items-center justify-center mx-auto mb-6 shadow-lg shadow-wumi-secondary/25 group-hover:scale-110 transition-transform duration-300">
+                <DollarSign className="h-10 w-10 text-white" />
               </div>
-              <h3 className="text-h3 font-bold text-neutral-900 mb-4">Reduce Billing Leakage</h3>
-              <p className="text-neutral-700 mb-6">
+              <h3 className="text-h3 font-bold text-neutral-900 mb-4 group-hover:text-wumi-secondary transition-colors">Reduce Billing Leakage</h3>
+              <p className="text-neutral-700 mb-6 leading-relaxed">
                 AI-powered claims scrubbing catches billing errors before submission, recovering 
                 an average of $42K per practice annually.
               </p>
-              <div className="text-wumi-secondary font-semibold text-sm">
+              <div className="inline-flex items-center justify-center bg-wumi-secondary/10 text-wumi-secondary font-semibold text-sm px-4 py-2 rounded-full">
                 95% reduction in billing errors
               </div>
             </div>
 
             {/* Built for SMB */}
-            <div className="bg-white rounded-2xl shadow-wumi p-8 text-center hover:shadow-xl transition-shadow">
-              <div className="w-16 h-16 bg-wumi-accent/10 rounded-2xl flex items-center justify-center mx-auto mb-6">
-                <Stethoscope className="h-8 w-8 text-wumi-accent" />
+            <div className="group bg-white rounded-3xl shadow-wumi p-8 text-center hover:shadow-2xl hover:-translate-y-2 transition-all duration-300 hover:bg-gradient-to-br hover:from-white hover:to-wumi-accent/5 border border-neutral-100/50">
+              <div className="w-20 h-20 bg-gradient-to-br from-wumi-accent to-wumi-accent/70 rounded-3xl flex items-center justify-center mx-auto mb-6 shadow-lg shadow-wumi-accent/25 group-hover:scale-110 transition-transform duration-300">
+                <Stethoscope className="h-10 w-10 text-white" />
               </div>
-              <h3 className="text-h3 font-bold text-neutral-900 mb-4">Built for SMB Clinics</h3>
-              <p className="text-neutral-700 mb-6">
+              <h3 className="text-h3 font-bold text-neutral-900 mb-4 group-hover:text-wumi-accent transition-colors">Built for SMB Clinics</h3>
+              <p className="text-neutral-700 mb-6 leading-relaxed">
                 Simple setup, transparent pricing, and dedicated support designed specifically 
                 for practices with 1-20 providers.
               </p>
-              <div className="text-wumi-accent font-semibold text-sm">
+              <div className="inline-flex items-center justify-center bg-wumi-accent/10 text-wumi-accent font-semibold text-sm px-4 py-2 rounded-full">
                 5-minute setup, no IT required
               </div>
             </div>
@@ -77,10 +78,10 @@ const Index = () => {
       </section>
 
       {/* How It Works Section */}
-      <section className="py-16">
+      <section className="py-20 bg-white relative">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-          <div className="text-center mb-12">
-            <h2 className="text-h2 font-bold text-neutral-900 mb-4">
+          <div className="text-center mb-16">
+            <h2 className="text-h2 font-bold text-neutral-900 mb-6">
               How It Works
             </h2>
             <p className="text-lead text-neutral-700">
@@ -88,35 +89,38 @@ const Index = () => {
             </p>
           </div>
           
-          <div className="grid grid-cols-1 md:grid-cols-3 gap-8">
-            <div className="text-center">
-              <div className="w-20 h-20 bg-gradient-hero rounded-full flex items-center justify-center mx-auto mb-6">
-                <span className="text-2xl font-bold text-white">1</span>
+          <div className="grid grid-cols-1 md:grid-cols-3 gap-12 relative">
+            {/* Connection Lines */}
+            <div className="hidden md:block absolute top-10 left-1/3 right-1/3 h-0.5 bg-gradient-to-r from-wumi-primary/20 via-wumi-secondary/40 to-wumi-accent/20"></div>
+            
+            <div className="text-center relative group">
+              <div className="w-24 h-24 bg-gradient-to-br from-wumi-primary to-wumi-primary/70 rounded-full flex items-center justify-center mx-auto mb-8 shadow-xl shadow-wumi-primary/25 group-hover:scale-110 transition-all duration-300 relative z-10">
+                <span className="text-3xl font-bold text-white">1</span>
               </div>
-              <h3 className="text-h3 font-semibold text-neutral-900 mb-3">Quick Setup</h3>
-              <p className="text-neutral-700">
+              <h3 className="text-h3 font-semibold text-neutral-900 mb-4 group-hover:text-wumi-primary transition-colors">Quick Setup</h3>
+              <p className="text-neutral-700 leading-relaxed">
                 Connect your existing systems with our simple onboarding wizard. 
                 No complex integrations or IT support needed.
               </p>
             </div>
             
-            <div className="text-center">
-              <div className="w-20 h-20 bg-gradient-hero rounded-full flex items-center justify-center mx-auto mb-6">
-                <span className="text-2xl font-bold text-white">2</span>
+            <div className="text-center relative group">
+              <div className="w-24 h-24 bg-gradient-to-br from-wumi-secondary to-wumi-secondary/70 rounded-full flex items-center justify-center mx-auto mb-8 shadow-xl shadow-wumi-secondary/25 group-hover:scale-110 transition-all duration-300 relative z-10">
+                <span className="text-3xl font-bold text-white">2</span>
               </div>
-              <h3 className="text-h3 font-semibold text-neutral-900 mb-3">AI Learns Your Practice</h3>
-              <p className="text-neutral-700">
+              <h3 className="text-h3 font-semibold text-neutral-900 mb-4 group-hover:text-wumi-secondary transition-colors">AI Learns Your Practice</h3>
+              <p className="text-neutral-700 leading-relaxed">
                 Our AI studies your workflow patterns and billing history to provide 
                 personalized recommendations and automations.
               </p>
             </div>
             
-            <div className="text-center">
-              <div className="w-20 h-20 bg-gradient-hero rounded-full flex items-center justify-center mx-auto mb-6">
-                <span className="text-2xl font-bold text-white">3</span>
+            <div className="text-center relative group">
+              <div className="w-24 h-24 bg-gradient-to-br from-wumi-accent to-wumi-accent/70 rounded-full flex items-center justify-center mx-auto mb-8 shadow-xl shadow-wumi-accent/25 group-hover:scale-110 transition-all duration-300 relative z-10">
+                <span className="text-3xl font-bold text-white">3</span>
               </div>
-              <h3 className="text-h3 font-semibold text-neutral-900 mb-3">Start Saving Time & Money</h3>
-              <p className="text-neutral-700">
+              <h3 className="text-h3 font-semibold text-neutral-900 mb-4 group-hover:text-wumi-accent transition-colors">Start Saving Time & Money</h3>
+              <p className="text-neutral-700 leading-relaxed">
                 Immediately begin benefiting from automated documentation, 
                 error-free billing, and streamlined workflows.
               </p>
@@ -148,10 +152,11 @@ const Index = () => {
       </section>
 
       {/* Product Carousel */}
-      <section className="py-16 bg-neutral-100">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-          <div className="text-center mb-12">
-            <h2 className="text-h2 font-bold text-neutral-900 mb-4">
+      <section className="py-20 bg-gradient-to-br from-neutral-100 to-neutral-50 relative overflow-hidden">
+        <div className="absolute inset-0 bg-grid-pattern opacity-[0.02]"></div>
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative">
+          <div className="text-center mb-16">
+            <h2 className="text-h2 font-bold text-neutral-900 mb-6">
               See Wumi Health in Action
             </h2>
             <p className="text-lead text-neutral-700">
@@ -160,31 +165,52 @@ const Index = () => {
           </div>
           
           <div className="grid grid-cols-1 md:grid-cols-3 gap-8">
-            <div className="bg-white rounded-2xl shadow-wumi overflow-hidden">
-              <div className="h-64 bg-gradient-hero"></div>
-              <div className="p-6">
-                <h3 className="font-semibold text-neutral-900 mb-2">AI Scribe Dashboard</h3>
-                <p className="text-sm text-neutral-700">
+            <div className="group bg-white rounded-3xl shadow-xl overflow-hidden hover:shadow-2xl hover:-translate-y-2 transition-all duration-500 border border-neutral-100/50">
+              <div className="h-72 bg-gradient-hero relative overflow-hidden">
+                <div className="absolute inset-0 bg-white/10 opacity-0 group-hover:opacity-100 transition-opacity duration-300"></div>
+                <div className="absolute bottom-4 left-4 right-4">
+                  <div className="bg-white/20 backdrop-blur-sm rounded-lg p-3 text-white text-xs font-medium">
+                    Live AI Documentation
+                  </div>
+                </div>
+              </div>
+              <div className="p-8">
+                <h3 className="font-bold text-neutral-900 mb-3 text-xl group-hover:text-wumi-primary transition-colors">AI Scribe Dashboard</h3>
+                <p className="text-neutral-700 leading-relaxed">
                   Real-time documentation as you speak with patients
                 </p>
               </div>
             </div>
             
-            <div className="bg-white rounded-2xl shadow-wumi overflow-hidden">
-              <div className="h-64 bg-gradient-flow"></div>
-              <div className="p-6">
-                <h3 className="font-semibold text-neutral-900 mb-2">Claims Scrubber</h3>
-                <p className="text-sm text-neutral-700">
+            <div className="group bg-white rounded-3xl shadow-xl overflow-hidden hover:shadow-2xl hover:-translate-y-2 transition-all duration-500 border border-neutral-100/50">
+              <div className="h-72 bg-gradient-flow relative overflow-hidden">
+                <div className="absolute inset-0 bg-white/10 opacity-0 group-hover:opacity-100 transition-opacity duration-300"></div>
+                <div className="absolute bottom-4 left-4 right-4">
+                  <div className="bg-white/20 backdrop-blur-sm rounded-lg p-3 text-white text-xs font-medium">
+                    Error Detection Active
+                  </div>
+                </div>
+              </div>
+              <div className="p-8">
+                <h3 className="font-bold text-neutral-900 mb-3 text-xl group-hover:text-wumi-secondary transition-colors">Claims Scrubber</h3>
+                <p className="text-neutral-700 leading-relaxed">
                   AI-powered error detection before claim submission
                 </p>
               </div>
             </div>
             
-            <div className="bg-white rounded-2xl shadow-wumi overflow-hidden">
-              <div className="h-64 bg-wumi-accent/20"></div>
-              <div className="p-6">
-                <h3 className="font-semibold text-neutral-900 mb-2">Revenue Analytics</h3>
-                <p className="text-sm text-neutral-700">
+            <div className="group bg-white rounded-3xl shadow-xl overflow-hidden hover:shadow-2xl hover:-translate-y-2 transition-all duration-500 border border-neutral-100/50">
+              <div className="h-72 bg-gradient-to-br from-wumi-accent/30 to-wumi-accent/10 relative overflow-hidden">
+                <div className="absolute inset-0 bg-wumi-accent/10 opacity-0 group-hover:opacity-100 transition-opacity duration-300"></div>
+                <div className="absolute bottom-4 left-4 right-4">
+                  <div className="bg-white/90 backdrop-blur-sm rounded-lg p-3 text-wumi-accent text-xs font-medium">
+                    Revenue Insights
+                  </div>
+                </div>
+              </div>
+              <div className="p-8">
+                <h3 className="font-bold text-neutral-900 mb-3 text-xl group-hover:text-wumi-accent transition-colors">Revenue Analytics</h3>
+                <p className="text-neutral-700 leading-relaxed">
                   Track performance and identify revenue opportunities
                 </p>
               </div>
@@ -266,49 +292,51 @@ const Index = () => {
       </section>
 
       {/* Testimonials */}
-      <section className="py-16">
+      <section className="py-20 bg-white relative">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-          <div className="text-center mb-12">
-            <h2 className="text-h2 font-bold text-neutral-900 mb-4">
+          <div className="text-center mb-16">
+            <h2 className="text-h2 font-bold text-neutral-900 mb-6">
               What Doctors Are Saying
             </h2>
           </div>
           
           <div className="grid grid-cols-1 md:grid-cols-2 gap-8">
-            <div className="bg-white rounded-2xl shadow-wumi p-8">
-              <div className="flex items-center mb-6">
+            <div className="group bg-white rounded-3xl shadow-xl p-10 hover:shadow-2xl hover:-translate-y-1 transition-all duration-300 border border-neutral-100/50 relative overflow-hidden">
+              <div className="absolute top-0 left-0 w-full h-1 bg-gradient-to-r from-wumi-primary to-wumi-secondary"></div>
+              <div className="flex items-center mb-8">
                 {[1,2,3,4,5].map((star) => (
-                  <Star key={star} className="h-5 w-5 text-wumi-accent fill-current" />
+                  <Star key={star} className="h-6 w-6 text-wumi-accent fill-current mr-1" />
                 ))}
               </div>
-              <blockquote className="text-neutral-700 mb-6">
+              <blockquote className="text-neutral-700 mb-8 text-lg leading-relaxed font-medium">
                 "Wumi Health saved our practice. We were drowning in billing errors and admin work. 
                 Now our claims success rate is 98% and I'm spending 3 more hours per day with patients."
               </blockquote>
-              <div className="flex items-center space-x-3">
-                <div className="w-12 h-12 bg-gradient-hero rounded-full"></div>
+              <div className="flex items-center space-x-4">
+                <div className="w-16 h-16 bg-gradient-hero rounded-full shadow-lg shadow-wumi-primary/25"></div>
                 <div>
-                  <div className="font-semibold text-neutral-900">Dr. Sarah Martinez</div>
-                  <div className="text-sm text-neutral-600">Family Medicine, Phoenix</div>
+                  <div className="font-bold text-neutral-900 text-lg">Dr. Sarah Martinez</div>
+                  <div className="text-neutral-600">Family Medicine, Phoenix</div>
                 </div>
               </div>
             </div>
             
-            <div className="bg-white rounded-2xl shadow-wumi p-8">
-              <div className="flex items-center mb-6">
+            <div className="group bg-white rounded-3xl shadow-xl p-10 hover:shadow-2xl hover:-translate-y-1 transition-all duration-300 border border-neutral-100/50 relative overflow-hidden">
+              <div className="absolute top-0 left-0 w-full h-1 bg-gradient-to-r from-wumi-secondary to-wumi-accent"></div>
+              <div className="flex items-center mb-8">
                 {[1,2,3,4,5].map((star) => (
-                  <Star key={star} className="h-5 w-5 text-wumi-accent fill-current" />
+                  <Star key={star} className="h-6 w-6 text-wumi-accent fill-current mr-1" />
                 ))}
               </div>
-              <blockquote className="text-neutral-700 mb-6">
+              <blockquote className="text-neutral-700 mb-8 text-lg leading-relaxed font-medium">
                 "The AI scribe is incredible. It listens to my patient conversations and creates 
                 perfect documentation. I finish my notes as soon as the patient leaves."
               </blockquote>
-              <div className="flex items-center space-x-3">
-                <div className="w-12 h-12 bg-gradient-flow rounded-full"></div>
+              <div className="flex items-center space-x-4">
+                <div className="w-16 h-16 bg-gradient-flow rounded-full shadow-lg shadow-wumi-secondary/25"></div>
                 <div>
-                  <div className="font-semibold text-neutral-900">Dr. Michael Chen</div>
-                  <div className="text-sm text-neutral-600">Internal Medicine, Seattle</div>
+                  <div className="font-bold text-neutral-900 text-lg">Dr. Michael Chen</div>
+                  <div className="text-neutral-600">Internal Medicine, Seattle</div>
                 </div>
               </div>
             </div>

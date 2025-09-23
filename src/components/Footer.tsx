@@ -30,33 +30,36 @@ const Footer = () => {
   };
 
   return (
-    <footer className="bg-gradient-to-br from-wumi-secondary to-wumi-secondary/90 text-white">
+    <footer className="bg-gradient-to-br from-wumi-secondary via-wumi-secondary/95 to-wumi-secondary/90 text-white relative overflow-hidden">
+      <div className="absolute inset-0 bg-gradient-to-t from-black/20 to-transparent"></div>
+      <div className="absolute top-0 left-0 right-0 h-px bg-gradient-to-r from-transparent via-white/20 to-transparent"></div>
+      
       {/* Main CTA Section */}
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-16">
-        <div className="text-center mb-12">
-          <h2 className="text-h2 font-bold mb-4">
+      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-20 relative">
+        <div className="text-center mb-16">
+          <h2 className="text-h2 font-bold mb-6">
             Ready to transform your<br />
             clinic's operations?
           </h2>
-          <p className="text-lead text-white/90 mb-8 max-w-2xl mx-auto">
+          <p className="text-lead text-white/90 mb-8 max-w-2xl mx-auto leading-relaxed">
             Join hundreds of clinics already using Wumi Health to save time, reduce billing leakage, 
             and focus on what matters most—patient care.
           </p>
         </div>
 
         {/* Waitlist Form */}
-        <form onSubmit={handleWaitlistSubmit} className="max-w-md mx-auto mb-16">
-          <div className="space-y-4">
+        <form onSubmit={handleWaitlistSubmit} className="max-w-md mx-auto mb-20">
+          <div className="space-y-6">
             <Input
               type="email"
               placeholder="Enter your email"
               value={email}
               onChange={(e) => setEmail(e.target.value)}
               required
-              className="bg-white/10 border-white/20 text-white placeholder:text-white/70"
+              className="bg-white/10 border-white/30 text-white placeholder:text-white/70 backdrop-blur-sm rounded-xl h-14 text-lg shadow-lg shadow-black/10"
             />
             <Select value={role} onValueChange={setRole} required>
-              <SelectTrigger className="bg-white/10 border-white/20 text-white">
+              <SelectTrigger className="bg-white/10 border-white/30 text-white backdrop-blur-sm rounded-xl h-14 text-lg shadow-lg shadow-black/10">
                 <SelectValue placeholder="Select your role" />
               </SelectTrigger>
               <SelectContent>
@@ -67,7 +70,7 @@ const Footer = () => {
                 <SelectItem value="other">Other</SelectItem>
               </SelectContent>
             </Select>
-            <Button type="submit" variant="hero-outline" size="lg" className="w-full">
+            <Button type="submit" variant="hero-outline" size="lg" className="w-full h-14 text-lg font-semibold shadow-xl shadow-black/20 hover:shadow-2xl hover:shadow-black/30 transition-all duration-300">
               Join the Waitlist
             </Button>
           </div>
