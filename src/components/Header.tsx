@@ -13,16 +13,16 @@ const Header = () => {
           {/* Logo */}
           <div className="flex-shrink-0">
             <a href="/" className="flex items-center">
-              <img src={wumiLogo} alt="Wumi Health" className="h-10 w-auto" />
+              <img src={wumiLogo} alt="Wumi Health" className="h-12 w-auto" />
             </a>
           </div>
 
           {/* Desktop Navigation */}
           <nav className="hidden md:flex items-center space-x-8">
-            <a href="/" className="text-neutral-700 hover:text-wumi-primary transition-colors">Home</a>
-            <a href="/about" className="text-neutral-700 hover:text-wumi-primary transition-colors">About</a>
-            <a href="/blog" className="text-neutral-700 hover:text-wumi-primary transition-colors">Blog</a>
-            <a href="/contact" className="text-neutral-700 hover:text-wumi-primary transition-colors">Contact</a>
+            <a href="/" className="text-neutral-700 hover:text-wumi-primary transition-colors font-semibold">Home</a>
+            <a href="/about" className="text-neutral-700 hover:text-wumi-primary transition-colors font-semibold">About</a>
+            <a href="/blog" className="text-neutral-700 hover:text-wumi-primary transition-colors font-semibold">Blog</a>
+            <a href="/contact" className="text-neutral-700 hover:text-wumi-primary transition-colors font-semibold">Contact</a>
           </nav>
 
           {/* Desktop CTA */}
@@ -51,10 +51,10 @@ const Header = () => {
         {isMenuOpen && (
           <div className="md:hidden">
             <div className="px-2 pt-2 pb-3 space-y-1 sm:px-3 bg-white border-t border-neutral-300">
-              <a href="/" className="block px-3 py-2 text-neutral-700 hover:text-wumi-primary">Home</a>
-              <a href="/about" className="block px-3 py-2 text-neutral-700 hover:text-wumi-primary">About</a>
-              <a href="/blog" className="block px-3 py-2 text-neutral-700 hover:text-wumi-primary">Blog</a>
-              <a href="/contact" className="block px-3 py-2 text-neutral-700 hover:text-wumi-primary">Contact</a>
+              <a href="/" className="block px-3 py-2 text-neutral-700 hover:text-wumi-primary font-semibold">Home</a>
+              <a href="/about" className="block px-3 py-2 text-neutral-700 hover:text-wumi-primary font-semibold">About</a>
+              <a href="/blog" className="block px-3 py-2 text-neutral-700 hover:text-wumi-primary font-semibold">Blog</a>
+              <a href="/contact" className="block px-3 py-2 text-neutral-700 hover:text-wumi-primary font-semibold">Contact</a>
               <div className="pt-4 space-y-2">
                 <Button variant="ghost" size="sm" className="w-full">
                   Sign In
