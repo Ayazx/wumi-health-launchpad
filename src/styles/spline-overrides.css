@@ -1,0 +1,22 @@
+/* Hide Spline watermarks and branding */
+iframe[src*="spline.design"] {
+  position: relative;
+}
+
+/* Hide "Built with Spline" watermark */
+iframe[src*="spline.design"] + * {
+  position: absolute;
+  bottom: 0;
+  right: 0;
+  background: transparent;
+  pointer-events: none;
+}
+
+/* Additional watermark hiding */
+.spline-watermark,
+[class*="spline"] [class*="watermark"],
+[class*="built-with"] {
+  display: none !important;
+  opacity: 0 !important;
+  visibility: hidden !important;
+}

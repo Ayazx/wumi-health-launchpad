@@ -1,6 +1,7 @@
 import { Button } from '@/components/ui/button';
 import { ArrowRight, Play } from 'lucide-react';
 import wumiLogoMark from '@/assets/wumi-logo-mark.png';
+import '../styles/spline-overrides.css';
 
 interface HeroProps {
   variant?: 'trust' | 'urgency' | 'clinician';
@@ -40,7 +41,26 @@ const Hero = ({ variant = 'trust' }: HeroProps) => {
           width='100%' 
           height='100%'
           allow='autoplay; fullscreen'
+          style={{ pointerEvents: 'none' }}
         />
+        {/* Hide Spline watermark */}
+        <style dangerouslySetInnerHTML={{
+          __html: `
+            iframe[src*="spline.design"] {
+              position: relative;
+            }
+            iframe[src*="spline.design"]::after {
+              content: '';
+              position: absolute;
+              bottom: 0;
+              right: 0;
+              width: 120px;
+              height: 40px;
+              background: white;
+              z-index: 1000;
+            }
+          `
+        }} />
       </div>
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10 pointer-events-none">
         <div className="grid grid-cols-1 lg:grid-cols-2 gap-12 items-center">

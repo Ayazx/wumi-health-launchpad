@@ -5,6 +5,7 @@ import { Button } from '@/components/ui/button';
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/components/ui/card';
 import { Badge } from '@/components/ui/badge';
 import { ArrowRight, CheckCircle, Clock, DollarSign, Stethoscope, Brain, FileText, BarChart, Users, Star, Quote } from 'lucide-react';
+import '../styles/spline-overrides.css';
 
 const Index = () => {
   return (
@@ -147,7 +148,10 @@ const Index = () => {
             width='100%' 
             height='100%'
             className="absolute inset-0"
+            style={{ pointerEvents: 'auto' }}
           />
+          {/* Hide Spline watermark */}
+          <div className="absolute bottom-4 right-4 w-32 h-10 bg-gradient-to-br from-wumi-primary/5 to-wumi-secondary/5 backdrop-blur-sm z-10"></div>
         </div>
       </section>
 

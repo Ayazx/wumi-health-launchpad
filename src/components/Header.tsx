@@ -1,13 +1,57 @@
-import { useState } from 'react';
+import { useState, useEffect } from 'react';
 import { Button } from '@/components/ui/button';
 import { Menu, X } from 'lucide-react';
 import wumiLogo from '@/assets/wumi-logo-header.png';
 
 const Header = () => {
   const [isMenuOpen, setIsMenuOpen] = useState(false);
+  const [isVisible, setIsVisible] = useState(true);
+  const [lastScrollY, setLastScrollY] = useState(0);
+
+  useEffect(() => {
+    let timeoutId: NodeJS.Timeout;
+    
+    const handleScroll = () => {
+      const currentScrollY = window.scrollY;
+      const scrollDifference = Math.abs(currentScrollY - lastScrollY);
+      
+      // Clear existing timeout
+      clearTimeout(timeoutId);
+      
+      // Show header immediately when scrolling up or at top
+      if (currentScrollY < lastScrollY || currentScrollY < 100) {
+        setIsVisible(true);
+      } else if (currentScrollY > lastScrollY && scrollDifference > 10) {
+        // Hide header when scrolling down with significant movement
+        setIsVisible(false);
+      }
+      
+      // Show header briefly after scroll stops
+      timeoutId = setTimeout(() => {
+        if (currentScrollY > 100) {
+          setIsVisible(true);
+          // Hide again after 2 seconds if user continues scrolling
+          setTimeout(() => {
+            if (window.scrollY > currentScrollY + 50) {
+              setIsVisible(false);
+            }
+          }, 2000);
+        }
+      }, 150);
+      
+      setLastScrollY(currentScrollY);
+    };
+
+    window.addEventListener('scroll', handleScroll, { passive: true });
+    
+    return () => {
+      window.removeEventListener('scroll', handleScroll);
+      clearTimeout(timeoutId);
+    };
+  }, [lastScrollY]);
 
   return (
-    <header className="fixed top-0 left-0 right-0 z-[9999] bg-white/40 backdrop-blur-xl border-b border-white/30 shadow-lg shadow-black/5 will-change-transform transform-gpu">
+    <header className={`fixed top-0 left-0 right-0 z-[9999] bg-white/40 backdrop-blur-xl border-b border-white/30 will-change-transform transform-gpu transition-transform duration-300 ease-in-out ${isVisible ? 'translate-y-0' : '-translate-y-full'}`}>
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <div className="flex items-center justify-between h-20">
           {/* Logo */}
