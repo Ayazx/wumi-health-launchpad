@@ -13,7 +13,7 @@ const Header = () => {
           {/* Logo */}
           <div className="flex-shrink-0">
             <a href="/" className="flex items-center">
-              <img src={wumiLogo} alt="Wumi Health" className="h-15 w-auto" />
+              <img src={wumiLogo} alt="Wumi Health" className="h-13 w-auto" />
             </a>
           </div>
 
