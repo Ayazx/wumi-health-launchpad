@@ -63,11 +63,11 @@ const Hero = ({ variant = 'trust' }: HeroProps) => {
         }} />
       </div>
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10 pointer-events-none">
-        <div className="grid grid-cols-1 lg:grid-cols-2 gap-12 items-center">
+        <div className="grid grid-cols-1 lg:grid-cols-2 gap-12 items-start lg:items-center">
           {/* Left Column - Content */}
-          <div className="order-2 lg:order-1">
+          <div className="order-2 lg:order-1 lg:pt-8">
             
-            <h1 className="text-h1 font-bold text-neutral-900 mb-6 leading-tight">
+            <h1 className="text-h1 font-bold text-neutral-900 mb-8 leading-tight">
               {content.headline.split(' ').map((word, index) => {
                 // Highlight key words
                 const keyWords = ['trusted', '$50K+', '2+', 'hours'];
