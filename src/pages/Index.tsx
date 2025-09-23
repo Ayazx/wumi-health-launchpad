@@ -10,7 +10,7 @@ const Index = () => {
   return (
     <div className="min-h-screen bg-white relative">
       {/* Animated Background */}
-      <div className="fixed inset-0 z-0 opacity-20">
+      <div className="fixed inset-0 z-0 opacity-50">
         <iframe 
           src='https://my.spline.design/animatedholographicbrain-XnEODPs1mgHMorho8PNVNCMU/' 
           frameBorder='0' 
