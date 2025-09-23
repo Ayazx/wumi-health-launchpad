@@ -157,6 +157,17 @@ const Hero = ({ variant = 'trust' }: HeroProps) => {
             </div>
           </div>
         </div>
+        
+        {/* 3D Animation */}
+        <div className="absolute top-1/2 left-1/2 transform -translate-x-1/2 -translate-y-1/2 w-96 h-96 opacity-30 pointer-events-none z-0">
+          <iframe 
+            src='https://my.spline.design/aheadpill-xQjiHPmn027EVKhwM56Ghm3Z/' 
+            frameBorder='0' 
+            width='100%' 
+            height='100%'
+            className="rounded-lg"
+          />
+        </div>
       </div>
     </section>
   );
