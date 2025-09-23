@@ -34,24 +34,7 @@ const Hero = ({ variant = 'trust' }: HeroProps) => {
   return (
     <section className="pt-20 pb-16 bg-white relative overflow-hidden">
       {/* Interactive Spline Brain Background */}
-      <div 
-        className="absolute inset-0 z-0 opacity-90"
-        onMouseMove={(e) => {
-          const iframe = e.currentTarget.querySelector('iframe');
-          if (iframe && iframe.contentWindow) {
-            const rect = e.currentTarget.getBoundingClientRect();
-            const x = ((e.clientX - rect.left) / rect.width) * 2 - 1;
-            const y = -(((e.clientY - rect.top) / rect.height) * 2 - 1);
-            
-            // Send mouse coordinates to Spline
-            iframe.contentWindow.postMessage({
-              type: 'mouseMove',
-              x: x,
-              y: y
-            }, '*');
-          }
-        }}
-      >
+      <div className="absolute inset-0 z-0 opacity-90">
         <iframe 
           src='https://my.spline.design/animatedholographicbrain-XnEODPs1mgHMorho8PNVNCMU/' 
           frameBorder='0' 
