@@ -43,7 +43,6 @@ const Hero = ({ variant = 'trust' }: HeroProps) => {
           allow='autoplay; fullscreen'
           style={{ pointerEvents: 'auto' }}
         />
-        {/* Hide Spline watermark */}
         <style dangerouslySetInnerHTML={{
           __html: `
             iframe[src*="spline.design"] {
@@ -54,10 +53,21 @@ const Hero = ({ variant = 'trust' }: HeroProps) => {
               position: absolute;
               bottom: 0;
               right: 0;
-              width: 120px;
-              height: 40px;
+              width: 150px;
+              height: 50px;
               background: white;
               z-index: 1000;
+              pointer-events: none;
+            }
+            /* Additional hiding methods */
+            iframe[src*="spline.design"] + div,
+            iframe[src*="spline.design"] ~ div[style*="position: absolute"],
+            iframe[src*="spline.design"] ~ div[style*="bottom"],
+            div[style*="spline"],
+            a[href*="spline.design"] {
+              display: none !important;
+              visibility: hidden !important;
+              opacity: 0 !important;
             }
           `
         }} />
