@@ -77,7 +77,7 @@ const Hero = ({ variant = 'trust' }: HeroProps) => {
                 {content.primaryCta}
                 <ArrowRight className="ml-2 h-5 w-5 transition-transform group-hover:translate-x-1" />
               </Button>
-              <Button variant="ghost" size="xl" className="group pointer-events-auto bg-wumi-primary text-white hover:bg-wumi-primary/90 shadow-wumi">
+              <Button variant="ghost" size="xl" className="group pointer-events-auto text-neutral-900 hover:bg-wumi-primary hover:text-white transition-all">
                 <Play className="mr-2 h-5 w-5" />
                 {content.secondaryCta}
               </Button>
