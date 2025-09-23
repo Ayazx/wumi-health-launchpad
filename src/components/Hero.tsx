@@ -119,7 +119,7 @@ const Hero = ({ variant = 'trust' }: HeroProps) => {
           <div className="order-1 lg:order-2">
             <div className="relative">
               {/* Main Product Card */}
-              <div className="bg-white/25 backdrop-blur-xl rounded-2xl shadow-wumi border border-white/40 p-6">
+              <div className="bg-white/25 backdrop-blur-lg rounded-2xl shadow-wumi border border-white/40 p-6">
                   <div className="flex items-center justify-between mb-4">
                     <div className="flex items-center space-x-3">
                       <img src={wumiLogoMark} alt="Wumi Health Logo" className="w-10 h-10" />
