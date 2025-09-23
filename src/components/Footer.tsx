@@ -1,5 +1,5 @@
 import { Button } from '@/components/ui/button';
-import wumiLogo from '@/assets/wumi-logo-full.png';
+import wumiLogo from '@/assets/wumi-logo-header.png';
 import { Input } from '@/components/ui/input';
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from '@/components/ui/select';
 import { useState } from 'react';

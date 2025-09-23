@@ -1,7 +1,7 @@
 import { useState } from 'react';
 import { Button } from '@/components/ui/button';
 import { Menu, X } from 'lucide-react';
-import wumiLogo from '@/assets/wumi-logo-full.png';
+import wumiLogo from '@/assets/wumi-logo-header.png';
 
 const Header = () => {
   const [isMenuOpen, setIsMenuOpen] = useState(false);
