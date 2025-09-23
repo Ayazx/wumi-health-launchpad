@@ -99,7 +99,7 @@ const Hero = ({ variant = 'trust' }: HeroProps) => {
           <div className="order-1 lg:order-2">
             <div className="relative">
               {/* Main Product Card */}
-              <div className="bg-white/60 rounded-2xl shadow-wumi border border-neutral-300/50 p-6 transform rotate-2 hover:rotate-0 transition-transform duration-slow">
+              <div className="bg-white/80 backdrop-blur-xl rounded-2xl shadow-wumi border border-white/40 p-6 transform rotate-2 hover:rotate-0 transition-transform duration-slow">
                   <div className="flex items-center justify-between mb-4">
                     <div className="flex items-center space-x-3">
                       <img src={wumiLogoMark} alt="Wumi Health Logo" className="w-10 h-10" />
@@ -119,7 +119,7 @@ const Hero = ({ variant = 'trust' }: HeroProps) => {
                       <div className="text-xs text-neutral-500">Revenue Today</div>
                     </div>
                     <div className="bg-neutral-100 rounded-lg p-3">
-                      <div className="text-lg font-bold text-wumi-accent">47</div>
+                      <div className="text-lg font-bold text-red-600">47</div>
                       <div className="text-xs text-neutral-500">Patients Seen</div>
                     </div>
                     <div className="bg-neutral-100 rounded-lg p-3">
@@ -144,7 +144,7 @@ const Hero = ({ variant = 'trust' }: HeroProps) => {
                   </div>
                   <div className="flex items-center justify-between py-2 border-b border-neutral-200">
                     <span className="text-sm">Claims Review</span>
-                    <span className="text-xs bg-wumi-accent/10 text-wumi-accent px-2 py-1 rounded">2 Flagged</span>
+                    <span className="text-xs bg-red-50 text-red-600 px-2 py-1 rounded">2 Flagged</span>
                   </div>
                 </div>
               </div>
