@@ -125,6 +125,30 @@ const Index = () => {
         </div>
       </section>
 
+      {/* Interactive 3D Section */}
+      <section className="py-16 bg-gradient-to-br from-wumi-primary/5 to-wumi-secondary/5 relative overflow-hidden">
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+          <div className="text-center mb-8">
+            <h2 className="text-h2 font-bold text-neutral-900 mb-4">
+              Experience the Future of Healthcare
+            </h2>
+            <p className="text-lead text-neutral-700">
+              Interact with our 3D visualization to see how AI transforms clinical workflows
+            </p>
+          </div>
+          
+          <div className="relative h-96 rounded-3xl overflow-hidden bg-white/20 backdrop-blur-sm border border-white/30">
+            <iframe 
+              src='https://my.spline.design/aheadpill-xQjiHPmn027EVKhwM56Ghm3Z/' 
+              frameBorder='0' 
+              width='100%' 
+              height='100%'
+              className="rounded-3xl"
+            />
+          </div>
+        </div>
+      </section>
+
       {/* Product Carousel */}
       <section className="py-16 bg-neutral-100">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
