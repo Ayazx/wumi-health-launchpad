@@ -8,21 +8,8 @@ import { ArrowRight, CheckCircle, Clock, DollarSign, Stethoscope, Brain, FileTex
 
 const Index = () => {
   return (
-    <div className="min-h-screen bg-white relative">
-      {/* Animated Background */}
-      <div className="fixed inset-0 z-0 opacity-50">
-        <iframe 
-          src='https://my.spline.design/animatedholographicbrain-XnEODPs1mgHMorho8PNVNCMU/' 
-          frameBorder='0' 
-          width='100%' 
-          height='100%'
-          className="pointer-events-none"
-        />
-      </div>
-      
-      {/* Main Content */}
-      <div className="relative z-10">
-        <Header />
+    <div className="min-h-screen bg-white">
+      <Header />
       
       {/* Hero Section */}
       <Hero variant="trust" />
@@ -308,7 +295,6 @@ const Index = () => {
       </section>
 
         <Footer />
-      </div>
     </div>
   );
 };

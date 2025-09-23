@@ -30,8 +30,18 @@ const Hero = ({ variant = 'trust' }: HeroProps) => {
   const content = heroContent[variant];
 
   return (
-    <section className="pt-20 pb-16 bg-white">
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+    <section className="pt-20 pb-16 bg-white relative overflow-hidden">
+      {/* Animated Brain Background */}
+      <div className="absolute inset-0 z-0 opacity-20">
+        <iframe 
+          src='https://my.spline.design/animatedholographicbrain-XnEODPs1mgHMorho8PNVNCMU/' 
+          frameBorder='0' 
+          width='100%' 
+          height='100%'
+          className="pointer-events-none"
+        />
+      </div>
+      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
         <div className="grid grid-cols-1 lg:grid-cols-2 gap-12 items-center">
           {/* Left Column - Content */}
           <div className="order-2 lg:order-1">
