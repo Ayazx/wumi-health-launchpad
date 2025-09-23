@@ -32,7 +32,7 @@ const Hero = ({ variant = 'trust' }: HeroProps) => {
   return (
     <section className="pt-20 pb-16 bg-white relative overflow-hidden">
       {/* Animated Brain Background */}
-      <div className="absolute inset-0 z-0 opacity-20">
+      <div className="absolute inset-0 z-0 opacity-80">
         <iframe 
           src='https://my.spline.design/animatedholographicbrain-XnEODPs1mgHMorho8PNVNCMU/' 
           frameBorder='0' 
