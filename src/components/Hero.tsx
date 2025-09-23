@@ -1,0 +1,157 @@
+import { Button } from '@/components/ui/button';
+import { ArrowRight, Play } from 'lucide-react';
+
+interface HeroProps {
+  variant?: 'trust' | 'urgency' | 'clinician';
+}
+
+const Hero = ({ variant = 'trust' }: HeroProps) => {
+  const heroContent = {
+    trust: {
+      headline: "The practice management platform trusted by hundreds of clinics",
+      subheadline: "Stop losing revenue to billing errors and administrative overhead. Wumi Health streamlines your entire practice workflow so you can focus on patient care.",
+      primaryCta: "Join the Waitlist",
+      secondaryCta: "See Product Demo"
+    },
+    urgency: {
+      headline: "Stop losing $50K+ annually to billing leakage and inefficiencies", 
+      subheadline: "Small clinics lose an average of 3-5% of potential revenue to preventable billing errors. Wumi Health's AI-powered platform identifies and fixes these issues before they cost you money.",
+      primaryCta: "Join the Waitlist", 
+      secondaryCta: "Calculate Your Losses"
+    },
+    clinician: {
+      headline: "Spend 2+ hours less per day on administrative tasks",
+      subheadline: "I built Wumi Health because I was spending more time on paperwork than with patients. Our AI scribe and automated workflows give you your time back.",
+      primaryCta: "Join the Waitlist",
+      secondaryCta: "Meet the Founder"
+    }
+  };
+
+  const content = heroContent[variant];
+
+  return (
+    <section className="pt-20 pb-16 bg-white">
+      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div className="grid grid-cols-1 lg:grid-cols-2 gap-12 items-center">
+          {/* Left Column - Content */}
+          <div className="order-2 lg:order-1">
+            <div className="mb-6">
+              <div className="inline-flex items-center px-3 py-1 rounded-full bg-wumi-primary/10 text-wumi-primary text-sm font-medium mb-6">
+                ✨ Now in Early Access
+              </div>
+            </div>
+            
+            <h1 className="text-h1 font-bold text-neutral-900 mb-6 leading-tight">
+              {content.headline.split(' ').map((word, index) => {
+                // Highlight key words
+                const keyWords = ['trusted', '$50K+', '2+', 'hours'];
+                const isKeyWord = keyWords.some(key => word.includes(key));
+                return (
+                  <span 
+                    key={index} 
+                    className={isKeyWord ? 'text-wumi-primary' : ''}
+                  >
+                    {word}{' '}
+                  </span>
+                );
+              })}
+            </h1>
+            
+            <p className="text-lead text-neutral-700 mb-8 max-w-lg">
+              {content.subheadline}
+            </p>
+            
+            <div className="flex flex-col sm:flex-row gap-4 mb-12">
+              <Button variant="hero" size="xl" className="group">
+                {content.primaryCta}
+                <ArrowRight className="ml-2 h-5 w-5 transition-transform group-hover:translate-x-1" />
+              </Button>
+              <Button variant="ghost" size="xl" className="group">
+                <Play className="mr-2 h-5 w-5" />
+                {content.secondaryCta}
+              </Button>
+            </div>
+
+            {/* Trust Indicators */}
+            <div className="flex items-center space-x-8 text-sm text-neutral-500">
+              <div className="flex items-center space-x-2">
+                <div className="w-2 h-2 bg-wumi-primary rounded-full"></div>
+                <span>HIPAA Compliant</span>
+              </div>
+              <div className="flex items-center space-x-2">
+                <div className="w-2 h-2 bg-wumi-primary rounded-full"></div>
+                <span>SOC 2 Certified</span>
+              </div>
+              <div className="flex items-center space-x-2">
+                <div className="w-2 h-2 bg-wumi-primary rounded-full"></div>
+                <span>24/7 Support</span>
+              </div>
+            </div>
+          </div>
+
+          {/* Right Column - Product Mockup */}
+          <div className="order-1 lg:order-2">
+            <div className="relative">
+              {/* Main Product Card */}
+              <div className="bg-white rounded-2xl shadow-wumi border border-neutral-300 p-6 transform rotate-2 hover:rotate-0 transition-transform duration-slow">
+                <div className="flex items-center justify-between mb-4">
+                  <div className="flex items-center space-x-3">
+                    <div className="w-10 h-10 bg-gradient-hero rounded-lg"></div>
+                    <div>
+                      <h3 className="font-semibold text-neutral-900">Wumi Health</h3>
+                      <p className="text-sm text-neutral-500">Practice Dashboard</p>
+                    </div>
+                  </div>
+                  <div className="w-3 h-3 bg-wumi-primary rounded-full animate-pulse"></div>
+                </div>
+                
+                {/* Mock Dashboard Content */}
+                <div className="space-y-4">
+                  <div className="grid grid-cols-3 gap-4">
+                    <div className="bg-neutral-100 rounded-lg p-3">
+                      <div className="text-lg font-bold text-wumi-primary">$24.7K</div>
+                      <div className="text-xs text-neutral-500">Revenue Today</div>
+                    </div>
+                    <div className="bg-neutral-100 rounded-lg p-3">
+                      <div className="text-lg font-bold text-wumi-accent">47</div>
+                      <div className="text-xs text-neutral-500">Patients Seen</div>
+                    </div>
+                    <div className="bg-neutral-100 rounded-lg p-3">
+                      <div className="text-lg font-bold text-wumi-secondary">98%</div>
+                      <div className="text-xs text-neutral-500">Claims Success</div>
+                    </div>
+                  </div>
+                  
+                  <div className="bg-gradient-feature rounded-lg p-4">
+                    <div className="flex items-center justify-between mb-2">
+                      <span className="text-sm font-medium">AI Scribe Active</span>
+                      <div className="w-2 h-2 bg-green-500 rounded-full"></div>
+                    </div>
+                    <div className="text-xs text-neutral-600">
+                      "Patient presents with acute bronchitis symptoms..."
+                    </div>
+                  </div>
+                  
+                  <div className="flex items-center justify-between py-2 border-b border-neutral-200">
+                    <span className="text-sm">Billing Queue</span>
+                    <span className="text-xs bg-wumi-primary/10 text-wumi-primary px-2 py-1 rounded">3 Ready</span>
+                  </div>
+                  <div className="flex items-center justify-between py-2 border-b border-neutral-200">
+                    <span className="text-sm">Claims Review</span>
+                    <span className="text-xs bg-wumi-accent/10 text-wumi-accent px-2 py-1 rounded">2 Flagged</span>
+                  </div>
+                </div>
+              </div>
+
+              {/* Floating Elements */}
+              <div className="absolute -top-4 -right-4 w-20 h-20 bg-gradient-flow rounded-full opacity-50 animate-pulse"></div>
+              <div className="absolute -bottom-6 -left-6 w-16 h-16 bg-wumi-accent/20 rounded-full"></div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  );
+};
+
+export default Hero;
