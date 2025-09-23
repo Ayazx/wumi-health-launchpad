@@ -1,6 +1,7 @@
 import { Button } from '@/components/ui/button';
 import { ArrowRight, Play } from 'lucide-react';
 import wumiLogoMark from '@/assets/wumi-logo-mark.png';
+import { useState, useEffect } from 'react';
 import '../styles/spline-overrides.css';
 
 interface HeroProps {
@@ -8,6 +9,24 @@ interface HeroProps {
 }
 
 const Hero = ({ variant = 'trust' }: HeroProps) => {
+  const [dashboardData, setDashboardData] = useState({
+    revenue: 0,
+    patients: 0,
+    claimsSuccess: 0,
+    billingQueue: 0,
+    claimsReview: 0
+  });
+
+  useEffect(() => {
+    setDashboardData({
+      revenue: Math.floor(Math.random() * 30 + 15), // $15K - $45K
+      patients: Math.floor(Math.random() * 40 + 30), // 30-70 patients
+      claimsSuccess: Math.floor(Math.random() * 5 + 95), // 95-99%
+      billingQueue: Math.floor(Math.random() * 8 + 1), // 1-8 ready
+      claimsReview: Math.floor(Math.random() * 5 + 1) // 1-5 flagged
+    });
+  }, []);
+
   const heroContent = {
     trust: {
       headline: "The practice management platform trusted by hundreds of clinics",
@@ -145,15 +164,15 @@ const Hero = ({ variant = 'trust' }: HeroProps) => {
                 <div className="space-y-4">
                   <div className="grid grid-cols-3 gap-4">
                     <div className="bg-neutral-100 rounded-lg p-3">
-                      <div className="text-lg font-bold text-wumi-primary">$24.7K</div>
+                      <div className="text-lg font-bold text-wumi-primary">${dashboardData.revenue}.{Math.floor(Math.random() * 9)}K</div>
                       <div className="text-xs text-neutral-500">Revenue Today</div>
                     </div>
                     <div className="bg-neutral-100 rounded-lg p-3">
-                      <div className="text-lg font-bold text-red-600">47</div>
+                      <div className="text-lg font-bold text-red-600">{dashboardData.patients}</div>
                       <div className="text-xs text-neutral-500">Patients Seen</div>
                     </div>
                     <div className="bg-neutral-100 rounded-lg p-3">
-                      <div className="text-lg font-bold text-wumi-secondary">98%</div>
+                      <div className="text-lg font-bold text-wumi-secondary">{dashboardData.claimsSuccess}%</div>
                       <div className="text-xs text-neutral-500">Claims Success</div>
                     </div>
                   </div>
@@ -170,11 +189,11 @@ const Hero = ({ variant = 'trust' }: HeroProps) => {
                   
                   <div className="flex items-center justify-between py-2 border-b border-neutral-200">
                     <span className="text-sm">Billing Queue</span>
-                    <span className="text-xs bg-wumi-primary/10 text-wumi-primary px-2 py-1 rounded">3 Ready</span>
+                    <span className="text-xs bg-wumi-primary/10 text-wumi-primary px-2 py-1 rounded">{dashboardData.billingQueue} Ready</span>
                   </div>
                   <div className="flex items-center justify-between py-2 border-b border-neutral-200">
                     <span className="text-sm">Claims Review</span>
-                    <span className="text-xs bg-red-50 text-red-600 px-2 py-1 rounded">2 Flagged</span>
+                    <span className="text-xs bg-red-50 text-red-600 px-2 py-1 rounded">{dashboardData.claimsReview} Flagged</span>
                   </div>
                 </div>
               </div>
