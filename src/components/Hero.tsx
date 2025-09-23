@@ -1,6 +1,7 @@
 import { Button } from '@/components/ui/button';
 import { ArrowRight, Play } from 'lucide-react';
 import wumiLogoMark from '@/assets/wumi-logo-mark.png';
+import BrainAnimation from './BrainAnimation';
 import '../styles/spline-overrides.css';
 
 interface HeroProps {
@@ -33,35 +34,8 @@ const Hero = ({ variant = 'trust' }: HeroProps) => {
 
   return (
     <section className="pt-20 pb-16 bg-white relative overflow-hidden">
-      {/* Animated Brain Background */}
-      <div className="absolute inset-0 z-0 opacity-90">
-        <iframe 
-          src='https://my.spline.design/animatedholographicbrain-XnEODPs1mgHMorho8PNVNCMU/' 
-          frameBorder='0' 
-          width='100%' 
-          height='100%'
-          allow='autoplay; fullscreen'
-          style={{ pointerEvents: 'none' }}
-        />
-        {/* Hide Spline watermark */}
-        <style dangerouslySetInnerHTML={{
-          __html: `
-            iframe[src*="spline.design"] {
-              position: relative;
-            }
-            iframe[src*="spline.design"]::after {
-              content: '';
-              position: absolute;
-              bottom: 0;
-              right: 0;
-              width: 120px;
-              height: 40px;
-              background: white;
-              z-index: 1000;
-            }
-          `
-        }} />
-      </div>
+      {/* Interactive Brain Background */}
+      <BrainAnimation />
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10 pointer-events-none">
         <div className="grid grid-cols-1 lg:grid-cols-2 gap-12 items-start lg:items-center">
           {/* Left Column - Content */}
