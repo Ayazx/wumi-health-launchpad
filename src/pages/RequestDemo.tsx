@@ -146,7 +146,7 @@ const RequestDemo = () => {
 
             <div className="text-center text-sm text-neutral-500 space-y-1">
               <p>📞 We'll get back to you within 24 hours</p>
-              <p>🔒 No spam, just product love 💙</p>
+              <p>No spam, just product love</p>
             </div>
           </CardContent>
         </Card>
