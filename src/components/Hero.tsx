@@ -3,6 +3,7 @@ import { ArrowRight, Play } from 'lucide-react';
 import wumiLogoMark from '@/assets/wumi-logo-mark.png';
 import { useState, useEffect } from 'react';
 import { Link } from 'react-router-dom';
+import Spline from '@splinetool/react-spline';
 import '../styles/spline-overrides.css';
 
 interface HeroProps {
@@ -25,6 +26,8 @@ const Hero = ({ variant = 'trust' }: HeroProps) => {
     billingQueue: 0,
     claimsReview: 0
   });
+
+  const [splineApp, setSplineApp] = useState(null);
 
   useEffect(() => {
     // Set target values
@@ -95,46 +98,30 @@ const Hero = ({ variant = 'trust' }: HeroProps) => {
 
   const content = heroContent[variant];
 
+  const handleSplineLoad = (spline) => {
+    setSplineApp(spline);
+    // Find and control brain animation
+    try {
+      const brainObj = spline.findObjectByName('Brain') || spline.findObjectByName('brain');
+      if (brainObj) {
+        // Start with subtle animation
+        spline.playAnimation(brainObj.id);
+      }
+    } catch (error) {
+      console.log('Brain object not found or animation control not available');
+    }
+  };
+
   return (
     <section className="pt-20 pb-16 bg-white relative overflow-hidden">
       {/* Interactive Spline Brain Background */}
       <div className="absolute inset-0 z-0 opacity-90">
-        <iframe 
-          src='https://my.spline.design/animatedholographicbrain-XnEODPs1mgHMorho8PNVNCMU/' 
-          frameBorder='0' 
-          width='100%' 
-          height='100%'
-          allow='autoplay; fullscreen'
+        <Spline
+          scene="https://prod.spline.design/animatedholographicbrain-XnEODPs1mgHMorho8PNVNCMU/scene.splinecode"
+          onLoad={handleSplineLoad}
+          className="w-full h-full"
           style={{ pointerEvents: 'auto' }}
         />
-        <style dangerouslySetInnerHTML={{
-          __html: `
-            iframe[src*="spline.design"] {
-              position: relative;
-            }
-            iframe[src*="spline.design"]::after {
-              content: '';
-              position: absolute;
-              bottom: 0;
-              right: 0;
-              width: 150px;
-              height: 50px;
-              background: white;
-              z-index: 1000;
-              pointer-events: none;
-            }
-            /* Additional hiding methods */
-            iframe[src*="spline.design"] + div,
-            iframe[src*="spline.design"] ~ div[style*="position: absolute"],
-            iframe[src*="spline.design"] ~ div[style*="bottom"],
-            div[style*="spline"],
-            a[href*="spline.design"] {
-              display: none !important;
-              visibility: hidden !important;
-              opacity: 0 !important;
-            }
-          `
-        }} />
       </div>
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10 pointer-events-none">
         <div className="grid grid-cols-1 lg:grid-cols-2 gap-12 items-start lg:items-center">
