@@ -57,8 +57,8 @@ const SeeDemo = () => {
         </Link>
         <Card className="w-full max-w-2xl border-0 bg-white/10 backdrop-blur-md shadow-2xl">
           <CardHeader className="text-center space-y-1">
-            <CardTitle className="text-3xl font-bold text-neutral-900">See Lovable in Action</CardTitle>
-            <CardDescription className="text-neutral-600 text-lg">
+            <CardTitle className="text-3xl font-bold text-white">See Lovable in Action</CardTitle>
+            <CardDescription className="text-white/80 text-lg">
               Explore the product demo on your own terms — anytime, anywhere.
             </CardDescription>
           </CardHeader>
@@ -82,7 +82,7 @@ const SeeDemo = () => {
 
             {/* Interactive Screenshots Carousel */}
             <div className="space-y-4">
-              <h3 className="text-xl font-semibold text-neutral-900 text-center">Key Features Walkthrough</h3>
+              <h3 className="text-xl font-semibold text-white text-center">Key Features Walkthrough</h3>
               
               <div className="relative">
                 <div className="aspect-video bg-white/20 backdrop-blur-sm rounded-lg flex items-center justify-center border border-white/20 overflow-hidden">
@@ -114,8 +114,8 @@ const SeeDemo = () => {
 
               {/* Slide Content */}
               <div className="text-center space-y-2">
-                <h4 className="text-lg font-semibold text-neutral-900">{demoSlides[currentSlide].title}</h4>
-                <p className="text-neutral-600">{demoSlides[currentSlide].description}</p>
+                <h4 className="text-lg font-semibold text-white">{demoSlides[currentSlide].title}</h4>
+                <p className="text-white/80">{demoSlides[currentSlide].description}</p>
               </div>
 
               {/* Slide Indicators */}
@@ -134,7 +134,7 @@ const SeeDemo = () => {
 
             {/* CTA Section */}
             <div className="text-center space-y-4 pt-4 border-t border-white/20">
-              <p className="text-neutral-600">That's just the start. Want the VIP tour?</p>
+              <p className="text-white/80">That's just the start. Want the VIP tour?</p>
               <div className="flex flex-col sm:flex-row gap-3 justify-center">
                 <Button 
                   size="lg"
@@ -146,7 +146,7 @@ const SeeDemo = () => {
                   variant="outline"
                   size="lg"
                   asChild
-                  className="border-white/20 bg-white/10 backdrop-blur-sm hover:bg-white/20 text-neutral-900"
+                  className="border-white/20 bg-white/10 backdrop-blur-sm hover:bg-white/20 text-white"
                 >
                   <Link to="/request-demo">Get a Personalized Demo</Link>
                 </Button>

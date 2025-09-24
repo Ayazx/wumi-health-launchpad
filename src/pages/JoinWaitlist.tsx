@@ -43,11 +43,11 @@ const JoinWaitlist = () => {
               <div className="w-16 h-16 bg-primary/20 rounded-full flex items-center justify-center mx-auto">
                 <Check className="w-8 h-8 text-primary" />
               </div>
-              <CardTitle className="text-2xl font-bold text-neutral-900">Boom! You're officially lovable</CardTitle>
-              <CardDescription className="text-neutral-600 text-lg">
+              <CardTitle className="text-2xl font-bold text-white">Boom! You're officially lovable</CardTitle>
+              <CardDescription className="text-white/80 text-lg">
                 Get ready for something amazing coming your way.
               </CardDescription>
-              <div className="text-sm text-neutral-500 space-y-1 mt-6">
+              <div className="text-sm text-white/60 space-y-1 mt-6">
                 <p>You'll be the first to know when we launch</p>
                 <p>No spam, just lovable updates</p>
               </div>
@@ -77,15 +77,15 @@ const JoinWaitlist = () => {
         </Link>
         <Card className="w-full max-w-md border-0 bg-white/10 backdrop-blur-md shadow-2xl">
           <CardHeader className="text-center space-y-1">
-            <CardTitle className="text-2xl font-bold text-neutral-900">Be the first to know</CardTitle>
-            <CardDescription className="text-neutral-600">
+            <CardTitle className="text-2xl font-bold text-white">Be the first to know</CardTitle>
+            <CardDescription className="text-white/80">
               Spots are limited — sign up to get early access.
             </CardDescription>
           </CardHeader>
           <CardContent className="space-y-6">
             <form onSubmit={handleSubmit} className="space-y-4">
               <div className="space-y-2">
-                <Label htmlFor="fullName">Full Name</Label>
+                <Label htmlFor="fullName" className="text-white">Full Name</Label>
                 <Input
                   id="fullName"
                   type="text"
@@ -98,7 +98,7 @@ const JoinWaitlist = () => {
               </div>
 
               <div className="space-y-2">
-                <Label htmlFor="email">Email Address</Label>
+                <Label htmlFor="email" className="text-white">Email Address</Label>
                 <Input
                   id="email"
                   type="email"
@@ -111,7 +111,7 @@ const JoinWaitlist = () => {
               </div>
 
               <div className="space-y-2">
-                <Label htmlFor="usage">How do you plan to use Lovable? <span className="text-neutral-500">(Optional)</span></Label>
+                <Label htmlFor="usage" className="text-white">How do you plan to use Lovable? <span className="text-white/60">(Optional)</span></Label>
                 <Select value={usage} onValueChange={setUsage}>
                   <SelectTrigger className="bg-white/20 backdrop-blur-sm border-0 shadow-inner text-white focus:bg-white/30 transition-all">
                     <SelectValue placeholder="Choose an option" />
@@ -134,7 +134,7 @@ const JoinWaitlist = () => {
               </Button>
             </form>
 
-            <div className="text-center text-sm text-neutral-500">
+            <div className="text-center text-sm text-white/60">
               <p>We'll only email you about early access — no spam</p>
             </div>
           </CardContent>
