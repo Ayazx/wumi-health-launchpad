@@ -36,7 +36,7 @@ const SignUp = () => {
           frameBorder='0' 
           width='100%' 
           height='100%'
-          className="absolute inset-0 w-full h-full"
+          className="absolute inset-0 w-full h-full pointer-events-none"
           style={{ border: 'none' }}
         />
         <div className="absolute inset-0 flex items-center justify-center p-4 z-10">
@@ -68,7 +68,7 @@ const SignUp = () => {
         frameBorder='0' 
         width='100%' 
         height='100%'
-        className="absolute inset-0 w-full h-full"
+        className="absolute inset-0 w-full h-full pointer-events-none"
         style={{ border: 'none' }}
       />
       <div className="absolute inset-0 flex items-center justify-center p-4 z-10">
