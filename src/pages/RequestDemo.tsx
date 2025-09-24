@@ -44,13 +44,13 @@ const RequestDemo = () => {
               <div className="w-16 h-16 bg-primary/20 rounded-full flex items-center justify-center mx-auto">
                 <Check className="w-8 h-8 text-primary" />
               </div>
-              <CardTitle className="text-2xl font-bold text-neutral-900">Thanks! Your demo request is in 🚀</CardTitle>
+              <CardTitle className="text-2xl font-bold text-neutral-900">Thanks! Your demo request is in</CardTitle>
               <CardDescription className="text-neutral-600 text-lg">
                 We'll reach out soon to schedule your personalized demo.
               </CardDescription>
               <div className="text-sm text-neutral-500 space-y-1 mt-6">
-                <p>📅 Response time: Within 24 hours</p>
-                <p>💙 No spam, just product love</p>
+                <p>Response time: Within 24 hours</p>
+                <p>No spam, just product love</p>
               </div>
             </CardContent>
           </Card>
@@ -78,7 +78,7 @@ const RequestDemo = () => {
         </Link>
         <Card className="w-full max-w-lg border-0 bg-white/10 backdrop-blur-md shadow-2xl">
           <CardHeader className="text-center space-y-1">
-            <CardTitle className="text-2xl font-bold text-neutral-900">Request a Demo 🚀</CardTitle>
+            <CardTitle className="text-2xl font-bold text-neutral-900">Request Demo</CardTitle>
             <CardDescription className="text-neutral-600">
               We'd love to show you around
             </CardDescription>
@@ -140,12 +140,12 @@ const RequestDemo = () => {
                 type="submit" 
                 className="w-full bg-primary hover:bg-primary/90 text-white font-semibold py-3 rounded-md transition-colors"
               >
-                Show Me the Demo 🚀
+                Show Me the Demo
               </Button>
             </form>
 
             <div className="text-center text-sm text-neutral-500 space-y-1">
-              <p>📞 We'll get back to you within 24 hours</p>
+              <p>We'll get back to you within 24 hours</p>
               <p>No spam, just product love</p>
             </div>
           </CardContent>
