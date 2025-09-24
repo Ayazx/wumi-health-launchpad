@@ -30,8 +30,15 @@ const SignUp = () => {
 
   if (isSubmitted) {
     return (
-      <div className="min-h-screen bg-gradient-to-br from-neutral-100 to-white flex items-center justify-center p-4">
-        <Card className="w-full max-w-md">
+      <div className="min-h-screen relative flex items-center justify-center p-4 overflow-hidden">
+        <iframe 
+          src='https://my.spline.design/abstractgradientbackground-2IQJPyEwMJRSEu3lwhQvN7cC/' 
+          frameBorder='0' 
+          width='100%' 
+          height='100%'
+          className="absolute inset-0 w-full h-full object-cover"
+        />
+        <Card className="w-full max-w-md relative z-10 border-0 bg-white/10 backdrop-blur-md shadow-2xl">
           <CardContent className="text-center py-12 space-y-4">
             <div className="w-16 h-16 bg-green-100 rounded-full flex items-center justify-center mx-auto">
               <Check className="w-8 h-8 text-green-600" />
@@ -52,8 +59,15 @@ const SignUp = () => {
   }
 
   return (
-    <div className="min-h-screen bg-gradient-to-br from-neutral-100 to-white flex items-center justify-center p-4">
-      <Card className="w-full max-w-md">
+    <div className="min-h-screen relative flex items-center justify-center p-4 overflow-hidden">
+      <iframe 
+        src='https://my.spline.design/abstractgradientbackground-2IQJPyEwMJRSEu3lwhQvN7cC/' 
+        frameBorder='0' 
+        width='100%' 
+        height='100%'
+        className="absolute inset-0 w-full h-full object-cover"
+      />
+      <Card className="w-full max-w-md relative z-10 border-0 bg-white/10 backdrop-blur-md shadow-2xl">
         <CardHeader className="text-center space-y-1">
           <CardTitle className="text-2xl font-bold text-neutral-900">Create Your Account</CardTitle>
           <CardDescription className="text-neutral-600">
