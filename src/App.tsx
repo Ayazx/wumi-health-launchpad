@@ -11,6 +11,8 @@ import BlogPost from "./pages/BlogPost";
 import SignIn from "./pages/SignIn";
 import SignUp from "./pages/SignUp";
 import RequestDemo from "./pages/RequestDemo";
+import JoinWaitlist from "./pages/JoinWaitlist";
+import SeeDemo from "./pages/SeeDemo";
 import NotFound from "./pages/NotFound";
 
 const queryClient = new QueryClient();
@@ -30,6 +32,8 @@ const App = () => (
           <Route path="/signin" element={<SignIn />} />
           <Route path="/signup" element={<SignUp />} />
           <Route path="/request-demo" element={<RequestDemo />} />
+          <Route path="/join-waitlist" element={<JoinWaitlist />} />
+          <Route path="/see-demo" element={<SeeDemo />} />
           {/* ADD ALL CUSTOM ROUTES ABOVE THE CATCH-ALL "*" ROUTE */}
           <Route path="*" element={<NotFound />} />
         </Routes>
