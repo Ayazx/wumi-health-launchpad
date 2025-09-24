@@ -179,7 +179,7 @@ const Index = () => {
                 </div>
               </div>
               <div className="p-8">
-                <h3 className="font-bold text-neutral-900 mb-3 text-xl group-hover:text-wumi-primary transition-colors whitespace-nowrap text-center">AI Scribe Dashboard</h3>
+                <h3 className="font-bold text-neutral-900 mb-3 text-xl group-hover:text-wumi-primary transition-colors text-center">AI Scribe Dashboard</h3>
                 <p className="text-neutral-700 leading-relaxed text-center">
                   Real-time documentation as you speak with patients
                 </p>
@@ -196,7 +196,7 @@ const Index = () => {
                 </div>
               </div>
               <div className="p-8">
-                <h3 className="font-bold text-neutral-900 mb-3 text-xl group-hover:text-wumi-secondary transition-colors whitespace-nowrap text-center">Claims Scrubber</h3>
+                <h3 className="font-bold text-neutral-900 mb-3 text-xl group-hover:text-wumi-secondary transition-colors text-center">Claims Scrubber</h3>
                 <p className="text-neutral-700 leading-relaxed text-center">
                   AI-powered error detection before claim submission
                 </p>
@@ -213,7 +213,7 @@ const Index = () => {
                 </div>
               </div>
               <div className="p-8">
-                <h3 className="font-bold text-neutral-900 mb-3 text-xl group-hover:text-wumi-accent transition-colors whitespace-nowrap text-center">Revenue Analytics</h3>
+                <h3 className="font-bold text-neutral-900 mb-3 text-xl group-hover:text-wumi-accent transition-colors text-center">Revenue Analytics</h3>
                 <p className="text-neutral-700 leading-relaxed text-center">
                   Track performance and identify revenue opportunities
                 </p>
