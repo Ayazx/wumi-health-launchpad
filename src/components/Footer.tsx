@@ -2,6 +2,7 @@ import { Button } from '@/components/ui/button';
 import wumiLogo from '@/assets/wumi-logo-header.png';
 import { Input } from '@/components/ui/input';
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from '@/components/ui/select';
+import { Link } from 'react-router-dom';
 import { useState } from 'react';
 
 const Footer = () => {
@@ -66,8 +67,8 @@ const Footer = () => {
               required
               className="bg-white/10 border-white/30 text-white placeholder:text-white/70 backdrop-blur-sm rounded-xl h-14 text-lg shadow-lg shadow-black/10"
             />
-            <Button type="submit" variant="hero-outline" size="lg" className="w-full h-14 text-lg font-semibold shadow-xl shadow-black/20 hover:shadow-2xl hover:shadow-black/30 transition-all duration-300">
-              Join the Waitlist
+            <Button variant="hero-outline" size="lg" className="w-full h-14 text-lg font-semibold shadow-xl shadow-black/20 hover:shadow-2xl hover:shadow-black/30 transition-all duration-300" asChild>
+              <Link to="/join-waitlist">Join the Waitlist</Link>
             </Button>
           </div>
         </form>

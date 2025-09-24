@@ -2,6 +2,7 @@ import { Button } from '@/components/ui/button';
 import { ArrowRight, Play } from 'lucide-react';
 import wumiLogoMark from '@/assets/wumi-logo-mark.png';
 import { useState, useEffect } from 'react';
+import { Link } from 'react-router-dom';
 import '../styles/spline-overrides.css';
 
 interface HeroProps {
@@ -70,19 +71,25 @@ const Hero = ({ variant = 'trust' }: HeroProps) => {
       headline: "The practice management platform trusted by hundreds of clinics",
       subheadline: "Stop losing revenue to billing errors and administrative overhead. Wumi Health streamlines your entire practice workflow so you can focus on patient care.",
       primaryCta: "Join the Waitlist",
-      secondaryCta: "See Product Demo"
+      primaryCtaLink: "/join-waitlist",
+      secondaryCta: "See Product Demo",
+      secondaryCtaLink: "/see-demo"
     },
     urgency: {
       headline: "Stop losing $50K+ annually to billing leakage and inefficiencies", 
       subheadline: "Small clinics lose an average of 3-5% of potential revenue to preventable billing errors. Wumi Health's AI-powered platform identifies and fixes these issues before they cost you money.",
       primaryCta: "Join the Waitlist", 
-      secondaryCta: "Calculate Your Losses"
+      primaryCtaLink: "/join-waitlist",
+      secondaryCta: "Calculate Your Losses",
+      secondaryCtaLink: "#"
     },
     clinician: {
       headline: "Spend 2+ hours less per day on administrative tasks",
       subheadline: "I built Wumi Health because I was spending more time on paperwork than with patients. Our AI scribe and automated workflows give you your time back.",
       primaryCta: "Join the Waitlist",
-      secondaryCta: "Meet the Founder"
+      primaryCtaLink: "/join-waitlist",
+      secondaryCta: "Meet the Founder",
+      secondaryCtaLink: "#"
     }
   };
 
@@ -155,13 +162,17 @@ const Hero = ({ variant = 'trust' }: HeroProps) => {
             </p>
             
             <div className="flex flex-col sm:flex-row gap-4 mb-12">
-              <Button variant="hero" size="xl" className="group pointer-events-auto">
-                {content.primaryCta}
-                <ArrowRight className="ml-2 h-5 w-5 transition-transform group-hover:translate-x-1" />
+              <Button variant="hero" size="xl" className="group pointer-events-auto" asChild>
+                <Link to={content.primaryCtaLink || "/join-waitlist"}>
+                  {content.primaryCta}
+                  <ArrowRight className="ml-2 h-5 w-5 transition-transform group-hover:translate-x-1" />
+                </Link>
               </Button>
-              <Button variant="ghost" size="xl" className="group pointer-events-auto text-neutral-900 hover:bg-wumi-primary hover:text-white transition-all">
-                <Play className="mr-2 h-5 w-5" />
-                {content.secondaryCta}
+              <Button variant="ghost" size="xl" className="group pointer-events-auto text-neutral-900 hover:bg-wumi-primary hover:text-white transition-all" asChild>
+                <Link to={content.secondaryCtaLink || "/see-demo"}>
+                  <Play className="mr-2 h-5 w-5" />
+                  {content.secondaryCta}
+                </Link>
               </Button>
             </div>
 

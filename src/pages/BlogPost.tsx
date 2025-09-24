@@ -1,4 +1,4 @@
-import { useParams } from 'react-router-dom';
+import { useParams, Link as RouterLink } from 'react-router-dom';
 import Header from '@/components/Header';
 import Footer from '@/components/Footer';
 import { Button } from '@/components/ui/button';
@@ -214,11 +214,11 @@ const BlogPost = () => {
             Join hundreds of clinics using Wumi Health to eliminate billing errors and focus on patient care.
           </p>
           <div className="flex flex-col sm:flex-row gap-4 justify-center">
-            <Button variant="hero-outline" size="lg">
-              Join the Waitlist
+            <Button variant="hero-outline" size="lg" asChild>
+              <RouterLink to="/join-waitlist">Join the Waitlist</RouterLink>
             </Button>
-            <Button variant="ghost" size="lg" className="text-white border-white hover:bg-white hover:text-neutral-900">
-              Schedule Demo
+            <Button variant="ghost" size="lg" className="text-white border-white hover:bg-white hover:text-neutral-900" asChild>
+              <RouterLink to="/request-demo">Schedule Demo</RouterLink>
             </Button>
           </div>
         </div>
