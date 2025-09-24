@@ -18,15 +18,17 @@ const SignIn = () => {
   };
 
   return (
-    <div className="min-h-screen relative flex items-center justify-center p-4 overflow-hidden">
+    <div className="fixed inset-0 w-full h-full overflow-hidden">
       <iframe 
         src='https://my.spline.design/abstractgradientbackground-2IQJPyEwMJRSEu3lwhQvN7cC/' 
         frameBorder='0' 
         width='100%' 
         height='100%'
-        className="absolute inset-0 w-full h-full object-cover"
+        className="absolute inset-0 w-full h-full"
+        style={{ border: 'none' }}
       />
-      <Card className="w-full max-w-md relative z-10 border-0 bg-white/10 backdrop-blur-md shadow-2xl">
+      <div className="absolute inset-0 flex items-center justify-center p-4 z-10">
+        <Card className="w-full max-w-md border-0 bg-white/10 backdrop-blur-md shadow-2xl">
         <CardHeader className="text-center space-y-1">
           <CardTitle className="text-2xl font-bold text-neutral-900">Welcome Back 👋</CardTitle>
           <CardDescription className="text-neutral-600">
@@ -98,7 +100,8 @@ const SignIn = () => {
             </p>
           </div>
         </CardContent>
-      </Card>
+        </Card>
+      </div>
     </div>
   );
 };
