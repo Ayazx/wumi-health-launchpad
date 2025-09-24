@@ -3,7 +3,6 @@ import { ArrowRight, Play } from 'lucide-react';
 import wumiLogoMark from '@/assets/wumi-logo-mark.png';
 import { useState, useEffect } from 'react';
 import { Link } from 'react-router-dom';
-import Spline from '@splinetool/react-spline';
 import '../styles/spline-overrides.css';
 
 interface HeroProps {
@@ -26,11 +25,6 @@ const Hero = ({ variant = 'trust' }: HeroProps) => {
     billingQueue: 0,
     claimsReview: 0
   });
-
-  const [splineApp, setSplineApp] = useState(null);
-  const [isHovering, setIsHovering] = useState(false);
-  const [brainObject, setBrainObject] = useState(null);
-  const [idleAnimation, setIdleAnimation] = useState(null);
 
   useEffect(() => {
     // Set target values
@@ -101,98 +95,47 @@ const Hero = ({ variant = 'trust' }: HeroProps) => {
 
   const content = heroContent[variant];
 
-  const handleSplineLoad = (spline) => {
-    setSplineApp(spline);
-    
-    // Find brain object and set up animations
-    try {
-      const brainObj = spline.findObjectByName('Brain') || 
-                      spline.findObjectByName('brain') || 
-                      spline.findObjectByName('Sphere') ||
-                      spline.scene.children.find(child => child.name.toLowerCase().includes('brain'));
-      
-      if (brainObj) {
-        setBrainObject(brainObj);
-        startIdleAnimation(spline, brainObj);
-      }
-    } catch (error) {
-      console.log('Brain object setup:', error);
-    }
-  };
-
-  const startIdleAnimation = (spline, brainObj) => {
-    // Start gentle horizontal rotation
-    let rotation = 0;
-    const animate = () => {
-      if (!isHovering && brainObj) {
-        rotation += 0.005; // Slow, gentle rotation
-        brainObj.rotation.y = rotation;
-        requestAnimationFrame(animate);
-      }
-    };
-    animate();
-  };
-
-  const handleMouseMove = (event) => {
-    if (!isHovering || !brainObject) return;
-    
-    const rect = event.currentTarget.getBoundingClientRect();
-    const centerX = rect.left + rect.width / 2;
-    const centerY = rect.top + rect.height / 2;
-    
-    // Calculate mouse position relative to center
-    const mouseX = (event.clientX - centerX) / (rect.width / 2);
-    const mouseY = (event.clientY - centerY) / (rect.height / 2);
-    
-    // Convert to rotation values (with limits for natural movement)
-    const targetRotationY = mouseX * 0.5; // Horizontal follow
-    const targetRotationX = -mouseY * 0.3; // Vertical follow (inverted for natural feel)
-    
-    // Smooth interpolation to target rotation
-    brainObject.rotation.y += (targetRotationY - brainObject.rotation.y) * 0.1;
-    brainObject.rotation.x += (targetRotationX - brainObject.rotation.x) * 0.1;
-  };
-
-  const handleMouseEnter = () => {
-    setIsHovering(true);
-  };
-
-  const handleMouseLeave = () => {
-    setIsHovering(false);
-    
-    // Smooth reset to idle animation
-    if (brainObject && splineApp) {
-      const resetAnimation = () => {
-        // Gradually return to idle position
-        brainObject.rotation.x += (0 - brainObject.rotation.x) * 0.05;
-        
-        if (Math.abs(brainObject.rotation.x) > 0.01) {
-          requestAnimationFrame(resetAnimation);
-        } else {
-          brainObject.rotation.x = 0;
-          // Resume idle spinning
-          startIdleAnimation(splineApp, brainObject);
-        }
-      };
-      resetAnimation();
-    }
-  };
 
   return (
     <section className="pt-20 pb-16 bg-white relative overflow-hidden">
       {/* Interactive Spline Brain Background */}
-      <div 
-        className="absolute inset-0 z-0 opacity-90"
-        onMouseMove={handleMouseMove}
-        onMouseEnter={handleMouseEnter}
-        onMouseLeave={handleMouseLeave}
-      >
-        <Spline
-          scene="https://prod.spline.design/animatedholographicbrain-XnEODPs1mgHMorho8PNVNCMU/scene.splinecode"
-          onLoad={handleSplineLoad}
-          className="w-full h-full"
+      <div className="absolute inset-0 z-0 opacity-90">
+        <iframe 
+          src='https://my.spline.design/animatedholographicbrain-XnEODPs1mgHMorho8PNVNCMU/' 
+          frameBorder='0' 
+          width='100%' 
+          height='100%'
+          allow='autoplay; fullscreen'
           style={{ pointerEvents: 'auto' }}
         />
+        <style dangerouslySetInnerHTML={{
+          __html: `
+            iframe[src*="spline.design"] {
+              position: relative;
+            }
+            iframe[src*="spline.design"]::after {
+              content: '';
+              position: absolute;
+              bottom: 0;
+              right: 0;
+              width: 150px;
+              height: 50px;
+              background: white;
+              z-index: 1000;
+              pointer-events: none;
+            }
+            /* Additional hiding methods */
+            iframe[src*="spline.design"] + div,
+            iframe[src*="spline.design"] ~ div[style*="position: absolute"],
+            iframe[src*="spline.design"] ~ div[style*="bottom"],
+            div[style*="spline"],
+            a[href*="spline.design"] {
+              display: none !important;
+              visibility: hidden !important;
+              opacity: 0 !important;
+            }
+          `
+        }} />
       </div>
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10 pointer-events-none">
         <div className="grid grid-cols-1 lg:grid-cols-2 gap-12 items-start lg:items-center">
