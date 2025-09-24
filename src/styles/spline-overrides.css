@@ -3,14 +3,8 @@ iframe[src*="spline.design"] {
   position: relative;
 }
 
-/* Hide "Built with Spline" watermark */
-iframe[src*="spline.design"] + * {
-  position: absolute;
-  bottom: 0;
-  right: 0;
-  background: transparent;
-  pointer-events: none;
-}
+/* Hide "Built with Spline" watermark - scoped fix */
+/* Removed generic sibling pointer-events rule to avoid breaking overlays */
 
 /* Additional watermark hiding */
 .spline-watermark,
