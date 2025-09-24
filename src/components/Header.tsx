@@ -1,6 +1,7 @@
 import { useState, useEffect } from 'react';
 import { Button } from '@/components/ui/button';
 import { Menu, X } from 'lucide-react';
+import { Link } from 'react-router-dom';
 import wumiLogo from '@/assets/wumi-logo-header.png';
 
 const Header = () => {
@@ -71,12 +72,16 @@ const Header = () => {
 
           {/* Desktop CTA */}
           <div className="hidden md:flex items-center space-x-4">
-            <Button variant="ghost" size="sm" className="text-neutral-900 hover:bg-wumi-primary hover:text-white transition-all">
-              Sign In
-            </Button>
-            <Button variant="hero" size="sm">
-              Request Demo
-            </Button>
+            <Link to="/signin">
+              <Button variant="ghost" size="sm" className="text-neutral-900 hover:bg-wumi-primary hover:text-white transition-all">
+                Sign In
+              </Button>
+            </Link>
+            <Link to="/request-demo">
+              <Button variant="hero" size="sm">
+                Request Demo
+              </Button>
+            </Link>
           </div>
 
           {/* Mobile menu button */}
@@ -100,12 +105,16 @@ const Header = () => {
               <a href="/blog" className="block px-3 py-2 text-neutral-700 hover:text-wumi-primary font-semibold">Blog</a>
               <a href="/contact" className="block px-3 py-2 text-neutral-700 hover:text-wumi-primary font-semibold">Contact</a>
               <div className="pt-4 space-y-2">
-                <Button variant="ghost" size="sm" className="w-full text-neutral-900 hover:bg-wumi-primary hover:text-white transition-all">
-                  Sign In
-                </Button>
-                <Button variant="hero" size="sm" className="w-full">
-                  Request Demo
-                </Button>
+                <Link to="/signin" className="block">
+                  <Button variant="ghost" size="sm" className="w-full text-neutral-900 hover:bg-wumi-primary hover:text-white transition-all">
+                    Sign In
+                  </Button>
+                </Link>
+                <Link to="/request-demo" className="block">
+                  <Button variant="hero" size="sm" className="w-full">
+                    Request Demo
+                  </Button>
+                </Link>
               </div>
             </div>
           </div>

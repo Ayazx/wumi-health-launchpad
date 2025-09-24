@@ -1,0 +1,165 @@
+import { useState } from 'react';
+import { Button } from '@/components/ui/button';
+import { Input } from '@/components/ui/input';
+import { Label } from '@/components/ui/label';
+import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/components/ui/card';
+import { Link } from 'react-router-dom';
+import { Eye, EyeOff, Check } from 'lucide-react';
+
+const SignUp = () => {
+  const [fullName, setFullName] = useState('');
+  const [email, setEmail] = useState('');
+  const [password, setPassword] = useState('');
+  const [showPassword, setShowPassword] = useState(false);
+  const [isSubmitted, setIsSubmitted] = useState(false);
+
+  const handleSubmit = (e: React.FormEvent) => {
+    e.preventDefault();
+    // Handle sign up logic here
+    console.log('Sign up attempt:', { fullName, email, password });
+    setIsSubmitted(true);
+  };
+
+  const passwordRequirements = {
+    length: password.length >= 8,
+    hasLetter: /[a-zA-Z]/.test(password),
+    hasNumber: /\d/.test(password)
+  };
+
+  const isPasswordValid = Object.values(passwordRequirements).every(Boolean);
+
+  if (isSubmitted) {
+    return (
+      <div className="min-h-screen bg-gradient-to-br from-neutral-100 to-white flex items-center justify-center p-4">
+        <Card className="w-full max-w-md">
+          <CardContent className="text-center py-12 space-y-4">
+            <div className="w-16 h-16 bg-green-100 rounded-full flex items-center justify-center mx-auto">
+              <Check className="w-8 h-8 text-green-600" />
+            </div>
+            <CardTitle className="text-2xl font-bold text-neutral-900">Welcome to Wumi! 🚀</CardTitle>
+            <CardDescription className="text-neutral-600">
+              Your account has been created successfully. Check your email for verification.
+            </CardDescription>
+            <Link to="/signin">
+              <Button className="mt-6 bg-blue-600 hover:bg-blue-700 text-white font-semibold">
+                Continue to Sign In
+              </Button>
+            </Link>
+          </CardContent>
+        </Card>
+      </div>
+    );
+  }
+
+  return (
+    <div className="min-h-screen bg-gradient-to-br from-neutral-100 to-white flex items-center justify-center p-4">
+      <Card className="w-full max-w-md">
+        <CardHeader className="text-center space-y-1">
+          <CardTitle className="text-2xl font-bold text-neutral-900">Create Your Account</CardTitle>
+          <CardDescription className="text-neutral-600">
+            Join thousands of healthcare professionals
+          </CardDescription>
+        </CardHeader>
+        <CardContent className="space-y-6">
+          <form onSubmit={handleSubmit} className="space-y-4">
+            <div className="space-y-2">
+              <Label htmlFor="fullName">Full Name</Label>
+              <Input
+                id="fullName"
+                type="text"
+                placeholder="Enter your full name"
+                value={fullName}
+                onChange={(e) => setFullName(e.target.value)}
+                required
+              />
+            </div>
+
+            <div className="space-y-2">
+              <Label htmlFor="email">Work Email</Label>
+              <Input
+                id="email"
+                type="email"
+                placeholder="Enter your work email"
+                value={email}
+                onChange={(e) => setEmail(e.target.value)}
+                required
+              />
+            </div>
+            
+            <div className="space-y-2">
+              <Label htmlFor="password">Password</Label>
+              <div className="relative">
+                <Input
+                  id="password"
+                  type={showPassword ? "text" : "password"}
+                  placeholder="Create a password"
+                  value={password}
+                  onChange={(e) => setPassword(e.target.value)}
+                  required
+                />
+                <Button
+                  type="button"
+                  variant="ghost"
+                  size="icon"
+                  className="absolute right-0 top-0 h-full px-3 hover:bg-transparent"
+                  onClick={() => setShowPassword(!showPassword)}
+                >
+                  {showPassword ? (
+                    <EyeOff className="h-4 w-4 text-neutral-500" />
+                  ) : (
+                    <Eye className="h-4 w-4 text-neutral-500" />
+                  )}
+                </Button>
+              </div>
+              
+              {password && (
+                <div className="text-xs space-y-1 mt-2">
+                  <p className="text-neutral-600 mb-1">Password requirements:</p>
+                  <div className="space-y-1">
+                    <div className={`flex items-center gap-2 ${passwordRequirements.length ? 'text-green-600' : 'text-neutral-500'}`}>
+                      <div className={`w-1.5 h-1.5 rounded-full ${passwordRequirements.length ? 'bg-green-600' : 'bg-neutral-300'}`} />
+                      At least 8 characters
+                    </div>
+                    <div className={`flex items-center gap-2 ${passwordRequirements.hasLetter ? 'text-green-600' : 'text-neutral-500'}`}>
+                      <div className={`w-1.5 h-1.5 rounded-full ${passwordRequirements.hasLetter ? 'bg-green-600' : 'bg-neutral-300'}`} />
+                      Contains letters
+                    </div>
+                    <div className={`flex items-center gap-2 ${passwordRequirements.hasNumber ? 'text-green-600' : 'text-neutral-500'}`}>
+                      <div className={`w-1.5 h-1.5 rounded-full ${passwordRequirements.hasNumber ? 'bg-green-600' : 'bg-neutral-300'}`} />
+                      Contains numbers
+                    </div>
+                  </div>
+                  <p className="text-neutral-500 italic mt-2">
+                    No, 'password123' doesn't count 😉
+                  </p>
+                </div>
+              )}
+            </div>
+
+            <Button 
+              type="submit" 
+              className="w-full bg-blue-600 hover:bg-blue-700 text-white font-semibold py-3 rounded-md transition-colors"
+              disabled={!isPasswordValid}
+            >
+              Create Account
+            </Button>
+          </form>
+
+          <div className="text-center">
+            <p className="text-neutral-600 text-sm">
+              Already have an account?{' '}
+              <Link 
+                to="/signin" 
+                className="text-blue-600 hover:text-blue-700 font-medium transition-colors"
+              >
+                Sign In
+              </Link>
+            </p>
+          </div>
+        </CardContent>
+      </Card>
+    </div>
+  );
+};
+
+export default SignUp;
