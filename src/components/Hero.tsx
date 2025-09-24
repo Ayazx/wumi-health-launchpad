@@ -30,6 +30,8 @@ const Hero = ({ variant = 'trust' }: HeroProps) => {
   const [splineApp, setSplineApp] = useState(null);
   const [isHovering, setIsHovering] = useState(false);
   const [brainObject, setBrainObject] = useState(null);
+  const [idleRotation, setIdleRotation] = useState(0);
+  const [animationFrame, setAnimationFrame] = useState(null);
 
   useEffect(() => {
     // Set target values
@@ -129,15 +131,22 @@ const Hero = ({ variant = 'trust' }: HeroProps) => {
   const startIdleAnimation = (brainObj) => {
     if (!brainObj) return;
     
-    // Initialize rotation if needed
-    if (brainObj.rotation.x !== 0) brainObj.rotation.x = 0;
-    if (brainObj.rotation.z !== 0) brainObj.rotation.z = 0;
+    // Clear any existing animation
+    if (animationFrame) {
+      cancelAnimationFrame(animationFrame);
+    }
+    
+    // Reset vertical rotation to 0
+    brainObj.rotation.x = 0;
+    brainObj.rotation.z = 0;
     
     // Start continuous horizontal rotation
     const animate = () => {
       if (!isHovering && brainObj) {
-        brainObj.rotation.y += 0.008; // Smooth continuous rotation
-        requestAnimationFrame(animate);
+        setIdleRotation(prev => prev + 0.008);
+        brainObj.rotation.y = idleRotation;
+        const frameId = requestAnimationFrame(animate);
+        setAnimationFrame(frameId);
       }
     };
     animate();
@@ -146,25 +155,36 @@ const Hero = ({ variant = 'trust' }: HeroProps) => {
   const handleMouseMove = (event) => {
     if (!isHovering || !brainObject) return;
     
+    // Stop idle animation when hovering
+    if (animationFrame) {
+      cancelAnimationFrame(animationFrame);
+      setAnimationFrame(null);
+    }
+    
     const rect = event.currentTarget.getBoundingClientRect();
     const centerX = rect.left + rect.width / 2;
     const centerY = rect.top + rect.height / 2;
     
-    // Calculate mouse position relative to center
+    // Calculate normalized mouse position (-1 to 1)
     const mouseX = (event.clientX - centerX) / (rect.width / 2);
     const mouseY = (event.clientY - centerY) / (rect.height / 2);
     
-    // Convert to rotation values (with limits for natural movement)
-    const targetRotationY = mouseX * 0.5; // Horizontal follow
-    const targetRotationX = -mouseY * 0.3; // Vertical follow (inverted for natural feel)
+    // Map cursor position to rotation (with natural limits)
+    const targetRotationY = mouseX * Math.PI * 0.3; // Horizontal follow
+    const targetRotationX = -mouseY * Math.PI * 0.2; // Vertical tilt (inverted for natural feel)
     
-    // Smooth interpolation to target rotation
-    brainObject.rotation.y += (targetRotationY - brainObject.rotation.y) * 0.1;
-    brainObject.rotation.x += (targetRotationX - brainObject.rotation.x) * 0.1;
+    // Smooth interpolation to target rotation (chasing effect)
+    brainObject.rotation.y += (targetRotationY - brainObject.rotation.y) * 0.12;
+    brainObject.rotation.x += (targetRotationX - brainObject.rotation.x) * 0.12;
   };
 
   const handleMouseEnter = () => {
     setIsHovering(true);
+    // Stop idle animation immediately when entering hover
+    if (animationFrame) {
+      cancelAnimationFrame(animationFrame);
+      setAnimationFrame(null);
+    }
   };
 
   const handleMouseLeave = () => {
@@ -173,17 +193,18 @@ const Hero = ({ variant = 'trust' }: HeroProps) => {
     // Smooth reset to idle animation
     if (brainObject) {
       const resetAnimation = () => {
-        // Gradually return to neutral position
+        // Gradually return vertical rotation to 0
         const targetX = 0;
         const currentX = brainObject.rotation.x;
         
         // Smooth interpolation back to horizontal plane
         if (Math.abs(currentX - targetX) > 0.01) {
-          brainObject.rotation.x += (targetX - currentX) * 0.08;
+          brainObject.rotation.x += (targetX - currentX) * 0.1;
           requestAnimationFrame(resetAnimation);
         } else {
+          // Once vertical is reset, resume horizontal idle spinning
           brainObject.rotation.x = 0;
-          // Resume idle spinning
+          setIdleRotation(brainObject.rotation.y); // Continue from current Y position
           startIdleAnimation(brainObject);
         }
       };
