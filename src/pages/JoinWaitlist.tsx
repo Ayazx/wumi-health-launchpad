@@ -111,7 +111,7 @@ const JoinWaitlist = () => {
               </div>
 
               <div className="space-y-2">
-                <Label htmlFor="usage" className="text-white">How do you plan to use Lovable? <span className="text-white/60">(Optional)</span></Label>
+                <Label htmlFor="usage" className="text-white">How do you plan to use Wumi? <span className="text-white/60">(Optional)</span></Label>
                 <Select value={usage} onValueChange={setUsage}>
                   <SelectTrigger className="bg-white/20 backdrop-blur-sm border-0 shadow-inner text-white focus:bg-white/30 transition-all">
                     <SelectValue placeholder="Choose an option" />
