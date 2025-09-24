@@ -151,7 +151,7 @@ const SeeDemo = () => {
           <div className="flex gap-4 justify-center">
             <Button 
               size="lg"
-              className="bg-primary hover:bg-primary/90 text-white font-semibold flex-1 max-w-xs"
+              className="bg-primary hover:bg-primary/90 text-white font-semibold w-48"
             >
               Show Me the Magic
             </Button>
@@ -159,7 +159,7 @@ const SeeDemo = () => {
               variant="outline"
               size="lg"
               asChild
-              className="border-white/20 bg-white/10 backdrop-blur-sm hover:bg-white/20 text-white flex-1 max-w-xs"
+              className="border-white/20 bg-white/10 backdrop-blur-sm hover:bg-white/20 text-white w-48"
             >
               <Link to="/request-demo">Get a Personalized Demo</Link>
             </Button>
