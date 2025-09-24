@@ -148,18 +148,12 @@ const SeeDemo = () => {
         {/* CTA Section */}
         <div className="max-w-2xl mx-auto px-4 text-center pb-20">
           <p className="text-white font-bold mb-6 text-lg">That's just the start. Want the VIP tour?</p>
-          <div className="flex flex-col sm:flex-row gap-4 items-center justify-center">
-            <Button 
-              size="lg"
-              className="bg-primary hover:bg-primary/90 text-white font-semibold w-60"
-            >
-              Show Me the Magic
-            </Button>
+          <div className="flex justify-center">
             <Button 
               variant="outline"
               size="lg"
               asChild
-              className="border-white/20 bg-white/10 backdrop-blur-sm hover:bg-white/20 text-white w-60"
+              className="bg-white/10 backdrop-blur-sm hover:bg-primary hover:text-black text-white w-60 border-0"
             >
               <Link to="/request-demo">Get a Personalized Demo</Link>
             </Button>
