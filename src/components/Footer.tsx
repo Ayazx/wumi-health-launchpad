@@ -58,18 +58,14 @@ const Footer = () => {
               required
               className="bg-white/10 border-white/30 text-white placeholder:text-white/70 backdrop-blur-sm rounded-xl h-14 text-lg shadow-lg shadow-black/10"
             />
-            <Select value={role} onValueChange={setRole} required>
-              <SelectTrigger className="bg-white/10 border-white/30 text-white backdrop-blur-sm rounded-xl h-14 text-lg shadow-lg shadow-black/10">
-                <SelectValue placeholder="Select your role" />
-              </SelectTrigger>
-              <SelectContent>
-                <SelectItem value="physician">Physician</SelectItem>
-                <SelectItem value="practice-manager">Practice Manager</SelectItem>
-                <SelectItem value="administrator">Administrator</SelectItem>
-                <SelectItem value="billing-specialist">Billing Specialist</SelectItem>
-                <SelectItem value="other">Other</SelectItem>
-              </SelectContent>
-            </Select>
+            <Input
+              type="text"
+              placeholder="Enter your role"
+              value={role}
+              onChange={(e) => setRole(e.target.value)}
+              required
+              className="bg-white/10 border-white/30 text-white placeholder:text-white/70 backdrop-blur-sm rounded-xl h-14 text-lg shadow-lg shadow-black/10"
+            />
             <Button type="submit" variant="hero-outline" size="lg" className="w-full h-14 text-lg font-semibold shadow-xl shadow-black/20 hover:shadow-2xl hover:shadow-black/30 transition-all duration-300">
               Join the Waitlist
             </Button>
