@@ -179,7 +179,7 @@ const Index = () => {
                 </div>
               </div>
               <div className="p-8">
-                <h3 className="font-bold text-neutral-900 mb-3 text-xl group-hover:text-wumi-primary transition-colors whitespace-nowrap">AI Scribe Dashboard</h3>
+                <h3 className="font-bold text-neutral-900 mb-3 text-xl group-hover:text-wumi-primary transition-colors whitespace-nowrap text-center">AI Scribe Dashboard</h3>
                 <p className="text-neutral-700 leading-relaxed">
                   Real-time documentation as you speak with patients
                 </p>
