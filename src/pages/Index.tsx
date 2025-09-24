@@ -213,7 +213,7 @@ const Index = () => {
                 </div>
               </div>
               <div className="p-8">
-                <h3 className="font-bold text-neutral-900 mb-3 text-xl group-hover:text-wumi-accent transition-colors">Revenue Analytics</h3>
+                <h3 className="font-bold text-neutral-900 mb-3 text-xl group-hover:text-wumi-accent transition-colors whitespace-nowrap">Revenue Analytics</h3>
                 <p className="text-neutral-700 leading-relaxed">
                   Track performance and identify revenue opportunities
                 </p>
