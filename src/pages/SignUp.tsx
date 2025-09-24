@@ -39,7 +39,7 @@ const SignUp = () => {
           className="absolute inset-0 w-full h-full pointer-events-none"
           style={{ border: 'none' }}
         />
-        <div className="absolute inset-0 flex items-center justify-center p-4 z-10">
+        <div className="absolute inset-0 flex items-center justify-center p-4 z-10 pointer-events-auto">
           <Card className="w-full max-w-md border-0 bg-white/10 backdrop-blur-md shadow-2xl">
           <CardContent className="text-center py-12 space-y-4">
             <div className="w-16 h-16 bg-green-100 rounded-full flex items-center justify-center mx-auto">
@@ -71,7 +71,7 @@ const SignUp = () => {
         className="absolute inset-0 w-full h-full pointer-events-none"
         style={{ border: 'none' }}
       />
-      <div className="absolute inset-0 flex items-center justify-center p-4 z-10">
+      <div className="absolute inset-0 flex items-center justify-center p-4 z-10 pointer-events-auto">
         <Card className="w-full max-w-md border-0 bg-white/10 backdrop-blur-md shadow-2xl">
         <CardHeader className="text-center space-y-1">
           <CardTitle className="text-2xl font-bold text-neutral-900">Create Your Account</CardTitle>
