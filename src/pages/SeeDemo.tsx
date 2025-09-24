@@ -159,7 +159,7 @@ const SeeDemo = () => {
               variant="outline"
               size="lg"
               asChild
-              className="border-white/20 bg-white/10 backdrop-blur-sm hover:bg-white/20 text-white w-68"
+              className="border-white/20 bg-white/10 backdrop-blur-sm hover:bg-white/20 text-white font-semibold w-68"
             >
               <Link to="/request-demo">Get a Personalized Demo</Link>
             </Button>
