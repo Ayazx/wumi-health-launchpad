@@ -17,14 +17,52 @@ const Hero = ({ variant = 'trust' }: HeroProps) => {
     claimsReview: 0
   });
 
+  const [animatedData, setAnimatedData] = useState({
+    revenue: 0,
+    patients: 0,
+    claimsSuccess: 0,
+    billingQueue: 0,
+    claimsReview: 0
+  });
+
   useEffect(() => {
-    setDashboardData({
+    // Set target values
+    const targets = {
       revenue: Math.floor(Math.random() * 30 + 15), // $15K - $45K
       patients: Math.floor(Math.random() * 40 + 30), // 30-70 patients
       claimsSuccess: Math.floor(Math.random() * 5 + 95), // 95-99%
       billingQueue: Math.floor(Math.random() * 8 + 1), // 1-8 ready
       claimsReview: Math.floor(Math.random() * 5 + 1) // 1-5 flagged
-    });
+    };
+    
+    setDashboardData(targets);
+
+    // Animate numbers from 0 to targets
+    const duration = 2000; // 2 seconds
+    const steps = 60;
+    const stepDuration = duration / steps;
+    let currentStep = 0;
+
+    const timer = setInterval(() => {
+      currentStep++;
+      const progress = currentStep / steps;
+      const easeOutQuart = 1 - Math.pow(1 - progress, 4); // Smooth easing
+
+      setAnimatedData({
+        revenue: Math.floor(targets.revenue * easeOutQuart),
+        patients: Math.floor(targets.patients * easeOutQuart),
+        claimsSuccess: Math.floor(targets.claimsSuccess * easeOutQuart),
+        billingQueue: Math.floor(targets.billingQueue * easeOutQuart),
+        claimsReview: Math.floor(targets.claimsReview * easeOutQuart)
+      });
+
+      if (currentStep >= steps) {
+        clearInterval(timer);
+        setAnimatedData(targets); // Ensure exact final values
+      }
+    }, stepDuration);
+
+    return () => clearInterval(timer);
   }, []);
 
   const heroContent = {
@@ -164,15 +202,15 @@ const Hero = ({ variant = 'trust' }: HeroProps) => {
                 <div className="space-y-4">
                   <div className="grid grid-cols-3 gap-4">
                     <div className="bg-neutral-100 rounded-lg p-3">
-                      <div className="text-lg font-bold text-wumi-primary">${dashboardData.revenue}.{Math.floor(Math.random() * 9)}K</div>
+                      <div className="text-lg font-bold text-wumi-primary">${animatedData.revenue}.{Math.floor(Math.random() * 9)}K</div>
                       <div className="text-xs text-neutral-500">Revenue Today</div>
                     </div>
                     <div className="bg-neutral-100 rounded-lg p-3">
-                      <div className="text-lg font-bold text-red-600">{dashboardData.patients}</div>
+                      <div className="text-lg font-bold text-red-600">{animatedData.patients}</div>
                       <div className="text-xs text-neutral-500">Patients Seen</div>
                     </div>
                     <div className="bg-neutral-100 rounded-lg p-3">
-                      <div className="text-lg font-bold text-wumi-secondary">{dashboardData.claimsSuccess}%</div>
+                      <div className="text-lg font-bold text-wumi-secondary">{animatedData.claimsSuccess}%</div>
                       <div className="text-xs text-neutral-500">Claims Success</div>
                     </div>
                   </div>
@@ -189,11 +227,11 @@ const Hero = ({ variant = 'trust' }: HeroProps) => {
                   
                   <div className="flex items-center justify-between py-2 border-b border-neutral-200">
                     <span className="text-sm">Billing Queue</span>
-                    <span className="text-xs bg-wumi-primary/10 text-wumi-primary px-2 py-1 rounded">{dashboardData.billingQueue} Ready</span>
+                    <span className="text-xs bg-wumi-primary/10 text-wumi-primary px-2 py-1 rounded">{animatedData.billingQueue} Ready</span>
                   </div>
                   <div className="flex items-center justify-between py-2 border-b border-neutral-200">
                     <span className="text-sm">Claims Review</span>
-                    <span className="text-xs bg-red-50 text-red-600 px-2 py-1 rounded">{dashboardData.claimsReview} Flagged</span>
+                    <span className="text-xs bg-red-50 text-red-600 px-2 py-1 rounded">{animatedData.claimsReview} Flagged</span>
                   </div>
                 </div>
               </div>
