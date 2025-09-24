@@ -46,7 +46,7 @@ const SignIn = () => {
                 value={email}
                 onChange={(e) => setEmail(e.target.value)}
                 required
-                className="bg-white/20 backdrop-blur-sm border-0 shadow-inner text-white placeholder:text-white/60 focus:bg-white/30 transition-all"
+                className="bg-white/20 backdrop-blur-sm border-0 shadow-inner text-white placeholder:text-primary/80 focus:bg-white/30 transition-all"
               />
             </div>
             
@@ -60,7 +60,7 @@ const SignIn = () => {
                   value={password}
                   onChange={(e) => setPassword(e.target.value)}
                   required
-                  className="bg-white/20 backdrop-blur-sm border-0 shadow-inner text-white placeholder:text-white/60 focus:bg-white/30 transition-all pr-12"
+                  className="bg-white/20 backdrop-blur-sm border-0 shadow-inner text-white placeholder:text-primary/80 focus:bg-white/30 transition-all pr-12"
                 />
                 <Button
                   type="button"
@@ -78,7 +78,7 @@ const SignIn = () => {
               </div>
             </div>
 
-            <Button type="submit" className="w-full bg-blue-600 hover:bg-blue-700 text-white font-semibold py-3 rounded-md transition-colors">
+            <Button type="submit" className="w-full bg-primary hover:bg-primary/90 text-white font-semibold py-3 rounded-md transition-colors">
               Sign In
             </Button>
           </form>
@@ -95,7 +95,7 @@ const SignIn = () => {
               Don't have an account?{' '}
               <Link 
                 to="/signup" 
-                className="text-blue-600 hover:text-blue-700 font-medium transition-colors"
+                className="text-primary hover:text-primary/80 font-medium transition-colors"
               >
                 Sign Up
               </Link>

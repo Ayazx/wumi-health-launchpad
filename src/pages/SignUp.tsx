@@ -50,7 +50,7 @@ const SignUp = () => {
               Your account has been created successfully. Check your email for verification.
             </CardDescription>
             <Link to="/signin">
-              <Button className="mt-6 bg-blue-600 hover:bg-blue-700 text-white font-semibold">
+              <Button className="mt-6 bg-primary hover:bg-primary/90 text-white font-semibold">
                 Continue to Sign In
               </Button>
             </Link>
@@ -90,7 +90,7 @@ const SignUp = () => {
                 value={fullName}
                 onChange={(e) => setFullName(e.target.value)}
                 required
-                className="bg-white/20 backdrop-blur-sm border-0 shadow-inner text-white placeholder:text-white/60 focus:bg-white/30 transition-all"
+                className="bg-white/20 backdrop-blur-sm border-0 shadow-inner text-white placeholder:text-primary/80 focus:bg-white/30 transition-all"
               />
             </div>
 
@@ -103,7 +103,7 @@ const SignUp = () => {
                 value={email}
                 onChange={(e) => setEmail(e.target.value)}
                 required
-                className="bg-white/20 backdrop-blur-sm border-0 shadow-inner text-white placeholder:text-white/60 focus:bg-white/30 transition-all"
+                className="bg-white/20 backdrop-blur-sm border-0 shadow-inner text-white placeholder:text-primary/80 focus:bg-white/30 transition-all"
               />
             </div>
             
@@ -117,7 +117,7 @@ const SignUp = () => {
                   value={password}
                   onChange={(e) => setPassword(e.target.value)}
                   required
-                  className="bg-white/20 backdrop-blur-sm border-0 shadow-inner text-white placeholder:text-white/60 focus:bg-white/30 transition-all pr-12"
+                  className="bg-white/20 backdrop-blur-sm border-0 shadow-inner text-white placeholder:text-primary/80 focus:bg-white/30 transition-all pr-12"
                 />
                 <Button
                   type="button"
@@ -160,7 +160,7 @@ const SignUp = () => {
 
             <Button 
               type="submit" 
-              className="w-full bg-blue-600 hover:bg-blue-700 text-white font-semibold py-3 rounded-md transition-colors"
+              className="w-full bg-primary hover:bg-primary/90 text-white font-semibold py-3 rounded-md transition-colors"
               disabled={!isPasswordValid}
             >
               Create Account
@@ -172,7 +172,7 @@ const SignUp = () => {
               Already have an account?{' '}
               <Link 
                 to="/signin" 
-                className="text-blue-600 hover:text-blue-700 font-medium transition-colors"
+                className="text-primary hover:text-primary/80 font-medium transition-colors"
               >
                 Sign In
               </Link>
