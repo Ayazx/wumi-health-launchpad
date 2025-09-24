@@ -46,6 +46,7 @@ const SignIn = () => {
                 value={email}
                 onChange={(e) => setEmail(e.target.value)}
                 required
+                className="bg-white/20 backdrop-blur-sm border-0 shadow-inner text-white placeholder:text-white/60 focus:bg-white/30 transition-all"
               />
             </div>
             
@@ -59,6 +60,7 @@ const SignIn = () => {
                   value={password}
                   onChange={(e) => setPassword(e.target.value)}
                   required
+                  className="bg-white/20 backdrop-blur-sm border-0 shadow-inner text-white placeholder:text-white/60 focus:bg-white/30 transition-all pr-12"
                 />
                 <Button
                   type="button"
@@ -68,9 +70,9 @@ const SignIn = () => {
                   onClick={() => setShowPassword(!showPassword)}
                 >
                   {showPassword ? (
-                    <EyeOff className="h-4 w-4 text-neutral-500" />
+                    <EyeOff className="h-4 w-4 text-white/70" />
                   ) : (
-                    <Eye className="h-4 w-4 text-neutral-500" />
+                    <Eye className="h-4 w-4 text-white/70" />
                   )}
                 </Button>
               </div>
