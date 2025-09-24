@@ -90,7 +90,6 @@ const RequestDemo = () => {
                 <Input
                   id="fullName"
                   type="text"
-                  placeholder="Enter your full name"
                   value={fullName}
                   onChange={(e) => setFullName(e.target.value)}
                   required
@@ -103,7 +102,6 @@ const RequestDemo = () => {
                 <Input
                   id="email"
                   type="email"
-                  placeholder="Enter your work email"
                   value={email}
                   onChange={(e) => setEmail(e.target.value)}
                   required
@@ -116,7 +114,6 @@ const RequestDemo = () => {
                 <Input
                   id="company"
                   type="text"
-                  placeholder="Enter your company name"
                   value={company}
                   onChange={(e) => setCompany(e.target.value)}
                   required
@@ -128,7 +125,6 @@ const RequestDemo = () => {
                 <Label htmlFor="message">Anything specific you'd like us to cover? <span className="text-neutral-500">(Optional)</span></Label>
                 <Textarea
                   id="message"
-                  placeholder="Tell us about your specific needs or challenges..."
                   value={message}
                   onChange={(e) => setMessage(e.target.value)}
                   rows={4}

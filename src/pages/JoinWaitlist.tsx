@@ -89,7 +89,6 @@ const JoinWaitlist = () => {
                 <Input
                   id="fullName"
                   type="text"
-                  placeholder="Enter your full name"
                   value={fullName}
                   onChange={(e) => setFullName(e.target.value)}
                   required
@@ -102,7 +101,6 @@ const JoinWaitlist = () => {
                 <Input
                   id="email"
                   type="email"
-                  placeholder="Enter your email"
                   value={email}
                   onChange={(e) => setEmail(e.target.value)}
                   required
@@ -114,7 +112,7 @@ const JoinWaitlist = () => {
                 <Label htmlFor="usage" className="text-white">How do you plan to use Wumi? <span className="text-white/60">(Optional)</span></Label>
                 <Select value={usage} onValueChange={setUsage}>
                   <SelectTrigger className="bg-white/20 backdrop-blur-sm border-0 shadow-inner text-white focus:bg-white/30 transition-all">
-                    <SelectValue placeholder="Choose an option" />
+                    <SelectValue />
                   </SelectTrigger>
                   <SelectContent>
                     <SelectItem value="research">Research</SelectItem>

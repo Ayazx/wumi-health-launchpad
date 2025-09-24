@@ -63,20 +63,18 @@ const Contact = () => {
                       required
                       value={formData.name}
                       onChange={(e) => handleChange('name', e.target.value)}
-                      placeholder="Dr. Jane Smith"
                     />
                   </div>
                   <div>
                     <label className="block text-sm font-medium text-neutral-700 mb-2">
                       Email *
                     </label>
-                    <Input
-                      type="email"
-                      required
-                      value={formData.email}
-                      onChange={(e) => handleChange('email', e.target.value)}
-                      placeholder="jane@clinic.com"
-                    />
+                  <Input
+                    type="email"
+                    required
+                    value={formData.email}
+                    onChange={(e) => handleChange('email', e.target.value)}
+                  />
                   </div>
                 </div>
                 
@@ -87,7 +85,6 @@ const Contact = () => {
                   <Input
                     value={formData.company}
                     onChange={(e) => handleChange('company', e.target.value)}
-                    placeholder="Sunshine Family Medicine"
                   />
                 </div>
                 
@@ -97,7 +94,7 @@ const Contact = () => {
                   </label>
                   <Select value={formData.type} onValueChange={(value) => handleChange('type', value)} required>
                     <SelectTrigger>
-                      <SelectValue placeholder="Select inquiry type" />
+                      <SelectValue />
                     </SelectTrigger>
                     <SelectContent>
                       <SelectItem value="demo">Request a Demo</SelectItem>
@@ -118,7 +115,6 @@ const Contact = () => {
                     rows={4}
                     value={formData.message}
                     onChange={(e) => handleChange('message', e.target.value)}
-                    placeholder="Tell us about your practice and how we can help..."
                   />
                 </div>
                 

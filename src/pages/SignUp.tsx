@@ -86,7 +86,6 @@ const SignUp = () => {
               <Input
                 id="fullName"
                 type="text"
-                placeholder="Enter your full name"
                 value={fullName}
                 onChange={(e) => setFullName(e.target.value)}
                 required
@@ -99,7 +98,6 @@ const SignUp = () => {
               <Input
                 id="email"
                 type="email"
-                placeholder="Enter your work email"
                 value={email}
                 onChange={(e) => setEmail(e.target.value)}
                 required
@@ -113,7 +111,6 @@ const SignUp = () => {
                 <Input
                   id="password"
                   type={showPassword ? "text" : "password"}
-                  placeholder="Create a password"
                   value={password}
                   onChange={(e) => setPassword(e.target.value)}
                   required
