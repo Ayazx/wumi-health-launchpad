@@ -108,26 +108,35 @@ const Hero = ({ variant = 'trust' }: HeroProps) => {
       const brainObj = spline.findObjectByName('Brain') || 
                       spline.findObjectByName('brain') || 
                       spline.findObjectByName('Sphere') ||
-                      spline.scene.children.find(child => child.name.toLowerCase().includes('brain'));
+                      spline.scene.children.find(child => child.name.toLowerCase().includes('brain')) ||
+                      spline.scene.children[0]; // Fallback to first object
       
       if (brainObj) {
+        // Scale up the brain by ~15%
+        brainObj.scale.set(1.15, 1.15, 1.15);
+        
         setBrainObject(brainObj);
         startIdleAnimation(brainObj);
+        console.log('Brain object found and scaled:', brainObj);
+      } else {
+        console.log('No brain object found, available objects:', spline.scene.children);
       }
     } catch (error) {
-      console.log('Brain object setup:', error);
+      console.log('Brain object setup error:', error);
     }
   };
 
   const startIdleAnimation = (brainObj) => {
     if (!brainObj) return;
     
-    // Start gentle horizontal rotation
-    let rotation = 0;
+    // Initialize rotation if needed
+    if (brainObj.rotation.x !== 0) brainObj.rotation.x = 0;
+    if (brainObj.rotation.z !== 0) brainObj.rotation.z = 0;
+    
+    // Start continuous horizontal rotation
     const animate = () => {
       if (!isHovering && brainObj) {
-        rotation += 0.005; // Slow, gentle rotation
-        brainObj.rotation.y = rotation;
+        brainObj.rotation.y += 0.008; // Smooth continuous rotation
         requestAnimationFrame(animate);
       }
     };
@@ -164,10 +173,13 @@ const Hero = ({ variant = 'trust' }: HeroProps) => {
     // Smooth reset to idle animation
     if (brainObject) {
       const resetAnimation = () => {
-        // Gradually return to idle position
-        brainObject.rotation.x += (0 - brainObject.rotation.x) * 0.05;
+        // Gradually return to neutral position
+        const targetX = 0;
+        const currentX = brainObject.rotation.x;
         
-        if (Math.abs(brainObject.rotation.x) > 0.01) {
+        // Smooth interpolation back to horizontal plane
+        if (Math.abs(currentX - targetX) > 0.01) {
+          brainObject.rotation.x += (targetX - currentX) * 0.08;
           requestAnimationFrame(resetAnimation);
         } else {
           brainObject.rotation.x = 0;
