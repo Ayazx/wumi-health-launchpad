@@ -63,20 +63,23 @@ const SeeDemo = () => {
             </CardDescription>
           </CardHeader>
           <CardContent className="space-y-8">
-            {/* Video Demo Section */}
-            <div className="relative">
-              <div className="aspect-video bg-black/20 backdrop-blur-sm rounded-lg flex items-center justify-center border border-white/20">
-                <Button 
-                  size="lg"
-                  className="bg-primary hover:bg-primary/90 text-white rounded-full p-6"
-                >
-                  <Play className="h-8 w-8 ml-1" />
-                </Button>
-              </div>
-              <div className="absolute inset-0 bg-gradient-to-t from-black/40 to-transparent rounded-lg pointer-events-none" />
-              <div className="absolute bottom-4 left-4 text-white">
-                <h4 className="font-semibold">Product Overview</h4>
-                <p className="text-sm text-white/80">3:42 duration</p>
+            <div className="space-y-4">
+              <h3 className="text-xl font-semibold text-white text-center">Product Demo</h3>
+              
+              <div className="relative">
+                <div className="aspect-video bg-white/20 backdrop-blur-sm rounded-lg flex items-center justify-center border border-white/20 overflow-hidden">
+                  <Button 
+                    size="lg"
+                    className="bg-primary hover:bg-primary/90 text-white rounded-full p-6"
+                  >
+                    <Play className="h-8 w-8 ml-1" />
+                  </Button>
+                </div>
+                <div className="absolute inset-0 bg-gradient-to-t from-black/40 to-transparent rounded-lg pointer-events-none" />
+                <div className="absolute bottom-4 left-4 text-white">
+                  <h4 className="font-semibold">Product Overview</h4>
+                  <p className="text-sm text-white/80">3:42 duration</p>
+                </div>
               </div>
             </div>
 
