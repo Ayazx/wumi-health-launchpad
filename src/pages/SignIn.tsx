@@ -4,7 +4,7 @@ import { Input } from '@/components/ui/input';
 import { Label } from '@/components/ui/label';
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/components/ui/card';
 import { Link } from 'react-router-dom';
-import { Eye, EyeOff } from 'lucide-react';
+import { Eye, EyeOff, ArrowLeft } from 'lucide-react';
 
 const SignIn = () => {
   const [email, setEmail] = useState('');
@@ -28,6 +28,12 @@ const SignIn = () => {
         style={{ border: 'none' }}
       />
       <div className="absolute inset-0 flex items-center justify-center p-4 z-10 pointer-events-auto">
+        <Link 
+          to="/" 
+          className="absolute top-6 left-6 p-2 rounded-full bg-white/20 backdrop-blur-sm hover:bg-white/30 transition-all text-white/80 hover:text-white"
+        >
+          <ArrowLeft className="h-5 w-5" />
+        </Link>
         <Card className="w-full max-w-md border-0 bg-white/10 backdrop-blur-md shadow-2xl">
         <CardHeader className="text-center space-y-1">
           <CardTitle className="text-2xl font-bold text-neutral-900">Welcome Back 👋</CardTitle>
