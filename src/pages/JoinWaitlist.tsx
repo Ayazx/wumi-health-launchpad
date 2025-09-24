@@ -24,7 +24,7 @@ const JoinWaitlist = () => {
     return (
       <div className="fixed inset-0 w-full h-full overflow-hidden">
         <iframe 
-          src='https://my.spline.design/abstractgradientbackground-2IQJPyEwMJRSEu3lwhQvN7cC/' 
+          src='https://my.spline.design/animatedbackgroundgradientforweb-QQJp2dBfngHGTzFBGlCKPEmD/' 
           frameBorder='0' 
           width='100%' 
           height='100%'
@@ -61,7 +61,7 @@ const JoinWaitlist = () => {
   return (
     <div className="fixed inset-0 w-full h-full overflow-hidden">
       <iframe 
-        src='https://my.spline.design/abstractgradientbackground-2IQJPyEwMJRSEu3lwhQvN7cC/' 
+        src='https://my.spline.design/animatedbackgroundgradientforweb-QQJp2dBfngHGTzFBGlCKPEmD/' 
         frameBorder='0' 
         width='100%' 
         height='100%'
