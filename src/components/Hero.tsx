@@ -28,6 +28,9 @@ const Hero = ({ variant = 'trust' }: HeroProps) => {
   });
 
   const [splineApp, setSplineApp] = useState(null);
+  const [isHovering, setIsHovering] = useState(false);
+  const [brainObject, setBrainObject] = useState(null);
+  const [idleAnimation, setIdleAnimation] = useState(null);
 
   useEffect(() => {
     // Set target values
@@ -100,22 +103,90 @@ const Hero = ({ variant = 'trust' }: HeroProps) => {
 
   const handleSplineLoad = (spline) => {
     setSplineApp(spline);
-    // Find and control brain animation
+    
+    // Find brain object and set up animations
     try {
-      const brainObj = spline.findObjectByName('Brain') || spline.findObjectByName('brain');
+      const brainObj = spline.findObjectByName('Brain') || 
+                      spline.findObjectByName('brain') || 
+                      spline.findObjectByName('Sphere') ||
+                      spline.scene.children.find(child => child.name.toLowerCase().includes('brain'));
+      
       if (brainObj) {
-        // Start with subtle animation
-        spline.playAnimation(brainObj.id);
+        setBrainObject(brainObj);
+        startIdleAnimation(spline, brainObj);
       }
     } catch (error) {
-      console.log('Brain object not found or animation control not available');
+      console.log('Brain object setup:', error);
+    }
+  };
+
+  const startIdleAnimation = (spline, brainObj) => {
+    // Start gentle horizontal rotation
+    let rotation = 0;
+    const animate = () => {
+      if (!isHovering && brainObj) {
+        rotation += 0.005; // Slow, gentle rotation
+        brainObj.rotation.y = rotation;
+        requestAnimationFrame(animate);
+      }
+    };
+    animate();
+  };
+
+  const handleMouseMove = (event) => {
+    if (!isHovering || !brainObject) return;
+    
+    const rect = event.currentTarget.getBoundingClientRect();
+    const centerX = rect.left + rect.width / 2;
+    const centerY = rect.top + rect.height / 2;
+    
+    // Calculate mouse position relative to center
+    const mouseX = (event.clientX - centerX) / (rect.width / 2);
+    const mouseY = (event.clientY - centerY) / (rect.height / 2);
+    
+    // Convert to rotation values (with limits for natural movement)
+    const targetRotationY = mouseX * 0.5; // Horizontal follow
+    const targetRotationX = -mouseY * 0.3; // Vertical follow (inverted for natural feel)
+    
+    // Smooth interpolation to target rotation
+    brainObject.rotation.y += (targetRotationY - brainObject.rotation.y) * 0.1;
+    brainObject.rotation.x += (targetRotationX - brainObject.rotation.x) * 0.1;
+  };
+
+  const handleMouseEnter = () => {
+    setIsHovering(true);
+  };
+
+  const handleMouseLeave = () => {
+    setIsHovering(false);
+    
+    // Smooth reset to idle animation
+    if (brainObject && splineApp) {
+      const resetAnimation = () => {
+        // Gradually return to idle position
+        brainObject.rotation.x += (0 - brainObject.rotation.x) * 0.05;
+        
+        if (Math.abs(brainObject.rotation.x) > 0.01) {
+          requestAnimationFrame(resetAnimation);
+        } else {
+          brainObject.rotation.x = 0;
+          // Resume idle spinning
+          startIdleAnimation(splineApp, brainObject);
+        }
+      };
+      resetAnimation();
     }
   };
 
   return (
     <section className="pt-20 pb-16 bg-white relative overflow-hidden">
       {/* Interactive Spline Brain Background */}
-      <div className="absolute inset-0 z-0 opacity-90">
+      <div 
+        className="absolute inset-0 z-0 opacity-90"
+        onMouseMove={handleMouseMove}
+        onMouseEnter={handleMouseEnter}
+        onMouseLeave={handleMouseLeave}
+      >
         <Spline
           scene="https://prod.spline.design/animatedholographicbrain-XnEODPs1mgHMorho8PNVNCMU/scene.splinecode"
           onLoad={handleSplineLoad}
