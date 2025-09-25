@@ -3,6 +3,7 @@ import { ArrowRight, Play } from 'lucide-react';
 import wumiLogoMark from '@/assets/wumi-logo-mark.png';
 import { useState, useEffect } from 'react';
 import { Link } from 'react-router-dom';
+import Spline from '@splinetool/react-spline';
 
 interface HeroProps {
   variant?: 'trust' | 'urgency' | 'clinician';
@@ -96,6 +97,10 @@ const Hero = ({ variant = 'trust' }: HeroProps) => {
 
   return (
     <section className="pt-20 pb-16 bg-white relative overflow-hidden">
+      {/* Spline Background */}
+      <div className="absolute inset-0 z-0">
+        <Spline scene="https://prod.spline.design/vzYukMCOf3bmei9x/scene.splinecode" />
+      </div>
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10 pointer-events-none">
         <div className="grid grid-cols-1 lg:grid-cols-2 gap-12 items-start lg:items-center">
           {/* Left Column - Content */}
