@@ -13,6 +13,11 @@ const Hero = ({ variant = 'trust' }: HeroProps) => {
   const brainRef = useRef<any>(null);
   const frameRef = useRef<number>();
   const containerRef = useRef<HTMLDivElement>(null);
+
+  // Refs to avoid stale closures in rAF loop
+  const isHoveringRef = useRef(false);
+  const isDraggingRef = useRef(false);
+  const mousePosRef = useRef({ x: 0, y: 0 });
   
   // Mouse interaction state
   const [isHovering, setIsHovering] = useState(false);
@@ -83,24 +88,19 @@ const Hero = ({ variant = 'trust' }: HeroProps) => {
     }
     
     const animate = () => {
+      // Debug each frame
+      console.log("isHovering:", isHoveringRef.current, "mousePos:", mousePosRef.current);
+
       if (brainRef.current) {
-        if (isDragging) {
-          // Direct drag mode - rotation handled in mouse events
-        } else if (isHovering) {
-          // Cursor chasing mode with smooth delay
-          const containerRect = containerRef.current?.getBoundingClientRect();
-          if (containerRect) {
-            const centerX = containerRect.width / 2;
-            const centerY = containerRect.height / 2;
-            const mouseX = (mousePos.x - centerX) / centerX; // -1 to 1
-            const mouseY = (mousePos.y - centerY) / centerY; // -1 to 1
-            
-            const targetY = mouseX * 0.5;   // horizontal tilt
-            const targetX = -mouseY * 0.3;  // vertical tilt
-            
-            brainRef.current.rotation.y += (targetY - brainRef.current.rotation.y) * 0.1;
-            brainRef.current.rotation.x += (targetX - brainRef.current.rotation.x) * 0.1;
-          }
+        if (isDraggingRef.current) {
+          // Drag rotation handled in mouse events
+        } else if (isHoveringRef.current) {
+          // Cursor chasing with smooth delay using normalized mouse position
+          const targetY = mousePosRef.current.x * 0.5;   // horizontal tilt
+          const targetX = -mousePosRef.current.y * 0.3;  // vertical tilt
+
+          brainRef.current.rotation.y += (targetY - brainRef.current.rotation.y) * 0.1;
+          brainRef.current.rotation.x += (targetX - brainRef.current.rotation.x) * 0.1;
         } else {
           // Idle rotation - 25% faster
           brainRef.current.rotation.y += 0.0125;
@@ -155,26 +155,34 @@ const Hero = ({ variant = 'trust' }: HeroProps) => {
   // Mouse event handlers
   const handleMouseEnter = () => {
     setIsHovering(true);
+    isHoveringRef.current = true;
+    console.log("hover start");
   };
 
   const handleMouseLeave = () => {
     setIsHovering(false);
+    isHoveringRef.current = false;
     setIsDragging(false);
+    isDraggingRef.current = false;
+    console.log("hover end");
   };
 
   const handleMouseMove = (e: React.MouseEvent) => {
     const rect = containerRef.current?.getBoundingClientRect();
     if (rect) {
-      const x = e.clientX - rect.left;
-      const y = e.clientY - rect.top;
-      setMousePos({ x, y });
+      // Normalize to -1..1 relative to container center
+      const mouseX = (e.clientX - rect.left - rect.width / 2) / (rect.width / 2);
+      const mouseY = (e.clientY - rect.top - rect.height / 2) / (rect.height / 2);
 
-      if (isDragging && brainRef.current) {
+      setMousePos({ x: mouseX, y: mouseY });
+      mousePosRef.current = { x: mouseX, y: mouseY };
+
+      if (isDraggingRef.current && brainRef.current) {
         // Direct drag rotation
-        const deltaX = e.clientX - lastMousePos.x;
-        const deltaY = e.clientY - lastMousePos.y;
-        brainRef.current.rotation.y += deltaX * 0.01;
-        brainRef.current.rotation.x += deltaY * 0.01;
+        const dx = e.clientX - lastMousePos.x;
+        const dy = e.clientY - lastMousePos.y;
+        brainRef.current.rotation.y += dx * 0.01;
+        brainRef.current.rotation.x += dy * 0.01;
       }
       
       setLastMousePos({ x: e.clientX, y: e.clientY });
@@ -183,11 +191,13 @@ const Hero = ({ variant = 'trust' }: HeroProps) => {
 
   const handleMouseDown = (e: React.MouseEvent) => {
     setIsDragging(true);
+    isDraggingRef.current = true;
     setLastMousePos({ x: e.clientX, y: e.clientY });
   };
 
   const handleMouseUp = () => {
     setIsDragging(false);
+    isDraggingRef.current = false;
   };
 
   // Global mouse up event to handle drag end outside component
@@ -234,22 +244,25 @@ const Hero = ({ variant = 'trust' }: HeroProps) => {
   return (
     <section className="pt-20 pb-16 bg-white relative overflow-hidden">
       {/* Spline Background */}
-      <div className="absolute inset-0 z-0">
-        <Spline 
-          scene="https://prod.spline.design/vzYukMCOf3bmei9x/scene.splinecode" 
-          onLoad={handleSplineLoad}
-        />
-      </div>
-      <div 
-        ref={containerRef}
-        className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10 pointer-events-none"
-        onMouseEnter={handleMouseEnter}
-        onMouseLeave={handleMouseLeave}
-        onMouseMove={handleMouseMove}
-        onMouseDown={handleMouseDown}
-        onMouseUp={handleMouseUp}
-        style={{ pointerEvents: 'auto' }}
-      >
+        <div className="absolute inset-0 z-0">
+          <div
+            ref={containerRef}
+            onMouseEnter={handleMouseEnter}
+            onMouseLeave={handleMouseLeave}
+            onMouseMove={handleMouseMove}
+            onMouseDown={handleMouseDown}
+            onMouseUp={handleMouseUp}
+            style={{ position: 'absolute', width: '100%', height: '100%', top: 0, left: 0 }}
+          >
+            <Spline 
+              scene="https://prod.spline.design/vzYukMCOf3bmei9x/scene.splinecode" 
+              onLoad={handleSplineLoad}
+            />
+          </div>
+        </div>
+        <div 
+          className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10 pointer-events-none"
+        >
         <div className="grid grid-cols-1 lg:grid-cols-2 gap-12 items-start lg:items-center">
           {/* Left Column - Content */}
           <div className="order-2 lg:order-1 lg:pt-8">
