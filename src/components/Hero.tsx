@@ -12,6 +12,7 @@ interface HeroProps {
 const Hero = ({ variant = 'trust' }: HeroProps) => {
   const brainRef = useRef<any>(null);
   const splineAppRef = useRef<any>(null);
+  const splineContainerRef = useRef<HTMLDivElement>(null);
   const frameRef = useRef<number>();
   const containerRef = useRef<HTMLDivElement>(null);
   const isHoveringRef = useRef(false);
@@ -267,23 +268,22 @@ const Hero = ({ variant = 'trust' }: HeroProps) => {
     }
     
     const animate = () => {
-      if (brainRef.current) {
+      // Apply orbital motion using CSS transforms
+      if (splineContainerRef.current) {
         const t = Date.now() * 0.001;
+        
+        // Calculate orbital position
+        const orbitalX = Math.sin(t) * 30;
+        const orbitalY = Math.sin(t * 0.7) * 15; // half radius for less vertical movement
+        const orbitalZ = Math.cos(t) * 10; // smaller depth movement
+        
+        // Apply CSS transform
+        splineContainerRef.current.style.transform = `translate3d(${orbitalX}px, ${orbitalY}px, ${orbitalZ}px)`;
+      }
 
-        // Exaggerated orbital drift offsets for clear visibility
-        const floatX = Math.sin(t * 0.3) * 2.0;   // exaggerated left-right drift
-        const floatY = Math.cos(t * 0.2) * 2.0;   // exaggerated up-down bob
-        const floatZ = Math.sin(t * 0.4) * 1.5;   // exaggerated in-out drift
-
-        const orbitalX = baseBrainPosition.current.x + floatX;
-        const orbitalY = baseBrainPosition.current.y + floatY;
-        const orbitalZ = baseBrainPosition.current.z + floatZ;
-
+      if (brainRef.current) {
         if (isDragging) {
-          // Drag mode: apply orbital position directly
-          brainRef.current.position.x = orbitalX;
-          brainRef.current.position.y = orbitalY;
-          brainRef.current.position.z = orbitalZ;
+          // Keep existing drag logic without orbital position interference
         } else {
           // Idle spin
           brainRef.current.rotation.y += 0.0125;
@@ -297,19 +297,22 @@ const Hero = ({ variant = 'trust' }: HeroProps) => {
               const radius = 150;
 
               if (distance < radius) {
-                brainRef.current.position.x = orbitalX + dx * 0.005;
-                brainRef.current.position.y = orbitalY - dy * 0.005;
-                brainRef.current.position.z = orbitalZ;
+                // Apply subtle hover tilt
+                brainRef.current.position.x = dx * 0.005;
+                brainRef.current.position.y = -dy * 0.005;
+                brainRef.current.position.z = 0;
               } else {
-                brainRef.current.position.x = orbitalX;
-                brainRef.current.position.y = orbitalY;
-                brainRef.current.position.z = orbitalZ;
+                // Reset to center
+                brainRef.current.position.x = 0;
+                brainRef.current.position.y = 0;
+                brainRef.current.position.z = 0;
               }
             }
           } else {
-            brainRef.current.position.x = orbitalX;
-            brainRef.current.position.y = orbitalY;
-            brainRef.current.position.z = orbitalZ;
+            // Reset to center when not hovering
+            brainRef.current.position.x = 0;
+            brainRef.current.position.y = 0;
+            brainRef.current.position.z = 0;
           }
         }
       }
@@ -477,10 +480,12 @@ const Hero = ({ variant = 'trust' }: HeroProps) => {
     <section className="pt-20 pb-16 bg-white relative overflow-hidden">
       {/* Spline Background */}
       <div className="absolute inset-0 z-0">
-        <Spline 
-          scene="https://prod.spline.design/vzYukMCOf3bmei9x/scene.splinecode" 
-          onLoad={handleSplineLoad}
-        />
+        <div ref={splineContainerRef} className="spline-orbital-container">
+          <Spline 
+            scene="https://prod.spline.design/vzYukMCOf3bmei9x/scene.splinecode" 
+            onLoad={handleSplineLoad}
+          />
+        </div>
       </div>
       <div 
         ref={containerRef}
