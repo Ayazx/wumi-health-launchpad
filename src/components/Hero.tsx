@@ -121,12 +121,11 @@ const Hero = ({ variant = 'trust' }: HeroProps) => {
       const distance = calculateDistanceToJoinButton(cursorPos.x, cursorPos.y);
       // Use viewport diagonal for smooth scaling across entire screen
       const maxDistance = Math.sqrt(window.innerWidth**2 + window.innerHeight**2);
-      const factor = Math.max(0, 1 - (distance / maxDistance));
+      const linear = Math.max(0, 1 - (distance / maxDistance));
+      const factor = Math.pow(linear, 2.5); // Exponential easing curve
       
       // Interpolate between 60% and 200% of baseRevenue
-      const minMultiplier = 0.6;
-      const maxMultiplier = 2.0;
-      const multiplier = minMultiplier + (maxMultiplier - minMultiplier) * factor;
+      const multiplier = 0.6 + (2.0 - 0.6) * factor;
       
       return baseRevenue * multiplier;
     };
