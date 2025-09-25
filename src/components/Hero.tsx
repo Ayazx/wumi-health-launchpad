@@ -267,24 +267,28 @@ const Hero = ({ variant = 'trust' }: HeroProps) => {
     
     const animate = () => {
       if (brainRef.current) {
-        // Calculate orbital floating motion using time
+        // Calculate orbital floating motion using time - this is the new "center"
         const t = Date.now() * 0.001;
-        const floatingX = baseBrainPosition.current.x + Math.sin(t * 0.5) * 0.2;
-        const floatingY = baseBrainPosition.current.y + Math.cos(t * 0.3) * 0.15;
-        const floatingZ = baseBrainPosition.current.z + Math.sin(t * 0.4) * 0.1;
+        const floatX = Math.sin(t * 0.3) * 0.5;   // left-right drift
+        const floatY = Math.cos(t * 0.2) * 0.3;   // up-down bob
+        const floatZ = Math.sin(t * 0.4) * 0.4;   // in-out drift
+        
+        // Base floating position
+        const baseFloatingX = baseBrainPosition.current.x + floatX;
+        const baseFloatingY = baseBrainPosition.current.y + floatY;
+        const baseFloatingZ = baseBrainPosition.current.z + floatZ;
 
         if (isDragging) {
-          // 🔒 Direct drag mode - rotation handled in mouse events
-          // Apply floating motion to base position
-          brainRef.current.position.x = floatingX;
-          brainRef.current.position.y = floatingY;
-          brainRef.current.position.z = floatingZ;
+          // Apply floating motion during drag - rotation handled in mouse events
+          brainRef.current.position.x = baseFloatingX;
+          brainRef.current.position.y = baseFloatingY;
+          brainRef.current.position.z = baseFloatingZ;
         } else {
           // Always run idle spin
           brainRef.current.rotation.y += 0.0125;
 
           if (isHoveringRef.current) {
-            // Hover chase position logic ONLY (position.x/y), no rotation changes
+            // Hover chase position on top of floating motion
             const containerRect = containerRef.current?.getBoundingClientRect();
             if (containerRect) {
               const dx = mousePosRef.current.x - containerRect.width / 2;
@@ -293,24 +297,22 @@ const Hero = ({ variant = 'trust' }: HeroProps) => {
               const radius = 150;
 
               if (distance < radius) {
-                // Move brain position toward cursor, combined with floating
-                const targetX = floatingX + (dx * 0.005);
-                const targetY = floatingY + (-dy * 0.005);
-                brainRef.current.position.x += (targetX - brainRef.current.position.x) * 0.1;
-                brainRef.current.position.y += (targetY - brainRef.current.position.y) * 0.1;
-                brainRef.current.position.z += (floatingZ - brainRef.current.position.z) * 0.1;
+                // Add cursor chase offset to floating position
+                brainRef.current.position.x = baseFloatingX + (dx * 0.005);
+                brainRef.current.position.y = baseFloatingY + (-dy * 0.005);
+                brainRef.current.position.z = baseFloatingZ;
               } else {
-                // Outside radius - smoothly return to floating position
-                brainRef.current.position.x += (floatingX - brainRef.current.position.x) * 0.05;
-                brainRef.current.position.y += (floatingY - brainRef.current.position.y) * 0.05;
-                brainRef.current.position.z += (floatingZ - brainRef.current.position.z) * 0.05;
+                // Outside radius - just use floating position
+                brainRef.current.position.x = baseFloatingX;
+                brainRef.current.position.y = baseFloatingY;
+                brainRef.current.position.z = baseFloatingZ;
               }
             }
           } else {
-            // Not hovering - smoothly move to floating position
-            brainRef.current.position.x += (floatingX - brainRef.current.position.x) * 0.05;
-            brainRef.current.position.y += (floatingY - brainRef.current.position.y) * 0.05;
-            brainRef.current.position.z += (floatingZ - brainRef.current.position.z) * 0.05;
+            // Not hovering - just use floating position (no interpolation back to center)
+            brainRef.current.position.x = baseFloatingX;
+            brainRef.current.position.y = baseFloatingY;
+            brainRef.current.position.z = baseFloatingZ;
           }
         }
       }
