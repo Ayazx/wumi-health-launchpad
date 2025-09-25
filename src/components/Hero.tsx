@@ -272,10 +272,10 @@ const Hero = ({ variant = 'trust' }: HeroProps) => {
       if (splineContainerRef.current) {
         const t = Date.now() * 0.001;
         
-        // Calculate orbital position
-        const orbitalX = Math.sin(t) * 30;
-        const orbitalY = Math.sin(t * 0.7) * 15; // half radius for less vertical movement
-        const orbitalZ = Math.cos(t) * 10; // smaller depth movement
+        // Calculate orbital position with increased range
+        const orbitalX = Math.sin(t) * 60; // doubled from 30
+        const orbitalY = Math.sin(t * 0.7) * 30; // doubled from 15
+        const orbitalZ = Math.cos(t) * 20; // doubled from 10
         
         // Apply CSS transform
         splineContainerRef.current.style.transform = `translate3d(${orbitalX}px, ${orbitalY}px, ${orbitalZ}px)`;
@@ -447,6 +447,27 @@ const Hero = ({ variant = 'trust' }: HeroProps) => {
     };
   }, []);
 
+  // Hide Spline watermark
+  useEffect(() => {
+    const hideWatermark = setTimeout(() => {
+      const watermark = document.querySelector('.spline-watermark, [class*="watermark"], canvas + div, [class*="spline-watermark"]');
+      if (watermark) {
+        (watermark as HTMLElement).style.display = 'none';
+      }
+      
+      // Also try to hide any overlay divs that might contain watermark
+      const overlays = document.querySelectorAll('div[style*="position: absolute"][style*="pointer-events"]');
+      overlays.forEach(overlay => {
+        if (overlay.textContent?.toLowerCase().includes('spline') || 
+            overlay.textContent?.toLowerCase().includes('watermark')) {
+          (overlay as HTMLElement).style.display = 'none';
+        }
+      });
+    }, 1000);
+    
+    return () => clearTimeout(hideWatermark);
+  }, []);
+
   const heroContent = {
     trust: {
       headline: "The practice management platform trusted by hundreds of clinics",
@@ -480,7 +501,7 @@ const Hero = ({ variant = 'trust' }: HeroProps) => {
     <section className="pt-20 pb-16 bg-white relative overflow-hidden">
       {/* Spline Background */}
       <div className="absolute inset-0 z-0">
-        <div ref={splineContainerRef} className="spline-orbital-container">
+        <div ref={splineContainerRef} className="spline-orbital-container w-full h-full">
           <Spline 
             scene="https://prod.spline.design/vzYukMCOf3bmei9x/scene.splinecode" 
             onLoad={handleSplineLoad}
