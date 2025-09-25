@@ -314,6 +314,9 @@ const Hero = ({ variant = 'trust' }: HeroProps) => {
 
   const handleSplineLoad = (spline: any) => {
     console.log('Loaded spline app:', spline);
+    
+    // Log all top-level spline.scene.children
+    console.log('🌲 Top-level scene children:', spline.scene.children);
 
     // Find the brain object
     const brainObj = spline.findObjectByName('Brain') || 
@@ -324,6 +327,15 @@ const Hero = ({ variant = 'trust' }: HeroProps) => {
 
     if (brainObj) {
       console.log('✅ Found brain object:', brainObj);
+      console.log('🎯 Found brain object:', brainObj);
+      console.log('👶 Brain children:', brainObj.children);
+
+      brainObj.children.forEach((child: any, i: number) => {
+        console.log(
+          `Child[${i}] name=${child.name}, type=${child.type}, isMesh=${child.isMesh}`
+        );
+      });
+
       brainRef.current = brainObj;
       // Capture base position for floating animation
       baseBrainPosition.current = {
