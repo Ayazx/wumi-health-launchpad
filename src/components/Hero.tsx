@@ -447,28 +447,71 @@ const Hero = ({ variant = 'trust' }: HeroProps) => {
     };
   }, []);
 
-  // Enhanced watermark removal with continuous checking
+  // Comprehensive watermark removal strategy
   useEffect(() => {
-    const hideWatermark = setInterval(() => {
-      // Try multiple selectors as Spline might use different classes
-      const watermark = document.querySelector(
-        '.spline-watermark, ' +
-        '[class*="watermark"], ' +
-        'canvas + div, ' +
-        'canvas ~ div[style*="pointer-events: none"], ' +
-        'div[style*="bottom: 0"][style*="right: 0"]'
-      );
+    const hideSplineWatermark = () => {
+      // Search for all divs that might be the watermark
+      const allDivs = document.querySelectorAll('div');
       
-      if (watermark) {
-        (watermark as HTMLElement).style.display = 'none';
-        clearInterval(hideWatermark); // Stop checking once found
-      }
-    }, 100);
+      allDivs.forEach((div) => {
+        const style = window.getComputedStyle(div);
+        const innerHTML = div.innerHTML.toLowerCase();
+        
+        // Check for typical watermark characteristics
+        if (
+          // Position-based checks
+          (style.position === 'absolute' || style.position === 'fixed') &&
+          (style.bottom === '0px' || style.right === '0px') ||
+          // Content-based checks
+          innerHTML.includes('spline') ||
+          innerHTML.includes('watermark') ||
+          // Style-based checks
+          style.pointerEvents === 'none' ||
+          // Check for small divs in corners
+          (parseInt(style.width) < 200 && parseInt(style.height) < 100 &&
+           (style.bottom === '0px' || style.right === '0px'))
+        ) {
+          (div as HTMLElement).style.display = 'none';
+          console.log('Hidden potential watermark:', div);
+        }
+      });
+      
+      // Also check for canvas siblings
+      const canvases = document.querySelectorAll('canvas');
+      canvases.forEach((canvas) => {
+        const nextSibling = canvas.nextElementSibling;
+        if (nextSibling && nextSibling.tagName === 'DIV') {
+          (nextSibling as HTMLElement).style.display = 'none';
+        }
+      });
+      
+      // Check iframes too
+      const iframes = document.querySelectorAll('iframe');
+      iframes.forEach((iframe) => {
+        try {
+          const iframeDoc = iframe.contentDocument || iframe.contentWindow?.document;
+          if (iframeDoc) {
+            const watermarks = iframeDoc.querySelectorAll('div');
+            watermarks.forEach((div) => {
+              if (div.innerHTML.toLowerCase().includes('spline')) {
+                (div as HTMLElement).style.display = 'none';
+              }
+            });
+          }
+        } catch (e) {
+          // Cross-origin iframe, can't access
+        }
+      });
+    };
+
+    // Run immediately and then periodically
+    hideSplineWatermark();
+    const interval = setInterval(hideSplineWatermark, 500);
     
-    // Clean up after 5 seconds if not found
-    setTimeout(() => clearInterval(hideWatermark), 5000);
+    // Stop after 10 seconds
+    setTimeout(() => clearInterval(interval), 10000);
     
-    return () => clearInterval(hideWatermark);
+    return () => clearInterval(interval);
   }, []);
 
   const heroContent = {

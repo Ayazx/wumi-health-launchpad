@@ -99,11 +99,12 @@
   }
 }
 
-/* Hide Spline watermark */
-.spline-orbital-container .spline-watermark,
-.spline-orbital-container [class*="watermark"],
-.spline-orbital-container canvas + div,
-.spline-orbital-container [class*="spline-watermark"] {
+/* Comprehensive Spline watermark hiding */
+canvas + div,
+canvas ~ div[style*="position"],
+div[style*="bottom: 0"][style*="right: 0"],
+*[class*="spline-watermark"],
+*[id*="spline-watermark"] {
   display: none !important;
   visibility: hidden !important;
   opacity: 0 !important;
