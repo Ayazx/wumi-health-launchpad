@@ -88,14 +88,16 @@ const Hero = ({ variant = 'trust' }: HeroProps) => {
           // Direct drag mode - rotation handled in mouse events
         } else if (isHovering) {
           // Cursor chasing mode with smooth delay
-          const rect = containerRef.current?.getBoundingClientRect();
-          if (rect) {
-            const mouseX = (mousePos.x - rect.width / 2) / (rect.width / 2);
-            const mouseY = (mousePos.y - rect.height / 2) / (rect.height / 2);
-
+          const containerRect = containerRef.current?.getBoundingClientRect();
+          if (containerRect) {
+            const centerX = containerRect.width / 2;
+            const centerY = containerRect.height / 2;
+            const mouseX = (mousePos.x - centerX) / centerX; // -1 to 1
+            const mouseY = (mousePos.y - centerY) / centerY; // -1 to 1
+            
             const targetY = mouseX * 0.5;   // horizontal tilt
             const targetX = -mouseY * 0.3;  // vertical tilt
-
+            
             brainRef.current.rotation.y += (targetY - brainRef.current.rotation.y) * 0.1;
             brainRef.current.rotation.x += (targetX - brainRef.current.rotation.x) * 0.1;
           }
@@ -152,12 +154,10 @@ const Hero = ({ variant = 'trust' }: HeroProps) => {
 
   // Mouse event handlers
   const handleMouseEnter = () => {
-    console.log('Mouse entered - setting isHovering to true');
     setIsHovering(true);
   };
 
   const handleMouseLeave = () => {
-    console.log('Mouse left - setting isHovering to false');
     setIsHovering(false);
     setIsDragging(false);
   };
@@ -234,22 +234,22 @@ const Hero = ({ variant = 'trust' }: HeroProps) => {
   return (
     <section className="pt-20 pb-16 bg-white relative overflow-hidden">
       {/* Spline Background */}
-      <div 
-        ref={containerRef}
-        className="absolute inset-0 z-0"
-        onMouseEnter={handleMouseEnter}
-        onMouseLeave={handleMouseLeave}
-        onMouseMove={handleMouseMove}
-        onMouseDown={handleMouseDown}
-        onMouseUp={handleMouseUp}
-        style={{ position: 'absolute', width: '100%', height: '100%' }}
-      >
+      <div className="absolute inset-0 z-0">
         <Spline 
           scene="https://prod.spline.design/vzYukMCOf3bmei9x/scene.splinecode" 
           onLoad={handleSplineLoad}
         />
       </div>
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10 pointer-events-none">
+      <div 
+        ref={containerRef}
+        className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10 pointer-events-none"
+        onMouseEnter={handleMouseEnter}
+        onMouseLeave={handleMouseLeave}
+        onMouseMove={handleMouseMove}
+        onMouseDown={handleMouseDown}
+        onMouseUp={handleMouseUp}
+        style={{ pointerEvents: 'auto' }}
+      >
         <div className="grid grid-cols-1 lg:grid-cols-2 gap-12 items-start lg:items-center">
           {/* Left Column - Content */}
           <div className="order-2 lg:order-1 lg:pt-8">
