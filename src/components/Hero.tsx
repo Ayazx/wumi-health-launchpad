@@ -119,9 +119,9 @@ const Hero = ({ variant = 'trust' }: HeroProps) => {
 
     const calculateTargetRevenue = () => {
       const distance = calculateDistanceToJoinButton(cursorPos.x, cursorPos.y);
-      const maxDistance = 300;
-      const clampedDistance = Math.min(distance, maxDistance);
-      const factor = Math.max(0, 1 - (clampedDistance / maxDistance));
+      // Use viewport diagonal for smooth scaling across entire screen
+      const maxDistance = Math.sqrt(window.innerWidth**2 + window.innerHeight**2);
+      const factor = Math.max(0, 1 - (distance / maxDistance));
       
       // Interpolate between 60% and 200% of baseRevenue
       const minMultiplier = 0.6;
