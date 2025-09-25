@@ -29,6 +29,8 @@ const Hero = ({ variant = 'trust' }: HeroProps) => {
     claimsReview: 0
   });
 
+  const [brainPosition, setBrainPosition] = useState({ top: "50%", left: "50%" });
+
   useEffect(() => {
     // Set target values
     const targets = {
@@ -40,6 +42,12 @@ const Hero = ({ variant = 'trust' }: HeroProps) => {
     };
     
     setDashboardData(targets);
+
+    // Set random brain position on mount
+    setBrainPosition({
+      top: `${Math.random() * 80 + 10}%`,    // keep in 10–90% range
+      left: `${Math.random() * 80 + 10}%`
+    });
 
     // Animate numbers from 0 to targets
     const duration = 2000; // 2 seconds
@@ -79,7 +87,7 @@ const Hero = ({ variant = 'trust' }: HeroProps) => {
     
     const animate = () => {
       if (brainRef.current) {
-        brainRef.current.rotation.y += 0.01; // smooth horizontal spin
+        brainRef.current.rotation.y += 0.0125; // faster horizontal spin
         console.log("Rotating brain Y:", brainRef.current.rotation.y);
       }
       frameRef.current = requestAnimationFrame(animate);
@@ -124,11 +132,11 @@ const Hero = ({ variant = 'trust' }: HeroProps) => {
     const mouseX = (e.clientX - rect.left - rect.width / 2) / (rect.width / 2);
     const mouseY = (e.clientY - rect.top - rect.height / 2) / (rect.height / 2);
 
-    const targetY = mouseX * Math.PI * 0.3; // horizontal follow
-    const targetX = -mouseY * Math.PI * 0.2; // vertical tilt
+    const targetY = mouseX * 0.5;   // small horizontal tilt
+    const targetX = -mouseY * 0.3;  // small vertical tilt
 
-    brainRef.current.rotation.y += (targetY - brainRef.current.rotation.y) * 0.1;
-    brainRef.current.rotation.x += (targetX - brainRef.current.rotation.x) * 0.1;
+    brainRef.current.rotation.y += (targetY - brainRef.current.rotation.y) * 0.15;
+    brainRef.current.rotation.x += (targetX - brainRef.current.rotation.x) * 0.15;
   };
 
   const handleMouseLeave = () => {
@@ -196,10 +204,19 @@ const Hero = ({ variant = 'trust' }: HeroProps) => {
         onMouseMove={handleMouseMove}
         onMouseLeave={handleMouseLeave}
       >
-        <Spline 
-          scene="https://prod.spline.design/vzYukMCOf3bmei9x/scene.splinecode"
-          onLoad={handleSplineLoad}
-        />
+        <div 
+          style={{ 
+            position: "absolute", 
+            top: brainPosition.top, 
+            left: brainPosition.left,
+            transform: "translate(-50%, -50%)"
+          }}
+        >
+          <Spline 
+            scene="https://prod.spline.design/vzYukMCOf3bmei9x/scene.splinecode"
+            onLoad={handleSplineLoad}
+          />
+        </div>
       </div>
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10 pointer-events-none">
         <div className="grid grid-cols-1 lg:grid-cols-2 gap-12 items-start lg:items-center">
