@@ -18,6 +18,7 @@ const buttonVariants = cva(
         // Wumi-specific variants
         hero: "bg-neutral-900 text-white shadow-wumi hover:bg-neutral-700 hover:shadow-lg transform hover:scale-105",
         "hero-outline": "border-2 border-white text-white bg-transparent hover:bg-white hover:text-neutral-900",
+        "hero-secondary": "border-2 border-transparent bg-transparent text-neutral-900 hover:bg-wumi-primary hover:text-white hover:border-wumi-primary transition-all duration-300 ease-out",
         accent: "bg-wumi-accent text-neutral-900 hover:bg-wumi-accent/90 shadow-lg",
         primary: "bg-wumi-primary text-white hover:bg-wumi-primary/90 shadow-wumi",
       },

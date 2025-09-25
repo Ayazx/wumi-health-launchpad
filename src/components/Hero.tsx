@@ -296,7 +296,7 @@ const Hero = ({ variant = 'trust' }: HeroProps) => {
                   <ArrowRight className="ml-2 h-5 w-5 transition-transform group-hover:translate-x-1" />
                 </Link>
               </Button>
-              <Button variant="ghost" size="xl" className="group pointer-events-auto text-neutral-900 hover:bg-wumi-primary hover:text-white transition-all" asChild>
+              <Button variant="hero-secondary" size="xl" className="group pointer-events-auto" asChild>
                 <Link to={content.secondaryCtaLink || "/see-demo"}>
                   <Play className="mr-2 h-5 w-5" />
                   {content.secondaryCta}
