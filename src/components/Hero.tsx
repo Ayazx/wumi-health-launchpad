@@ -317,9 +317,13 @@ const Hero = ({ variant = 'trust' }: HeroProps) => {
     
     // Log all scene children names regardless of whether brainObj is found
     console.log("🔎 Top-level scene children:");
-    spline.scene.children.forEach((child: any, i: number) => {
-      console.log(`Child[${i}] name=${child.name} type=${child.type} isMesh=${child.isMesh}`);
-    });
+    if (spline.scene && spline.scene.children) {
+      spline.scene.children.forEach((child: any, i: number) => {
+        console.log(`Child[${i}] name=${child.name} type=${child.type} isMesh=${child.isMesh}`);
+      });
+    } else {
+      console.warn("⚠️ Scene or scene.children is undefined");
+    }
 
     // Attempt to find brain
     const brainObj =
