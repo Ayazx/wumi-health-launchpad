@@ -217,12 +217,7 @@ const Hero = ({ variant = 'trust' }: HeroProps) => {
         onMouseEnter={handleMouseEnter}
         onMouseLeave={handleMouseLeave}
       >
-        <Spline
-          scene="https://prod.spline.design/vzYukMCOf3bmei9x/scene.splinecode"
-          onLoad={handleSplineLoad}
-          className="w-full h-full"
-          style={{ pointerEvents: 'auto' }}
-        />
+        <Spline scene="https://prod.spline.design/vzYukMCOf3bmei9x/scene.splinecode" onLoad={handleSplineLoad} />
       </div>
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10 pointer-events-none">
         <div className="grid grid-cols-1 lg:grid-cols-2 gap-12 items-start lg:items-center">
