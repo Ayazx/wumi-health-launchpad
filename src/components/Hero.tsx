@@ -10,9 +10,6 @@ interface HeroProps {
 }
 
 const Hero = ({ variant = 'trust' }: HeroProps) => {
-  const brainRef = useRef<any>(null);
-  const frameRef = useRef<number>();
-  
   const [dashboardData, setDashboardData] = useState({
     revenue: 0,
     patients: 0,
@@ -29,8 +26,6 @@ const Hero = ({ variant = 'trust' }: HeroProps) => {
     claimsReview: 0
   });
 
-  const [brainPosition, setBrainPosition] = useState({ top: "50%", left: "50%" });
-
   useEffect(() => {
     // Set target values
     const targets = {
@@ -42,12 +37,6 @@ const Hero = ({ variant = 'trust' }: HeroProps) => {
     };
     
     setDashboardData(targets);
-
-    // Set random brain position on mount
-    setBrainPosition({
-      top: `${Math.random() * 80 + 10}%`,    // keep in 10–90% range
-      left: `${Math.random() * 80 + 10}%`
-    });
 
     // Animate numbers from 0 to targets
     const duration = 2000; // 2 seconds
@@ -74,97 +63,6 @@ const Hero = ({ variant = 'trust' }: HeroProps) => {
       }
     }, stepDuration);
 
-    return () => clearInterval(timer);
-  }, []);
-
-  // Spline brain animation functions
-  const startIdleRotation = () => {
-    if (frameRef.current) {
-      cancelAnimationFrame(frameRef.current);
-    }
-    
-    console.log("🔄 Starting idle rotation for:", brainRef.current?.name);
-    
-    const animate = () => {
-      if (brainRef.current) {
-        brainRef.current.rotation.y += 0.0125; // faster horizontal spin
-        console.log("Rotating brain Y:", brainRef.current.rotation.y);
-      }
-      frameRef.current = requestAnimationFrame(animate);
-    };
-    animate();
-  };
-
-  const handleSplineLoad = (spline: any) => {
-    console.log('Loaded spline app:', spline);
-
-    // Use only findObjectByName - don't access spline.scene.children
-    const brainObj = spline.findObjectByName('Brain') || 
-                     spline.findObjectByName('brain') ||
-                     spline.findObjectByName('Sphere001') ||
-                     spline.findObjectByName('Model') ||
-                     spline.findObjectByName('Sphere');
-
-    if (brainObj) {
-      console.log('✅ Found brain object:', brainObj);
-      brainRef.current = brainObj;
-      startIdleRotation();
-    } else {
-      console.warn('⚠️ Could not find brain by name. Available spline object:', spline);
-      // Try a few more common names
-      const possibleNames = ['Brain', 'brain', 'Sphere001', 'Model', 'Sphere', 'Mesh', 'Object_1'];
-      for (const name of possibleNames) {
-        const obj = spline.findObjectByName(name);
-        if (obj) {
-          console.log(`Found object with name "${name}":`, obj);
-          brainRef.current = obj;
-          startIdleRotation();
-          break;
-        }
-      }
-    }
-  };
-
-  const handleMouseMove = (e: React.MouseEvent) => {
-    if (!brainRef.current) return;
-
-    const rect = e.currentTarget.getBoundingClientRect();
-    const mouseX = (e.clientX - rect.left - rect.width / 2) / (rect.width / 2);
-    const mouseY = (e.clientY - rect.top - rect.height / 2) / (rect.height / 2);
-
-    const targetY = mouseX * 0.5;   // small horizontal tilt
-    const targetX = -mouseY * 0.3;  // small vertical tilt
-
-    brainRef.current.rotation.y += (targetY - brainRef.current.rotation.y) * 0.15;
-    brainRef.current.rotation.x += (targetX - brainRef.current.rotation.x) * 0.15;
-  };
-
-  const handleMouseLeave = () => {
-    if (frameRef.current) {
-      cancelAnimationFrame(frameRef.current);
-    }
-    
-    const reset = () => {
-      if (!brainRef.current) return;
-      const diffX = 0 - brainRef.current.rotation.x;
-      if (Math.abs(diffX) > 0.01) {
-        brainRef.current.rotation.x += diffX * 0.08;
-        requestAnimationFrame(reset);
-      } else {
-        brainRef.current.rotation.x = 0;
-        startIdleRotation(); // resume idle spin
-      }
-    };
-    reset();
-  };
-
-  // Cleanup animation frame on unmount
-  useEffect(() => {
-    return () => {
-      if (frameRef.current) {
-        cancelAnimationFrame(frameRef.current);
-      }
-    };
   }, []);
 
   const heroContent = {
@@ -199,24 +97,8 @@ const Hero = ({ variant = 'trust' }: HeroProps) => {
   return (
     <section className="pt-20 pb-16 bg-white relative overflow-hidden">
       {/* Spline Background */}
-      <div 
-        className="absolute inset-0 z-0"
-        onMouseMove={handleMouseMove}
-        onMouseLeave={handleMouseLeave}
-      >
-        <div 
-          style={{ 
-            position: "absolute", 
-            top: brainPosition.top, 
-            left: brainPosition.left,
-            transform: "translate(-50%, -50%)"
-          }}
-        >
-          <Spline 
-            scene="https://prod.spline.design/vzYukMCOf3bmei9x/scene.splinecode"
-            onLoad={handleSplineLoad}
-          />
-        </div>
+      <div className="absolute inset-0 z-0">
+        <Spline scene="https://prod.spline.design/vzYukMCOf3bmei9x/scene.splinecode" />
       </div>
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10 pointer-events-none">
         <div className="grid grid-cols-1 lg:grid-cols-2 gap-12 items-start lg:items-center">
