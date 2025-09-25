@@ -15,6 +15,7 @@ const Hero = ({ variant = 'trust' }: HeroProps) => {
   const containerRef = useRef<HTMLDivElement>(null);
   const isHoveringRef = useRef(false);
   const mousePosRef = useRef({ x: 0, y: 0 });
+  const baseBrainPosition = useRef({ x: 0, y: 0, z: 0 });
   
   // Mouse interaction state
   const [isHovering, setIsHovering] = useState(false);
@@ -266,8 +267,18 @@ const Hero = ({ variant = 'trust' }: HeroProps) => {
     
     const animate = () => {
       if (brainRef.current) {
+        // Calculate orbital floating motion using time
+        const t = Date.now() * 0.001;
+        const floatingX = baseBrainPosition.current.x + Math.sin(t * 0.5) * 0.2;
+        const floatingY = baseBrainPosition.current.y + Math.cos(t * 0.3) * 0.15;
+        const floatingZ = baseBrainPosition.current.z + Math.sin(t * 0.4) * 0.1;
+
         if (isDragging) {
           // 🔒 Direct drag mode - rotation handled in mouse events
+          // Apply floating motion to base position
+          brainRef.current.position.x = floatingX;
+          brainRef.current.position.y = floatingY;
+          brainRef.current.position.z = floatingZ;
         } else {
           // Always run idle spin
           brainRef.current.rotation.y += 0.0125;
@@ -280,23 +291,26 @@ const Hero = ({ variant = 'trust' }: HeroProps) => {
               const dy = mousePosRef.current.y - containerRect.height / 2;
               const distance = Math.sqrt(dx * dx + dy * dy);
               const radius = 150;
-              // Debug
-              console.log('hover active, dx:', dx.toFixed(1), 'dy:', dy.toFixed(1), 'distance:', distance.toFixed(1));
 
               if (distance < radius) {
-                // Move brain position toward cursor
-                brainRef.current.position.x += ((dx * 0.005) - brainRef.current.position.x) * 0.1;
-                brainRef.current.position.y += ((-dy * 0.005) - brainRef.current.position.y) * 0.1;
+                // Move brain position toward cursor, combined with floating
+                const targetX = floatingX + (dx * 0.005);
+                const targetY = floatingY + (-dy * 0.005);
+                brainRef.current.position.x += (targetX - brainRef.current.position.x) * 0.1;
+                brainRef.current.position.y += (targetY - brainRef.current.position.y) * 0.1;
+                brainRef.current.position.z += (floatingZ - brainRef.current.position.z) * 0.1;
               } else {
-                // Outside radius - smoothly return to center
-                brainRef.current.position.x += (0 - brainRef.current.position.x) * 0.05;
-                brainRef.current.position.y += (0 - brainRef.current.position.y) * 0.05;
+                // Outside radius - smoothly return to floating position
+                brainRef.current.position.x += (floatingX - brainRef.current.position.x) * 0.05;
+                brainRef.current.position.y += (floatingY - brainRef.current.position.y) * 0.05;
+                brainRef.current.position.z += (floatingZ - brainRef.current.position.z) * 0.05;
               }
             }
           } else {
-            // Not hovering - smoothly return to center
-            brainRef.current.position.x += (0 - brainRef.current.position.x) * 0.05;
-            brainRef.current.position.y += (0 - brainRef.current.position.y) * 0.05;
+            // Not hovering - smoothly move to floating position
+            brainRef.current.position.x += (floatingX - brainRef.current.position.x) * 0.05;
+            brainRef.current.position.y += (floatingY - brainRef.current.position.y) * 0.05;
+            brainRef.current.position.z += (floatingZ - brainRef.current.position.z) * 0.05;
           }
         }
       }
@@ -318,6 +332,12 @@ const Hero = ({ variant = 'trust' }: HeroProps) => {
     if (brainObj) {
       console.log('✅ Found brain object:', brainObj);
       brainRef.current = brainObj;
+      // Capture base position for floating animation
+      baseBrainPosition.current = {
+        x: brainObj.position.x,
+        y: brainObj.position.y,
+        z: brainObj.position.z
+      };
       startRotation();
     } else {
       console.warn('⚠️ Could not find brain by name');
@@ -328,6 +348,12 @@ const Hero = ({ variant = 'trust' }: HeroProps) => {
         if (obj) {
           console.log(`Found object with name "${name}":`, obj);
           brainRef.current = obj;
+          // Capture base position for floating animation
+          baseBrainPosition.current = {
+            x: obj.position.x,
+            y: obj.position.y,
+            z: obj.position.z
+          };
           startRotation();
           break;
         }
