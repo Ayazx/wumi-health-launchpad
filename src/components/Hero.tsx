@@ -447,6 +447,43 @@ const Hero = ({ variant = 'trust' }: HeroProps) => {
     };
   }, []);
 
+  // Debug watermark candidates
+  useEffect(() => {
+    const logWatermarkCandidates = () => {
+      const allDivs = document.querySelectorAll('div');
+      allDivs.forEach((div, i) => {
+        const style = window.getComputedStyle(div);
+        const inner = div.textContent?.toLowerCase() || '';
+        if (
+          inner.includes('spline') ||
+          inner.includes('watermark') ||
+          (style.position === 'absolute' || style.position === 'fixed')
+        ) {
+          console.log(
+            `[#${i}] name/candidate:`,
+            {
+              text: inner,
+              className: div.className,
+              id: div.id,
+              style: {
+                position: style.position,
+                bottom: style.bottom,
+                right: style.right,
+                width: style.width,
+                height: style.height,
+                zIndex: style.zIndex,
+              },
+            },
+            div
+          );
+        }
+      });
+    };
+
+    // Run once after mount
+    setTimeout(logWatermarkCandidates, 1500);
+  }, []);
+
 
   const heroContent = {
     trust: {
