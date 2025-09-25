@@ -75,9 +75,12 @@ const Hero = ({ variant = 'trust' }: HeroProps) => {
       cancelAnimationFrame(frameRef.current);
     }
     
+    console.log("🔄 Starting idle rotation for:", brainRef.current?.name);
+    
     const animate = () => {
       if (brainRef.current) {
         brainRef.current.rotation.y += 0.01; // smooth horizontal spin
+        console.log("Rotating brain Y:", brainRef.current.rotation.y);
       }
       frameRef.current = requestAnimationFrame(animate);
     };
@@ -85,15 +88,25 @@ const Hero = ({ variant = 'trust' }: HeroProps) => {
   };
 
   const handleSplineLoad = (spline: any) => {
+    console.log("All scene children:", spline.scene.children);
+    
     const obj = spline.findObjectByName('Brain') ||
                 spline.findObjectByName('brain') ||
+                spline.findObjectByName('Sphere001') ||
+                spline.findObjectByName('Model') ||
                 spline.scene.children.find((child: any) =>
-                  child.name.toLowerCase().includes('brain')
+                  child.name.toLowerCase().includes('brain') ||
+                  child.name.toLowerCase().includes('sphere') ||
+                  child.name.toLowerCase().includes('model')
                 );
 
     if (obj) {
+      console.log("✅ Found brain:", obj.name);
       brainRef.current = obj;
       startIdleRotation();
+    } else {
+      console.warn("⚠️ Brain object not found. Scene children:", spline.scene.children);
+      console.warn("Available object names:", spline.scene.children.map((child: any) => child.name));
     }
   };
 
