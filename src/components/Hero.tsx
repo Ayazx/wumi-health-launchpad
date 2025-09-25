@@ -269,10 +269,10 @@ const Hero = ({ variant = 'trust' }: HeroProps) => {
       if (brainRef.current) {
         const t = Date.now() * 0.001;
 
-        // Orbital drift offsets
-        const floatX = Math.sin(t * 0.3) * 0.5;
-        const floatY = Math.cos(t * 0.2) * 0.3;
-        const floatZ = Math.sin(t * 0.4) * 0.4;
+        // Exaggerated orbital drift offsets for clear visibility
+        const floatX = Math.sin(t * 0.3) * 2.0;   // exaggerated left-right drift
+        const floatY = Math.cos(t * 0.2) * 2.0;   // exaggerated up-down bob
+        const floatZ = Math.sin(t * 0.4) * 1.5;   // exaggerated in-out drift
 
         const orbitalX = baseBrainPosition.current.x + floatX;
         const orbitalY = baseBrainPosition.current.y + floatY;
