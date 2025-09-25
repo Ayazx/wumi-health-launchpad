@@ -1,10 +1,8 @@
 import { Button } from '@/components/ui/button';
 import { ArrowRight, Play } from 'lucide-react';
 import wumiLogoMark from '@/assets/wumi-logo-mark.png';
-import { useState, useEffect, useRef } from 'react';
+import { useState, useEffect } from 'react';
 import { Link } from 'react-router-dom';
-import Spline from '@splinetool/react-spline';
-import '../styles/spline-overrides.css';
 
 interface HeroProps {
   variant?: 'trust' | 'urgency' | 'clinician';
@@ -26,11 +24,6 @@ const Hero = ({ variant = 'trust' }: HeroProps) => {
     billingQueue: 0,
     claimsReview: 0
   });
-
-  const [splineApp, setSplineApp] = useState(null);
-  const [isHovering, setIsHovering] = useState(false);
-  const [brainObject, setBrainObject] = useState(null);
-  const animationFrameRef = useRef(null);
 
   useEffect(() => {
     // Set target values
@@ -72,11 +65,6 @@ const Hero = ({ variant = 'trust' }: HeroProps) => {
     return () => clearInterval(timer);
   }, []);
 
-  // Cleanup animation frame on unmount
-  useEffect(() => {
-    return () => cancelFrame();
-  }, []);
-
   const heroContent = {
     trust: {
       headline: "The practice management platform trusted by hundreds of clinics",
@@ -106,119 +94,8 @@ const Hero = ({ variant = 'trust' }: HeroProps) => {
 
   const content = heroContent[variant];
 
-  const handleSplineLoad = (spline) => {
-    setSplineApp(spline);
-    
-    // Find brain object and set up animations
-    try {
-      const brainObj = spline.findObjectByName('Brain') || 
-                      spline.findObjectByName('brain') || 
-                      spline.findObjectByName('Sphere') ||
-                      spline.scene.children.find(child => child.name.toLowerCase().includes('brain')) ||
-                      spline.scene.children[0]; // Fallback to first object
-      
-      if (brainObj) {
-        // Scale up the brain by ~15%
-        brainObj.scale.set(1.15, 1.15, 1.15);
-        
-        setBrainObject(brainObj);
-        startIdleAnimation(brainObj);
-        console.log('Brain object found and scaled:', brainObj);
-      } else {
-        console.log('No brain object found, available objects:', spline.scene.children);
-      }
-    } catch (error) {
-      console.log('Brain object setup error:', error);
-    }
-  };
-
-  const cancelFrame = () => {
-    if (animationFrameRef.current) {
-      cancelAnimationFrame(animationFrameRef.current);
-      animationFrameRef.current = null;
-    }
-  };
-
-  const startIdleAnimation = (brainObj) => {
-    if (!brainObj) return;
-    
-    cancelFrame(); // Clear any existing animation
-    
-    // Reset vertical rotation to 0
-    brainObj.rotation.x = 0;
-    brainObj.rotation.z = 0;
-    
-    // Start continuous horizontal rotation
-    const animate = () => {
-      if (!isHovering && brainObj) {
-        brainObj.rotation.y += 0.008; // Direct rotation increment
-        animationFrameRef.current = requestAnimationFrame(animate);
-      }
-    };
-    animate();
-  };
-
-  const handleMouseMove = (event) => {
-    if (!isHovering || !brainObject) return;
-    
-    const rect = event.currentTarget.getBoundingClientRect();
-    const centerX = rect.left + rect.width / 2;
-    const centerY = rect.top + rect.height / 2;
-    
-    // Calculate normalized mouse position (-1 to 1)
-    const mouseX = (event.clientX - centerX) / (rect.width / 2);
-    const mouseY = (event.clientY - centerY) / (rect.height / 2);
-    
-    // Map cursor position to rotation (with natural limits)
-    const targetRotationY = mouseX * Math.PI * 0.3; // Horizontal follow
-    const targetRotationX = -mouseY * Math.PI * 0.2; // Vertical tilt (inverted for natural feel)
-    
-    // Smooth interpolation to target rotation (chasing effect)
-    brainObject.rotation.y += (targetRotationY - brainObject.rotation.y) * 0.1;
-    brainObject.rotation.x += (targetRotationX - brainObject.rotation.x) * 0.1;
-  };
-
-  const handleMouseEnter = () => {
-    setIsHovering(true);
-    cancelFrame(); // Stop idle animation immediately
-  };
-
-  const handleMouseLeave = () => {
-    setIsHovering(false);
-    
-    // Smooth reset to idle animation
-    if (brainObject) {
-      const resetAnimation = () => {
-        // Gradually return vertical rotation to 0
-        const targetX = 0;
-        const currentX = brainObject.rotation.x;
-        
-        // Smooth interpolation back to horizontal plane
-        if (Math.abs(currentX - targetX) > 0.01) {
-          brainObject.rotation.x += (targetX - currentX) * 0.1;
-          requestAnimationFrame(resetAnimation);
-        } else {
-          // Once vertical is reset, resume horizontal idle spinning
-          brainObject.rotation.x = 0;
-          startIdleAnimation(brainObject);
-        }
-      };
-      resetAnimation();
-    }
-  };
-
-
   return (
     <section className="pt-20 pb-16 bg-white relative overflow-hidden">
-      {/* Interactive Spline Brain Background */}
-      <div 
-        className="absolute inset-0 z-0 opacity-90"
-        onMouseMove={handleMouseMove}
-        onMouseEnter={handleMouseEnter}
-        onMouseLeave={handleMouseLeave}
-      >
-        <Spline scene="https://prod.spline.design/vzYukMCOf3bmei9x/scene.splinecode" onLoad={handleSplineLoad} />
-      </div>
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10 pointer-events-none">
         <div className="grid grid-cols-1 lg:grid-cols-2 gap-12 items-start lg:items-center">
           {/* Left Column - Content */}
