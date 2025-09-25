@@ -99,7 +99,7 @@
   }
 }
 
-/* Hide Spline watermark */
+/* Hide Spline watermark - comprehensive rules */
 .spline-orbital-container .spline-watermark,
 .spline-orbital-container [class*="watermark"],
 .spline-orbital-container canvas + div,
@@ -107,4 +107,17 @@
   display: none !important;
   visibility: hidden !important;
   opacity: 0 !important;
+}
+
+/* Hide the stray Spline watermark/glitch div */
+div[style*="bottom"][style*="right"] {
+  display: none !important;
+  visibility: hidden !important;
+  opacity: 0 !important;
+  pointer-events: none !important;
+}
+
+/* Direct targeting based on Tailwind classes */
+div.absolute.bottom-4.right-4 {
+  display: none !important;
 }
