@@ -22,8 +22,13 @@ const Hero = ({ variant = 'trust' }: HeroProps) => {
   const [mousePos, setMousePos] = useState({ x: 0, y: 0 });
   const [lastMousePos, setLastMousePos] = useState({ x: 0, y: 0 });
   
+  // Revenue animation state
+  const [baseRevenue, setBaseRevenue] = useState(0);
+  const [currentRevenue, setCurrentRevenue] = useState(0);
+  const [isHoveringCTA, setIsHoveringCTA] = useState(false);
+  const revenueAnimationRef = useRef<number>();
+
   const [dashboardData, setDashboardData] = useState({
-    revenue: 0,
     patients: 0,
     claimsSuccess: 0,
     billingQueue: 0,
@@ -31,7 +36,6 @@ const Hero = ({ variant = 'trust' }: HeroProps) => {
   });
 
   const [animatedData, setAnimatedData] = useState({
-    revenue: 0,
     patients: 0,
     claimsSuccess: 0,
     billingQueue: 0,
@@ -39,9 +43,13 @@ const Hero = ({ variant = 'trust' }: HeroProps) => {
   });
 
   useEffect(() => {
-    // Set target values
+    // Set baseRevenue once on load (random between $10.2K - $25.6K)
+    const randomBase = Math.random() * (25.6 - 10.2) + 10.2;
+    setBaseRevenue(randomBase);
+    setCurrentRevenue(randomBase);
+
+    // Set target values for other metrics
     const targets = {
-      revenue: Math.floor(Math.random() * 30 + 15), // $15K - $45K
       patients: Math.floor(Math.random() * 40 + 30), // 30-70 patients
       claimsSuccess: Math.floor(Math.random() * 5 + 95), // 95-99%
       billingQueue: Math.floor(Math.random() * 8 + 1), // 1-8 ready
@@ -62,7 +70,6 @@ const Hero = ({ variant = 'trust' }: HeroProps) => {
       const easeOutQuart = 1 - Math.pow(1 - progress, 4); // Smooth easing
 
       setAnimatedData({
-        revenue: Math.floor(targets.revenue * easeOutQuart),
         patients: Math.floor(targets.patients * easeOutQuart),
         claimsSuccess: Math.floor(targets.claimsSuccess * easeOutQuart),
         billingQueue: Math.floor(targets.billingQueue * easeOutQuart),
@@ -77,6 +84,42 @@ const Hero = ({ variant = 'trust' }: HeroProps) => {
 
     return () => clearInterval(timer);
   }, []);
+
+  // Revenue animation effect
+  useEffect(() => {
+    if (revenueAnimationRef.current) {
+      cancelAnimationFrame(revenueAnimationRef.current);
+    }
+
+    const maxRevenue = 30.0; // Target maximum revenue
+    const targetRevenue = isHoveringCTA ? maxRevenue : baseRevenue;
+    
+    const animateRevenue = () => {
+      setCurrentRevenue(prev => {
+        const diff = targetRevenue - prev;
+        const step = diff * 0.08; // Smooth lerp factor
+        
+        // Stop animation when close enough
+        if (Math.abs(diff) < 0.01) {
+          return targetRevenue;
+        }
+        
+        const newValue = prev + step;
+        revenueAnimationRef.current = requestAnimationFrame(animateRevenue);
+        return newValue;
+      });
+    };
+
+    if (baseRevenue > 0) { // Only start animation after baseRevenue is set
+      animateRevenue();
+    }
+
+    return () => {
+      if (revenueAnimationRef.current) {
+        cancelAnimationFrame(revenueAnimationRef.current);
+      }
+    };
+  }, [isHoveringCTA, baseRevenue]);
 
   // Enhanced rotation animation with interaction states
   const startRotation = () => {
@@ -290,13 +333,27 @@ const Hero = ({ variant = 'trust' }: HeroProps) => {
             </p>
             
             <div className="flex flex-col sm:flex-row gap-4 mb-12">
-              <Button variant="hero" size="xl" className="group pointer-events-auto" asChild>
+              <Button 
+                variant="hero" 
+                size="xl" 
+                className="group pointer-events-auto" 
+                onMouseEnter={() => setIsHoveringCTA(true)}
+                onMouseLeave={() => setIsHoveringCTA(false)}
+                asChild
+              >
                 <Link to={content.primaryCtaLink || "/join-waitlist"}>
                   {content.primaryCta}
                   <ArrowRight className="ml-2 h-5 w-5 transition-transform group-hover:translate-x-1" />
                 </Link>
               </Button>
-              <Button variant="hero-secondary" size="xl" className="group pointer-events-auto" asChild>
+              <Button 
+                variant="hero-secondary" 
+                size="xl" 
+                className="group pointer-events-auto"
+                onMouseEnter={() => setIsHoveringCTA(true)}
+                onMouseLeave={() => setIsHoveringCTA(false)}
+                asChild
+              >
                 <Link to={content.secondaryCtaLink || "/see-demo"}>
                   <Play className="mr-2 h-5 w-5" />
                   {content.secondaryCta}
@@ -341,7 +398,7 @@ const Hero = ({ variant = 'trust' }: HeroProps) => {
                 <div className="space-y-4">
                   <div className="grid grid-cols-3 gap-4">
                     <div className="bg-neutral-100 rounded-lg p-3">
-                      <div className="text-lg font-bold text-wumi-primary">${animatedData.revenue}.{Math.floor(Math.random() * 9)}K</div>
+                      <div className="text-lg font-bold text-wumi-primary">${currentRevenue.toFixed(1)}K</div>
                       <div className="text-xs text-neutral-500">Revenue Today</div>
                     </div>
                     <div className="bg-neutral-100 rounded-lg p-3">
