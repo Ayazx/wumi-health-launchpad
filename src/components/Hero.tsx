@@ -25,9 +25,12 @@ const Hero = ({ variant = 'trust' }: HeroProps) => {
   // Revenue animation state
   const [baseRevenue, setBaseRevenue] = useState(0);
   const [currentRevenue, setCurrentRevenue] = useState(0);
+  const [basePatients, setBasePatients] = useState(0);
+  const [currentPatients, setCurrentPatients] = useState(0);
   const [isHoveringJoinButton, setIsHoveringJoinButton] = useState(false);
   const [cursorPos, setCursorPos] = useState({ x: 0, y: 0 });
   const revenueAnimationRef = useRef<number>();
+  const patientsAnimationRef = useRef<number>();
   const joinButtonRef = useRef<HTMLElement | null>(null);
 
   const [dashboardData, setDashboardData] = useState({
@@ -49,6 +52,11 @@ const Hero = ({ variant = 'trust' }: HeroProps) => {
     const randomBase = Math.random() * (155 - 10) + 10;
     setBaseRevenue(randomBase);
     setCurrentRevenue(randomBase);
+
+    // Set basePatients once on load (random between 30 - 70)
+    const randomPatients = Math.floor(Math.random() * (70 - 30) + 30);
+    setBasePatients(randomPatients);
+    setCurrentPatients(randomPatients);
 
     // Set target values for other metrics
     const targets = {
@@ -130,7 +138,21 @@ const Hero = ({ variant = 'trust' }: HeroProps) => {
       return baseRevenue * multiplier;
     };
 
+    const calculateTargetPatients = () => {
+      const distance = calculateDistanceToJoinButton(cursorPos.x, cursorPos.y);
+      // Use viewport diagonal for smooth scaling across entire screen
+      const maxDistance = Math.sqrt(window.innerWidth**2 + window.innerHeight**2);
+      const linear = Math.max(0, 1 - (distance / maxDistance));
+      const factor = Math.pow(linear, 2.5); // Exponential easing curve
+      
+      // Interpolate between 70% and 200% of basePatients
+      const multiplier = 0.7 + (1.3 * factor);
+      
+      return basePatients * multiplier;
+    };
+
     const targetRevenue = calculateTargetRevenue();
+    const targetPatients = calculateTargetPatients();
     
     const animateRevenue = () => {
       setCurrentRevenue(prev => {
@@ -148,16 +170,39 @@ const Hero = ({ variant = 'trust' }: HeroProps) => {
       });
     };
 
+    const animatePatients = () => {
+      setCurrentPatients(prev => {
+        const diff = targetPatients - prev;
+        const step = diff * 0.08; // Smooth lerp factor
+        
+        // Stop animation when close enough
+        if (Math.abs(diff) < 0.01) {
+          return targetPatients;
+        }
+        
+        const newValue = prev + step;
+        patientsAnimationRef.current = requestAnimationFrame(animatePatients);
+        return newValue;
+      });
+    };
+
     if (baseRevenue > 0) { // Only start animation after baseRevenue is set
       animateRevenue();
+    }
+
+    if (basePatients > 0) { // Only start animation after basePatients is set
+      animatePatients();
     }
 
     return () => {
       if (revenueAnimationRef.current) {
         cancelAnimationFrame(revenueAnimationRef.current);
       }
+      if (patientsAnimationRef.current) {
+        cancelAnimationFrame(patientsAnimationRef.current);
+      }
     };
-  }, [baseRevenue, cursorPos]);
+  }, [baseRevenue, basePatients, cursorPos]);
 
   // Enhanced rotation animation with interaction states
   const startRotation = () => {
@@ -449,7 +494,7 @@ const Hero = ({ variant = 'trust' }: HeroProps) => {
                       <div className="text-xs text-neutral-500">Revenue Today</div>
                     </div>
                     <div className="bg-neutral-100 rounded-lg p-3">
-                      <div className="text-lg font-bold text-red-600">{animatedData.patients}</div>
+                      <div className="text-lg font-bold text-red-600">{Math.round(currentPatients)}</div>
                       <div className="text-xs text-neutral-500">Patients Seen</div>
                     </div>
                     <div className="bg-neutral-100 rounded-lg p-3">
