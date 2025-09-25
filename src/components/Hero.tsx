@@ -469,6 +469,32 @@ const Hero = ({ variant = 'trust' }: HeroProps) => {
     return () => clearInterval(interval);
   }, []);
 
+  // Remove watermark inside Spline <spline-viewer>'s shadow DOM
+  useEffect(() => {
+    const tryRemove = () => {
+      const splineViewer = document.querySelector("spline-viewer") as any;
+      if (splineViewer && splineViewer.shadowRoot) {
+        const wm = splineViewer.shadowRoot.querySelector("a.spline-watermark");
+        if (wm) {
+          wm.remove();
+          console.log("Removed Spline watermark inside shadow root");
+          return true;
+        }
+      }
+      return false;
+    };
+
+    // Check periodically for up to 10s
+    const interval = setInterval(() => {
+      if (tryRemove()) clearInterval(interval);
+    }, 1000);
+
+    // Safety timeout
+    setTimeout(() => clearInterval(interval), 10000);
+
+    return () => clearInterval(interval);
+  }, []);
+
 
   const heroContent = {
     trust: {
