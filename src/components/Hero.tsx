@@ -447,29 +447,6 @@ const Hero = ({ variant = 'trust' }: HeroProps) => {
     };
   }, []);
 
-  // Enhanced watermark removal with continuous checking
-  useEffect(() => {
-    const hideWatermark = setInterval(() => {
-      // Try multiple selectors as Spline might use different classes
-      const watermark = document.querySelector(
-        '.spline-watermark, ' +
-        '[class*="watermark"], ' +
-        'canvas + div, ' +
-        'canvas ~ div[style*="pointer-events: none"], ' +
-        'div[style*="bottom: 0"][style*="right: 0"]'
-      );
-      
-      if (watermark) {
-        (watermark as HTMLElement).style.display = 'none';
-        clearInterval(hideWatermark); // Stop checking once found
-      }
-    }, 100);
-    
-    // Clean up after 5 seconds if not found
-    setTimeout(() => clearInterval(hideWatermark), 5000);
-    
-    return () => clearInterval(hideWatermark);
-  }, []);
 
   const heroContent = {
     trust: {
