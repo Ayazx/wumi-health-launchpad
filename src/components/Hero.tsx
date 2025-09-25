@@ -85,27 +85,35 @@ const Hero = ({ variant = 'trust' }: HeroProps) => {
     const animate = () => {
       if (brainRef.current) {
         if (isDragging) {
-          // Direct drag mode - rotation handled in mouse events
-        } else if (isHovering) {
-          // Cursor chasing mode with smooth delay
-          const containerRect = containerRef.current?.getBoundingClientRect();
-          if (containerRect) {
-            const centerX = containerRect.width / 2;
-            const centerY = containerRect.height / 2;
-            const mouseX = (mousePos.x - centerX) / centerX; // -1 to 1
-            const mouseY = (mousePos.y - centerY) / centerY; // -1 to 1
-            
-            const targetY = mouseX * 0.5;   // horizontal tilt
-            const targetX = -mouseY * 0.3;  // vertical tilt
-            
-            brainRef.current.rotation.y += (targetY - brainRef.current.rotation.y) * 0.1;
-            brainRef.current.rotation.x += (targetX - brainRef.current.rotation.x) * 0.1;
-          }
+          // 🔒 Direct drag mode - rotation handled in mouse events
         } else {
-          // Idle rotation - 25% faster
+          // Always run idle spin
           brainRef.current.rotation.y += 0.0125;
-          // Smooth reset of X rotation when not hovering
-          brainRef.current.rotation.x += (0 - brainRef.current.rotation.x) * 0.05;
+
+          if (isHovering) {
+            // Hover chase position logic ONLY
+            const containerRect = containerRef.current?.getBoundingClientRect();
+            if (containerRect) {
+              const dx = mousePos.x - containerRect.width / 2;
+              const dy = mousePos.y - containerRect.height / 2;
+              const distance = Math.sqrt(dx * dx + dy * dy);
+              const radius = 150;
+
+              if (distance < radius) {
+                // Move brain position toward cursor
+                brainRef.current.position.x += ((dx * 0.005) - brainRef.current.position.x) * 0.1;
+                brainRef.current.position.y += ((-dy * 0.005) - brainRef.current.position.y) * 0.1;
+              } else {
+                // Outside radius - smoothly return to center
+                brainRef.current.position.x += (0 - brainRef.current.position.x) * 0.05;
+                brainRef.current.position.y += (0 - brainRef.current.position.y) * 0.05;
+              }
+            }
+          } else {
+            // Reset position to center when not hovering
+            brainRef.current.position.x += (0 - brainRef.current.position.x) * 0.05;
+            brainRef.current.position.y += (0 - brainRef.current.position.y) * 0.05;
+          }
         }
       }
       frameRef.current = requestAnimationFrame(animate);
