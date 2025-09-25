@@ -10,6 +10,9 @@ interface HeroProps {
 }
 
 const Hero = ({ variant = 'trust' }: HeroProps) => {
+  const brainRef = useRef<any>(null);
+  const frameRef = useRef<number>();
+  
   const [dashboardData, setDashboardData] = useState({
     revenue: 0,
     patients: 0,
@@ -63,6 +66,61 @@ const Hero = ({ variant = 'trust' }: HeroProps) => {
       }
     }, stepDuration);
 
+    return () => clearInterval(timer);
+  }, []);
+
+  // Spline rotation animation
+  const startRotation = () => {
+    if (frameRef.current) {
+      cancelAnimationFrame(frameRef.current);
+    }
+    
+    const animate = () => {
+      if (brainRef.current) {
+        brainRef.current.rotation.y += 0.01; // smooth rotation
+      }
+      frameRef.current = requestAnimationFrame(animate);
+    };
+    animate();
+  };
+
+  const handleSplineLoad = (spline: any) => {
+    console.log('Loaded spline app:', spline);
+
+    // Find the brain object
+    const brainObj = spline.findObjectByName('Brain') || 
+                     spline.findObjectByName('brain') ||
+                     spline.findObjectByName('Sphere001') ||
+                     spline.findObjectByName('Model') ||
+                     spline.findObjectByName('Sphere');
+
+    if (brainObj) {
+      console.log('✅ Found brain object:', brainObj);
+      brainRef.current = brainObj;
+      startRotation();
+    } else {
+      console.warn('⚠️ Could not find brain by name');
+      // Try common names
+      const possibleNames = ['Brain', 'brain', 'Sphere001', 'Model', 'Sphere', 'Mesh', 'Object_1'];
+      for (const name of possibleNames) {
+        const obj = spline.findObjectByName(name);
+        if (obj) {
+          console.log(`Found object with name "${name}":`, obj);
+          brainRef.current = obj;
+          startRotation();
+          break;
+        }
+      }
+    }
+  };
+
+  // Cleanup animation frame on unmount
+  useEffect(() => {
+    return () => {
+      if (frameRef.current) {
+        cancelAnimationFrame(frameRef.current);
+      }
+    };
   }, []);
 
   const heroContent = {
@@ -98,7 +156,10 @@ const Hero = ({ variant = 'trust' }: HeroProps) => {
     <section className="pt-20 pb-16 bg-white relative overflow-hidden">
       {/* Spline Background */}
       <div className="absolute inset-0 z-0">
-        <Spline scene="https://prod.spline.design/vzYukMCOf3bmei9x/scene.splinecode" />
+        <Spline 
+          scene="https://prod.spline.design/vzYukMCOf3bmei9x/scene.splinecode" 
+          onLoad={handleSplineLoad}
+        />
       </div>
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10 pointer-events-none">
         <div className="grid grid-cols-1 lg:grid-cols-2 gap-12 items-start lg:items-center">
