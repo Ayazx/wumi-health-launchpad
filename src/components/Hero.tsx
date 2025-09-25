@@ -77,7 +77,7 @@ const Hero = ({ variant = 'trust' }: HeroProps) => {
     
     const animate = () => {
       if (brainRef.current) {
-        brainRef.current.rotation.y += 0.01; // smooth rotation
+        brainRef.current.rotation.y += 0.013; // 1.3x faster rotation
       }
       frameRef.current = requestAnimationFrame(animate);
     };
