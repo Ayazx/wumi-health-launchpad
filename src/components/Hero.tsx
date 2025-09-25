@@ -315,27 +315,30 @@ const Hero = ({ variant = 'trust' }: HeroProps) => {
   const handleSplineLoad = (spline: any) => {
     console.log('Loaded spline app:', spline);
     
-    // Log all top-level spline.scene.children
-    console.log('🌲 Top-level scene children:', spline.scene.children);
+    // Log all scene children names regardless of whether brainObj is found
+    console.log("🔎 Top-level scene children:");
+    spline.scene.children.forEach((child: any, i: number) => {
+      console.log(`Child[${i}] name=${child.name} type=${child.type} isMesh=${child.isMesh}`);
+    });
 
-    // Find the brain object
-    const brainObj = spline.findObjectByName('Brain') || 
-                     spline.findObjectByName('brain') ||
-                     spline.findObjectByName('Sphere001') ||
-                     spline.findObjectByName('Model') ||
-                     spline.findObjectByName('Sphere');
+    // Attempt to find brain
+    const brainObj =
+      spline.findObjectByName("Brain") ||
+      spline.findObjectByName("brain") ||
+      spline.findObjectByName("Sphere") ||
+      spline.findObjectByName("Model") ||
+      spline.findObjectByName("Mesh");
 
     if (brainObj) {
-      console.log('✅ Found brain object:', brainObj);
-      console.log('🎯 Found brain object:', brainObj);
-      console.log('👶 Brain children:', brainObj.children);
-
-      brainObj.children.forEach((child: any, i: number) => {
-        console.log(
-          `Child[${i}] name=${child.name}, type=${child.type}, isMesh=${child.isMesh}`
-        );
-      });
-
+      console.log("🎯 Found brain object:", brainObj);
+      if (brainObj.children) {
+        console.log("👶 Brain children:", brainObj.children);
+        brainObj.children.forEach((child: any, i: number) => {
+          console.log(
+            `Child[${i}] name=${child.name} type=${child.type} isMesh=${child.isMesh}`
+          );
+        });
+      }
       brainRef.current = brainObj;
       // Capture base position for floating animation
       baseBrainPosition.current = {
@@ -345,24 +348,7 @@ const Hero = ({ variant = 'trust' }: HeroProps) => {
       };
       startRotation();
     } else {
-      console.warn('⚠️ Could not find brain by name');
-      // Try common names
-      const possibleNames = ['Brain', 'brain', 'Sphere001', 'Model', 'Sphere', 'Mesh', 'Object_1'];
-      for (const name of possibleNames) {
-        const obj = spline.findObjectByName(name);
-        if (obj) {
-          console.log(`Found object with name "${name}":`, obj);
-          brainRef.current = obj;
-          // Capture base position for floating animation
-          baseBrainPosition.current = {
-            x: obj.position.x,
-            y: obj.position.y,
-            z: obj.position.z
-          };
-          startRotation();
-          break;
-        }
-      }
+      console.warn("⚠️ No brain object found with the common names");
     }
   };
 
