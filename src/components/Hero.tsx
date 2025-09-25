@@ -535,11 +535,11 @@ const Hero = ({ variant = 'trust' }: HeroProps) => {
                   <div className="grid grid-cols-3 gap-4">
                     <div className="bg-neutral-100 rounded-lg p-3">
                       <div className={`text-lg font-bold transition-all duration-300 ${
-                        currentRevenue < baseRevenue * 0.8 
-                          ? 'text-red-500' 
-                          : currentRevenue >= baseRevenue
+                        currentRevenue >= baseRevenue
                           ? 'text-wumi-primary'
-                          : 'text-neutral-700'
+                          : currentRevenue >= baseRevenue * 0.8
+                          ? 'text-amber-500'
+                          : 'text-red-500'
                       } ${
                         isHoveringJoinButton 
                           ? 'transform scale-110 font-extrabold' 
