@@ -1,7 +1,7 @@
 import { Button } from '@/components/ui/button';
 import { ArrowRight, Play } from 'lucide-react';
 import wumiLogoMark from '@/assets/wumi-logo-mark.png';
-import { useState, useEffect } from 'react';
+import { useState, useEffect, useRef } from 'react';
 import { Link } from 'react-router-dom';
 import Spline from '@splinetool/react-spline';
 
@@ -10,6 +10,9 @@ interface HeroProps {
 }
 
 const Hero = ({ variant = 'trust' }: HeroProps) => {
+  const brainRef = useRef<any>(null);
+  const frameRef = useRef<number>();
+  
   const [dashboardData, setDashboardData] = useState({
     revenue: 0,
     patients: 0,
@@ -66,6 +69,76 @@ const Hero = ({ variant = 'trust' }: HeroProps) => {
     return () => clearInterval(timer);
   }, []);
 
+  // Spline brain animation functions
+  const startIdleRotation = () => {
+    if (frameRef.current) {
+      cancelAnimationFrame(frameRef.current);
+    }
+    
+    const animate = () => {
+      if (brainRef.current) {
+        brainRef.current.rotation.y += 0.01; // smooth horizontal spin
+      }
+      frameRef.current = requestAnimationFrame(animate);
+    };
+    animate();
+  };
+
+  const handleSplineLoad = (spline: any) => {
+    const obj = spline.findObjectByName('Brain') ||
+                spline.findObjectByName('brain') ||
+                spline.scene.children.find((child: any) =>
+                  child.name.toLowerCase().includes('brain')
+                );
+
+    if (obj) {
+      brainRef.current = obj;
+      startIdleRotation();
+    }
+  };
+
+  const handleMouseMove = (e: React.MouseEvent) => {
+    if (!brainRef.current) return;
+
+    const rect = e.currentTarget.getBoundingClientRect();
+    const mouseX = (e.clientX - rect.left - rect.width / 2) / (rect.width / 2);
+    const mouseY = (e.clientY - rect.top - rect.height / 2) / (rect.height / 2);
+
+    const targetY = mouseX * Math.PI * 0.3; // horizontal follow
+    const targetX = -mouseY * Math.PI * 0.2; // vertical tilt
+
+    brainRef.current.rotation.y += (targetY - brainRef.current.rotation.y) * 0.1;
+    brainRef.current.rotation.x += (targetX - brainRef.current.rotation.x) * 0.1;
+  };
+
+  const handleMouseLeave = () => {
+    if (frameRef.current) {
+      cancelAnimationFrame(frameRef.current);
+    }
+    
+    const reset = () => {
+      if (!brainRef.current) return;
+      const diffX = 0 - brainRef.current.rotation.x;
+      if (Math.abs(diffX) > 0.01) {
+        brainRef.current.rotation.x += diffX * 0.08;
+        requestAnimationFrame(reset);
+      } else {
+        brainRef.current.rotation.x = 0;
+        startIdleRotation(); // resume idle spin
+      }
+    };
+    reset();
+  };
+
+  // Cleanup animation frame on unmount
+  useEffect(() => {
+    return () => {
+      if (frameRef.current) {
+        cancelAnimationFrame(frameRef.current);
+      }
+    };
+  }, []);
+
   const heroContent = {
     trust: {
       headline: "The practice management platform trusted by hundreds of clinics",
@@ -98,8 +171,15 @@ const Hero = ({ variant = 'trust' }: HeroProps) => {
   return (
     <section className="pt-20 pb-16 bg-white relative overflow-hidden">
       {/* Spline Background */}
-      <div className="absolute inset-0 z-0">
-        <Spline scene="https://prod.spline.design/vzYukMCOf3bmei9x/scene.splinecode" />
+      <div 
+        className="absolute inset-0 z-0"
+        onMouseMove={handleMouseMove}
+        onMouseLeave={handleMouseLeave}
+      >
+        <Spline 
+          scene="https://prod.spline.design/vzYukMCOf3bmei9x/scene.splinecode"
+          onLoad={handleSplineLoad}
+        />
       </div>
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10 pointer-events-none">
         <div className="grid grid-cols-1 lg:grid-cols-2 gap-12 items-start lg:items-center">
