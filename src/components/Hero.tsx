@@ -46,8 +46,8 @@ const Hero = ({ variant = 'trust' }: HeroProps) => {
   });
 
   useEffect(() => {
-    // Set baseRevenue once on load (random between $10.2K - $155.6K)
-    const randomBase = Math.random() * (155.6 - 10.2) + 10.2;
+    // Set baseRevenue once on load (random between $10K - $155K)
+    const randomBase = Math.random() * (155 - 10) + 10;
     setBaseRevenue(randomBase);
     setCurrentRevenue(randomBase);
 
@@ -126,8 +126,9 @@ const Hero = ({ variant = 'trust' }: HeroProps) => {
 
     const calculateTargetRevenue = () => {
       if (isHoveringCTA) {
-        // 200-210% of baseRevenue when hovering buttons
-        return baseRevenue * (2.0 + Math.random() * 0.1);
+        // 140-200% of baseRevenue when hovering buttons
+        const hoverMultiplier = 1.4 + Math.random() * 0.6; // 1.4 to 2.0
+        return baseRevenue * hoverMultiplier;
       }
       
       // Distance-based calculation when not hovering
@@ -139,9 +140,9 @@ const Hero = ({ variant = 'trust' }: HeroProps) => {
         // Close to buttons: slightly above base (100-110%)
         return baseRevenue * (1.0 + (0.1 * (1 - distanceRatio / 0.3)));
       } else {
-        // Far from buttons: decrease below base (down to 40% of base)
+        // Far from buttons: decrease below base (down to 60% of base)
         const decreaseFactor = (distanceRatio - 0.3) / 0.7; // 0 to 1
-        return baseRevenue * (1.0 - 0.6 * decreaseFactor);
+        return baseRevenue * (1.0 - 0.4 * decreaseFactor);
       }
     };
 
