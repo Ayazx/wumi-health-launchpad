@@ -88,25 +88,32 @@ const Hero = ({ variant = 'trust' }: HeroProps) => {
   };
 
   const handleSplineLoad = (spline: any) => {
-    console.log("All scene children:", spline.scene.children);
-    
-    const obj = spline.findObjectByName('Brain') ||
-                spline.findObjectByName('brain') ||
-                spline.findObjectByName('Sphere001') ||
-                spline.findObjectByName('Model') ||
-                spline.scene.children.find((child: any) =>
-                  child.name.toLowerCase().includes('brain') ||
-                  child.name.toLowerCase().includes('sphere') ||
-                  child.name.toLowerCase().includes('model')
-                );
+    console.log('Loaded spline app:', spline);
 
-    if (obj) {
-      console.log("✅ Found brain:", obj.name);
-      brainRef.current = obj;
+    // Use only findObjectByName - don't access spline.scene.children
+    const brainObj = spline.findObjectByName('Brain') || 
+                     spline.findObjectByName('brain') ||
+                     spline.findObjectByName('Sphere001') ||
+                     spline.findObjectByName('Model') ||
+                     spline.findObjectByName('Sphere');
+
+    if (brainObj) {
+      console.log('✅ Found brain object:', brainObj);
+      brainRef.current = brainObj;
       startIdleRotation();
     } else {
-      console.warn("⚠️ Brain object not found. Scene children:", spline.scene.children);
-      console.warn("Available object names:", spline.scene.children.map((child: any) => child.name));
+      console.warn('⚠️ Could not find brain by name. Available spline object:', spline);
+      // Try a few more common names
+      const possibleNames = ['Brain', 'brain', 'Sphere001', 'Model', 'Sphere', 'Mesh', 'Object_1'];
+      for (const name of possibleNames) {
+        const obj = spline.findObjectByName(name);
+        if (obj) {
+          console.log(`Found object with name "${name}":`, obj);
+          brainRef.current = obj;
+          startIdleRotation();
+          break;
+        }
+      }
     }
   };
 
