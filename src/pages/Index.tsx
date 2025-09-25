@@ -151,7 +151,7 @@ const Index = () => {
             style={{ pointerEvents: 'auto' }}
           />
           {/* Hide Spline watermark */}
-          <div className="absolute bottom-4 right-0 w-40 h-10 bg-white z-10"></div>
+          <div className="absolute bottom-4 right-0 w-40 h-10 bg-[#f4f8f8] z-10"></div>
         </div>
       </section>
 
