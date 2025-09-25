@@ -25,11 +25,10 @@ const Hero = ({ variant = 'trust' }: HeroProps) => {
   // Revenue animation state
   const [baseRevenue, setBaseRevenue] = useState(0);
   const [currentRevenue, setCurrentRevenue] = useState(0);
-  const [isHoveringCTA, setIsHoveringCTA] = useState(false);
-  const [isDirectButtonHover, setIsDirectButtonHover] = useState(false);
-  const [cursorDistance, setCursorDistance] = useState(0);
+  const [isHoveringJoinButton, setIsHoveringJoinButton] = useState(false);
+  const [cursorPos, setCursorPos] = useState({ x: 0, y: 0 });
   const revenueAnimationRef = useRef<number>();
-  const buttonRefs = useRef<(HTMLElement | null)[]>([]);
+  const joinButtonRef = useRef<HTMLElement | null>(null);
 
   const [dashboardData, setDashboardData] = useState({
     patients: 0,
@@ -88,30 +87,24 @@ const Hero = ({ variant = 'trust' }: HeroProps) => {
     return () => clearInterval(timer);
   }, []);
 
-  // Calculate distance from cursor to nearest button
-  const calculateDistanceToButtons = (mouseX: number, mouseY: number) => {
-    let minDistance = Infinity;
+  // Calculate distance from cursor to Join Waitlist button
+  const calculateDistanceToJoinButton = (mouseX: number, mouseY: number) => {
+    if (!joinButtonRef.current) return 300; // Max distance if button not found
     
-    buttonRefs.current.forEach(button => {
-      if (button) {
-        const rect = button.getBoundingClientRect();
-        const centerX = rect.left + rect.width / 2;
-        const centerY = rect.top + rect.height / 2;
-        const distance = Math.sqrt(
-          Math.pow(mouseX - centerX, 2) + Math.pow(mouseY - centerY, 2)
-        );
-        minDistance = Math.min(minDistance, distance);
-      }
-    });
+    const rect = joinButtonRef.current.getBoundingClientRect();
+    const centerX = rect.left + rect.width / 2;
+    const centerY = rect.top + rect.height / 2;
+    const distance = Math.sqrt(
+      Math.pow(mouseX - centerX, 2) + Math.pow(mouseY - centerY, 2)
+    );
     
-    return minDistance;
+    return distance;
   };
 
   // Global mouse move handler for distance tracking
   useEffect(() => {
     const handleGlobalMouseMove = (e: MouseEvent) => {
-      const distance = calculateDistanceToButtons(e.clientX, e.clientY);
-      setCursorDistance(distance);
+      setCursorPos({ x: e.clientX, y: e.clientY });
     };
 
     window.addEventListener('mousemove', handleGlobalMouseMove);
@@ -125,25 +118,17 @@ const Hero = ({ variant = 'trust' }: HeroProps) => {
     }
 
     const calculateTargetRevenue = () => {
-      if (isHoveringCTA) {
-        // 140-200% of baseRevenue when hovering buttons
-        const hoverMultiplier = 1.4 + Math.random() * 0.6; // 1.4 to 2.0
-        return baseRevenue * hoverMultiplier;
-      }
+      const distance = calculateDistanceToJoinButton(cursorPos.x, cursorPos.y);
+      const maxDistance = 300;
+      const clampedDistance = Math.min(distance, maxDistance);
+      const factor = Math.max(0, 1 - (clampedDistance / maxDistance));
       
-      // Distance-based calculation when not hovering
-      const maxDistance = 200; // pixels
-      const clampedDistance = Math.min(cursorDistance, maxDistance);
-      const distanceRatio = clampedDistance / maxDistance;
+      // Interpolate between 60% and 200% of baseRevenue
+      const minMultiplier = 0.6;
+      const maxMultiplier = 2.0;
+      const multiplier = minMultiplier + (maxMultiplier - minMultiplier) * factor;
       
-      if (distanceRatio < 0.3) {
-        // Close to buttons: slightly above base (100-110%)
-        return baseRevenue * (1.0 + (0.1 * (1 - distanceRatio / 0.3)));
-      } else {
-        // Far from buttons: decrease below base (down to 60% of base)
-        const decreaseFactor = (distanceRatio - 0.3) / 0.7; // 0 to 1
-        return baseRevenue * (1.0 - 0.4 * decreaseFactor);
-      }
+      return baseRevenue * multiplier;
     };
 
     const targetRevenue = calculateTargetRevenue();
@@ -173,7 +158,7 @@ const Hero = ({ variant = 'trust' }: HeroProps) => {
         cancelAnimationFrame(revenueAnimationRef.current);
       }
     };
-  }, [isHoveringCTA, baseRevenue, cursorDistance]);
+  }, [baseRevenue, cursorPos]);
 
   // Enhanced rotation animation with interaction states
   const startRotation = () => {
@@ -391,15 +376,9 @@ const Hero = ({ variant = 'trust' }: HeroProps) => {
                 variant="hero" 
                 size="xl" 
                 className="group pointer-events-auto" 
-                onMouseEnter={() => {
-                  setIsHoveringCTA(true);
-                  setIsDirectButtonHover(true);
-                }}
-                onMouseLeave={() => {
-                  setIsHoveringCTA(false);
-                  setIsDirectButtonHover(false);
-                }}
-                ref={(el) => buttonRefs.current[0] = el}
+                onMouseEnter={() => setIsHoveringJoinButton(true)}
+                onMouseLeave={() => setIsHoveringJoinButton(false)}
+                ref={(el) => joinButtonRef.current = el}
                 asChild
               >
                 <Link to={content.primaryCtaLink || "/join-waitlist"}>
@@ -411,15 +390,6 @@ const Hero = ({ variant = 'trust' }: HeroProps) => {
                 variant="hero-secondary" 
                 size="xl" 
                 className="group pointer-events-auto"
-                onMouseEnter={() => {
-                  setIsHoveringCTA(true);
-                  setIsDirectButtonHover(true);
-                }}
-                onMouseLeave={() => {
-                  setIsHoveringCTA(false);
-                  setIsDirectButtonHover(false);
-                }}
-                ref={(el) => buttonRefs.current[1] = el}
                 asChild
               >
                 <Link to={content.secondaryCtaLink || "/see-demo"}>
@@ -471,7 +441,7 @@ const Hero = ({ variant = 'trust' }: HeroProps) => {
                           ? 'text-red-500' 
                           : 'text-wumi-primary'
                       } ${
-                        isDirectButtonHover 
+                        isHoveringJoinButton 
                           ? 'transform scale-110 font-extrabold' 
                           : ''
                       }`}>
