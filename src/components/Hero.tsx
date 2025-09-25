@@ -13,6 +13,8 @@ const Hero = ({ variant = 'trust' }: HeroProps) => {
   const brainRef = useRef<any>(null);
   const frameRef = useRef<number>();
   const containerRef = useRef<HTMLDivElement>(null);
+  const isHoveringRef = useRef(false);
+  const mousePosRef = useRef({ x: 0, y: 0 });
   
   // Mouse interaction state
   const [isHovering, setIsHovering] = useState(false);
@@ -90,14 +92,16 @@ const Hero = ({ variant = 'trust' }: HeroProps) => {
           // Always run idle spin
           brainRef.current.rotation.y += 0.0125;
 
-          if (isHovering) {
-            // Hover chase position logic ONLY
+          if (isHoveringRef.current) {
+            // Hover chase position logic ONLY (position.x/y), no rotation changes
             const containerRect = containerRef.current?.getBoundingClientRect();
             if (containerRect) {
-              const dx = mousePos.x - containerRect.width / 2;
-              const dy = mousePos.y - containerRect.height / 2;
+              const dx = mousePosRef.current.x - containerRect.width / 2;
+              const dy = mousePosRef.current.y - containerRect.height / 2;
               const distance = Math.sqrt(dx * dx + dy * dy);
               const radius = 150;
+              // Debug
+              console.log('hover active, dx:', dx.toFixed(1), 'dy:', dy.toFixed(1), 'distance:', distance.toFixed(1));
 
               if (distance < radius) {
                 // Move brain position toward cursor
@@ -110,7 +114,7 @@ const Hero = ({ variant = 'trust' }: HeroProps) => {
               }
             }
           } else {
-            // Reset position to center when not hovering
+            // Not hovering - smoothly return to center
             brainRef.current.position.x += (0 - brainRef.current.position.x) * 0.05;
             brainRef.current.position.y += (0 - brainRef.current.position.y) * 0.05;
           }
@@ -162,10 +166,12 @@ const Hero = ({ variant = 'trust' }: HeroProps) => {
 
   // Mouse event handlers
   const handleMouseEnter = () => {
+    isHoveringRef.current = true;
     setIsHovering(true);
   };
 
   const handleMouseLeave = () => {
+    isHoveringRef.current = false;
     setIsHovering(false);
     setIsDragging(false);
   };
@@ -175,6 +181,7 @@ const Hero = ({ variant = 'trust' }: HeroProps) => {
     if (rect) {
       const x = e.clientX - rect.left;
       const y = e.clientY - rect.top;
+      mousePosRef.current = { x, y };
       setMousePos({ x, y });
 
       if (isDragging && brainRef.current) {
