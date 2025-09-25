@@ -11,6 +11,7 @@ interface HeroProps {
 
 const Hero = ({ variant = 'trust' }: HeroProps) => {
   const brainRef = useRef<any>(null);
+  const splineAppRef = useRef<any>(null);
   const frameRef = useRef<number>();
   const containerRef = useRef<HTMLDivElement>(null);
   const isHoveringRef = useRef(false);
@@ -266,7 +267,7 @@ const Hero = ({ variant = 'trust' }: HeroProps) => {
     }
     
     const animate = () => {
-      if (brainRef.current) {
+      if (brainRef.current && splineAppRef.current) {
         const t = Date.now() * 0.001;
 
         // Exaggerated orbital drift offsets for clear visibility
@@ -279,8 +280,12 @@ const Hero = ({ variant = 'trust' }: HeroProps) => {
         const orbitalZ = baseBrainPosition.current.z + floatZ;
 
         if (isDragging) {
-          // Drag mode: apply rotation deltas separately
-          brainRef.current.position.set(orbitalX, orbitalY, orbitalZ);
+          // Drag mode: apply orbital position using Spline API
+          splineAppRef.current.setPosition(brainRef.current.id, { 
+            x: orbitalX, 
+            y: orbitalY, 
+            z: orbitalZ 
+          });
         } else {
           // Idle spin
           brainRef.current.rotation.y += 0.0125;
@@ -294,15 +299,25 @@ const Hero = ({ variant = 'trust' }: HeroProps) => {
               const radius = 150;
 
               if (distance < radius) {
-                brainRef.current.position.x = orbitalX + dx * 0.005;
-                brainRef.current.position.y = orbitalY - dy * 0.005;
-                brainRef.current.position.z = orbitalZ;
+                splineAppRef.current.setPosition(brainRef.current.id, {
+                  x: orbitalX + dx * 0.005,
+                  y: orbitalY - dy * 0.005,
+                  z: orbitalZ
+                });
               } else {
-                brainRef.current.position.set(orbitalX, orbitalY, orbitalZ);
+                splineAppRef.current.setPosition(brainRef.current.id, { 
+                  x: orbitalX, 
+                  y: orbitalY, 
+                  z: orbitalZ 
+                });
               }
             }
           } else {
-            brainRef.current.position.set(orbitalX, orbitalY, orbitalZ);
+            splineAppRef.current.setPosition(brainRef.current.id, { 
+              x: orbitalX, 
+              y: orbitalY, 
+              z: orbitalZ 
+            });
           }
         }
       }
@@ -332,6 +347,9 @@ const Hero = ({ variant = 'trust' }: HeroProps) => {
 
   const handleSplineLoad = (spline: any) => {
     console.log('Loaded spline app:', spline);
+    
+    // Store spline app reference
+    splineAppRef.current = spline;
     
     // Log scene tree
     console.log("🔎 Scene Tree:");
