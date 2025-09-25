@@ -267,55 +267,46 @@ const Hero = ({ variant = 'trust' }: HeroProps) => {
     
     const animate = () => {
       if (brainRef.current) {
-        // Calculate orbital floating motion using time - this is the new "center"
         const t = Date.now() * 0.001;
-        const floatX = Math.sin(t * 0.3) * 0.5;   // left-right drift
-        const floatY = Math.cos(t * 0.2) * 0.3;   // up-down bob
-        const floatZ = Math.sin(t * 0.4) * 0.4;   // in-out drift
-        
-        // Base floating position
-        const baseFloatingX = baseBrainPosition.current.x + floatX;
-        const baseFloatingY = baseBrainPosition.current.y + floatY;
-        const baseFloatingZ = baseBrainPosition.current.z + floatZ;
+
+        // Orbital drift offsets
+        const floatX = Math.sin(t * 0.3) * 0.5;
+        const floatY = Math.cos(t * 0.2) * 0.3;
+        const floatZ = Math.sin(t * 0.4) * 0.4;
+
+        const orbitalX = baseBrainPosition.current.x + floatX;
+        const orbitalY = baseBrainPosition.current.y + floatY;
+        const orbitalZ = baseBrainPosition.current.z + floatZ;
 
         if (isDragging) {
-          // Apply floating motion during drag - rotation handled in mouse events
-          brainRef.current.position.x = baseFloatingX;
-          brainRef.current.position.y = baseFloatingY;
-          brainRef.current.position.z = baseFloatingZ;
+          // Drag mode: apply rotation deltas separately
+          brainRef.current.position.set(orbitalX, orbitalY, orbitalZ);
         } else {
-          // Always run idle spin
+          // Idle spin
           brainRef.current.rotation.y += 0.0125;
 
           if (isHoveringRef.current) {
-            // Hover chase position on top of floating motion
-            const containerRect = containerRef.current?.getBoundingClientRect();
-            if (containerRect) {
-              const dx = mousePosRef.current.x - containerRect.width / 2;
-              const dy = mousePosRef.current.y - containerRect.height / 2;
+            const rect = containerRef.current?.getBoundingClientRect();
+            if (rect) {
+              const dx = mousePosRef.current.x - rect.width / 2;
+              const dy = mousePosRef.current.y - rect.height / 2;
               const distance = Math.sqrt(dx * dx + dy * dy);
               const radius = 150;
 
               if (distance < radius) {
-                // Add cursor chase offset to floating position
-                brainRef.current.position.x = baseFloatingX + (dx * 0.005);
-                brainRef.current.position.y = baseFloatingY + (-dy * 0.005);
-                brainRef.current.position.z = baseFloatingZ;
+                brainRef.current.position.x = orbitalX + dx * 0.005;
+                brainRef.current.position.y = orbitalY - dy * 0.005;
+                brainRef.current.position.z = orbitalZ;
               } else {
-                // Outside radius - just use floating position
-                brainRef.current.position.x = baseFloatingX;
-                brainRef.current.position.y = baseFloatingY;
-                brainRef.current.position.z = baseFloatingZ;
+                brainRef.current.position.set(orbitalX, orbitalY, orbitalZ);
               }
             }
           } else {
-            // Not hovering - just use floating position (no interpolation back to center)
-            brainRef.current.position.x = baseFloatingX;
-            brainRef.current.position.y = baseFloatingY;
-            brainRef.current.position.z = baseFloatingZ;
+            brainRef.current.position.set(orbitalX, orbitalY, orbitalZ);
           }
         }
       }
+
       frameRef.current = requestAnimationFrame(animate);
     };
     animate();
