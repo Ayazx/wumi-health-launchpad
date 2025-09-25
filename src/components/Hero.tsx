@@ -159,6 +159,7 @@ const Hero = ({ variant = 'trust' }: HeroProps) => {
         <Spline 
           scene="https://prod.spline.design/vzYukMCOf3bmei9x/scene.splinecode" 
           onLoad={handleSplineLoad}
+          style={{ pointerEvents: 'none' }}
         />
       </div>
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10 pointer-events-none">
