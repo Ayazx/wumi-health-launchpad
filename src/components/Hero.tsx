@@ -447,41 +447,26 @@ const Hero = ({ variant = 'trust' }: HeroProps) => {
     };
   }, []);
 
-  // Debug watermark candidates
+  // Remove Spline watermark
   useEffect(() => {
-    const logWatermarkCandidates = () => {
-      const allDivs = document.querySelectorAll('div');
-      allDivs.forEach((div, i) => {
-        const style = window.getComputedStyle(div);
-        const inner = div.textContent?.toLowerCase() || '';
-        if (
-          inner.includes('spline') ||
-          inner.includes('watermark') ||
-          (style.position === 'absolute' || style.position === 'fixed')
-        ) {
-          console.log(
-            `[#${i}] name/candidate:`,
-            {
-              text: inner,
-              className: div.className,
-              id: div.id,
-              style: {
-                position: style.position,
-                bottom: style.bottom,
-                right: style.right,
-                width: style.width,
-                height: style.height,
-                zIndex: style.zIndex,
-              },
-            },
-            div
-          );
-        }
-      });
+    const removeSplineWatermark = () => {
+      const wm = document.querySelector("a.spline-watermark");
+      if (wm) {
+        wm.remove();
+        console.log("Removed Spline watermark element");
+      }
     };
 
-    // Run once after mount
-    setTimeout(logWatermarkCandidates, 1500);
+    // Run immediately
+    removeSplineWatermark();
+
+    // Rerun a few times to catch late injection
+    const interval = setInterval(removeSplineWatermark, 1000);
+
+    // Stop checking after 5 seconds
+    setTimeout(() => clearInterval(interval), 5000);
+
+    return () => clearInterval(interval);
   }, []);
 
 
