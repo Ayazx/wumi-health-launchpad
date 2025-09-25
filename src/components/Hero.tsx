@@ -95,8 +95,8 @@ const Hero = ({ variant = 'trust' }: HeroProps) => {
             const mouseX = (mousePos.x - centerX) / centerX; // -1 to 1
             const mouseY = (mousePos.y - centerY) / centerY; // -1 to 1
             
-            const targetY = brainRef.current.rotation.y + (mouseX * 0.5 - (brainRef.current.rotation.y % (Math.PI * 2))) * 0.1;
-            const targetX = -mouseY * 0.3;
+            const targetY = mouseX * 0.5;   // horizontal tilt
+            const targetX = -mouseY * 0.3;  // vertical tilt
             
             brainRef.current.rotation.y += (targetY - brainRef.current.rotation.y) * 0.1;
             brainRef.current.rotation.x += (targetX - brainRef.current.rotation.x) * 0.1;
