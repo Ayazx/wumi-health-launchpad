@@ -1,7 +1,7 @@
 import { Button } from '@/components/ui/button';
 import { ArrowRight, Play } from 'lucide-react';
 import wumiLogoMark from '@/assets/wumi-logo-mark.png';
-import { useState, useEffect } from 'react';
+import { useState, useEffect, useRef } from 'react';
 import { Link } from 'react-router-dom';
 import Spline from '@splinetool/react-spline';
 import '../styles/spline-overrides.css';
@@ -30,8 +30,7 @@ const Hero = ({ variant = 'trust' }: HeroProps) => {
   const [splineApp, setSplineApp] = useState(null);
   const [isHovering, setIsHovering] = useState(false);
   const [brainObject, setBrainObject] = useState(null);
-  const [idleRotation, setIdleRotation] = useState(0);
-  const [animationFrame, setAnimationFrame] = useState(null);
+  const animationFrameRef = useRef(null);
 
   useEffect(() => {
     // Set target values
@@ -71,6 +70,11 @@ const Hero = ({ variant = 'trust' }: HeroProps) => {
     }, stepDuration);
 
     return () => clearInterval(timer);
+  }, []);
+
+  // Cleanup animation frame on unmount
+  useEffect(() => {
+    return () => cancelFrame();
   }, []);
 
   const heroContent = {
@@ -128,13 +132,17 @@ const Hero = ({ variant = 'trust' }: HeroProps) => {
     }
   };
 
+  const cancelFrame = () => {
+    if (animationFrameRef.current) {
+      cancelAnimationFrame(animationFrameRef.current);
+      animationFrameRef.current = null;
+    }
+  };
+
   const startIdleAnimation = (brainObj) => {
     if (!brainObj) return;
     
-    // Clear any existing animation
-    if (animationFrame) {
-      cancelAnimationFrame(animationFrame);
-    }
+    cancelFrame(); // Clear any existing animation
     
     // Reset vertical rotation to 0
     brainObj.rotation.x = 0;
@@ -143,10 +151,8 @@ const Hero = ({ variant = 'trust' }: HeroProps) => {
     // Start continuous horizontal rotation
     const animate = () => {
       if (!isHovering && brainObj) {
-        setIdleRotation(prev => prev + 0.008);
-        brainObj.rotation.y = idleRotation;
-        const frameId = requestAnimationFrame(animate);
-        setAnimationFrame(frameId);
+        brainObj.rotation.y += 0.008; // Direct rotation increment
+        animationFrameRef.current = requestAnimationFrame(animate);
       }
     };
     animate();
@@ -154,12 +160,6 @@ const Hero = ({ variant = 'trust' }: HeroProps) => {
 
   const handleMouseMove = (event) => {
     if (!isHovering || !brainObject) return;
-    
-    // Stop idle animation when hovering
-    if (animationFrame) {
-      cancelAnimationFrame(animationFrame);
-      setAnimationFrame(null);
-    }
     
     const rect = event.currentTarget.getBoundingClientRect();
     const centerX = rect.left + rect.width / 2;
@@ -174,17 +174,13 @@ const Hero = ({ variant = 'trust' }: HeroProps) => {
     const targetRotationX = -mouseY * Math.PI * 0.2; // Vertical tilt (inverted for natural feel)
     
     // Smooth interpolation to target rotation (chasing effect)
-    brainObject.rotation.y += (targetRotationY - brainObject.rotation.y) * 0.12;
-    brainObject.rotation.x += (targetRotationX - brainObject.rotation.x) * 0.12;
+    brainObject.rotation.y += (targetRotationY - brainObject.rotation.y) * 0.1;
+    brainObject.rotation.x += (targetRotationX - brainObject.rotation.x) * 0.1;
   };
 
   const handleMouseEnter = () => {
     setIsHovering(true);
-    // Stop idle animation immediately when entering hover
-    if (animationFrame) {
-      cancelAnimationFrame(animationFrame);
-      setAnimationFrame(null);
-    }
+    cancelFrame(); // Stop idle animation immediately
   };
 
   const handleMouseLeave = () => {
@@ -204,7 +200,6 @@ const Hero = ({ variant = 'trust' }: HeroProps) => {
         } else {
           // Once vertical is reset, resume horizontal idle spinning
           brainObject.rotation.x = 0;
-          setIdleRotation(brainObject.rotation.y); // Continue from current Y position
           startIdleAnimation(brainObject);
         }
       };
