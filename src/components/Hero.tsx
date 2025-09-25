@@ -22,15 +22,19 @@ const Hero = ({ variant = 'trust' }: HeroProps) => {
   const [mousePos, setMousePos] = useState({ x: 0, y: 0 });
   const [lastMousePos, setLastMousePos] = useState({ x: 0, y: 0 });
   
-  // Revenue animation state
+  // Distance-based animation state
   const [baseRevenue, setBaseRevenue] = useState(0);
   const [currentRevenue, setCurrentRevenue] = useState(0);
   const [basePatients, setBasePatients] = useState(0);
   const [currentPatients, setCurrentPatients] = useState(0);
+  const [baseClaimsSuccess, setBaseClaimsSuccess] = useState(0);
+  const [currentClaimsSuccess, setCurrentClaimsSuccess] = useState(0);
   const [isHoveringJoinButton, setIsHoveringJoinButton] = useState(false);
   const [cursorPos, setCursorPos] = useState({ x: 0, y: 0 });
+  const [hasMouseMoved, setHasMouseMoved] = useState(false);
   const revenueAnimationRef = useRef<number>();
   const patientsAnimationRef = useRef<number>();
+  const claimsAnimationRef = useRef<number>();
   const joinButtonRef = useRef<HTMLElement | null>(null);
 
   const [dashboardData, setDashboardData] = useState({
@@ -57,6 +61,11 @@ const Hero = ({ variant = 'trust' }: HeroProps) => {
     const randomPatients = Math.floor(Math.random() * (70 - 30) + 30);
     setBasePatients(randomPatients);
     setCurrentPatients(randomPatients);
+
+    // Set baseClaimsSuccess once on load (random between 95 - 99%)
+    const randomClaims = Math.floor(Math.random() * (99 - 95 + 1) + 95);
+    setBaseClaimsSuccess(randomClaims);
+    setCurrentClaimsSuccess(randomClaims);
 
     // Set target values for other metrics
     const targets = {
@@ -113,46 +122,68 @@ const Hero = ({ variant = 'trust' }: HeroProps) => {
   useEffect(() => {
     const handleGlobalMouseMove = (e: MouseEvent) => {
       setCursorPos({ x: e.clientX, y: e.clientY });
+      if (!hasMouseMoved) {
+        setHasMouseMoved(true);
+      }
     };
 
     window.addEventListener('mousemove', handleGlobalMouseMove);
     return () => window.removeEventListener('mousemove', handleGlobalMouseMove);
-  }, []);
+  }, [hasMouseMoved]);
 
-  // Revenue animation effect
+  // Distance-based animation effect
   useEffect(() => {
     if (revenueAnimationRef.current) {
       cancelAnimationFrame(revenueAnimationRef.current);
     }
+    if (patientsAnimationRef.current) {
+      cancelAnimationFrame(patientsAnimationRef.current);
+    }
+    if (claimsAnimationRef.current) {
+      cancelAnimationFrame(claimsAnimationRef.current);
+    }
 
-    const calculateTargetRevenue = () => {
+    // Don't calculate distance factor until first mouse move
+    if (!hasMouseMoved) {
+      return;
+    }
+
+    const calculateDistanceFactor = () => {
       const distance = calculateDistanceToJoinButton(cursorPos.x, cursorPos.y);
-      // Use viewport diagonal for smooth scaling across entire screen
       const maxDistance = Math.sqrt(window.innerWidth**2 + window.innerHeight**2);
       const linear = Math.max(0, 1 - (distance / maxDistance));
-      const factor = Math.pow(linear, 2.5); // Exponential easing curve
-      
-      // Interpolate between 60% and 200% of baseRevenue
+      return Math.pow(linear, 2.5); // Exponential easing curve
+    };
+
+    const factor = calculateDistanceFactor();
+
+    const calculateTargetRevenue = () => {
+      if (isHoveringJoinButton) {
+        return baseRevenue * 2.0; // Lock at max when hovering button
+      }
       const multiplier = 0.6 + (2.0 - 0.6) * factor;
-      
       return baseRevenue * multiplier;
     };
 
     const calculateTargetPatients = () => {
-      const distance = calculateDistanceToJoinButton(cursorPos.x, cursorPos.y);
-      // Use viewport diagonal for smooth scaling across entire screen
-      const maxDistance = Math.sqrt(window.innerWidth**2 + window.innerHeight**2);
-      const linear = Math.max(0, 1 - (distance / maxDistance));
-      const factor = Math.pow(linear, 2.5); // Exponential easing curve
-      
-      // Interpolate between 70% and 200% of basePatients
+      if (isHoveringJoinButton) {
+        return basePatients * 2.0; // Lock at max when hovering button
+      }
       const multiplier = 0.7 + (1.3 * factor);
-      
       return basePatients * multiplier;
+    };
+
+    const calculateTargetClaimsSuccess = () => {
+      if (isHoveringJoinButton) {
+        return 100; // Lock at exactly 100% when hovering button
+      }
+      // Interpolate between 85% floor and 100% ceiling
+      return 85 + (baseClaimsSuccess + (100 - baseClaimsSuccess) * factor - 85) * factor;
     };
 
     const targetRevenue = calculateTargetRevenue();
     const targetPatients = calculateTargetPatients();
+    const targetClaimsSuccess = calculateTargetClaimsSuccess();
     
     const animateRevenue = () => {
       setCurrentRevenue(prev => {
@@ -186,12 +217,32 @@ const Hero = ({ variant = 'trust' }: HeroProps) => {
       });
     };
 
+    const animateClaimsSuccess = () => {
+      setCurrentClaimsSuccess(prev => {
+        const diff = targetClaimsSuccess - prev;
+        const step = diff * 0.08; // Smooth lerp factor
+        
+        // Stop animation when close enough
+        if (Math.abs(diff) < 0.01) {
+          return targetClaimsSuccess;
+        }
+        
+        const newValue = prev + step;
+        claimsAnimationRef.current = requestAnimationFrame(animateClaimsSuccess);
+        return newValue;
+      });
+    };
+
     if (baseRevenue > 0) { // Only start animation after baseRevenue is set
       animateRevenue();
     }
 
     if (basePatients > 0) { // Only start animation after basePatients is set
       animatePatients();
+    }
+
+    if (baseClaimsSuccess > 0) { // Only start animation after baseClaimsSuccess is set
+      animateClaimsSuccess();
     }
 
     return () => {
@@ -201,8 +252,11 @@ const Hero = ({ variant = 'trust' }: HeroProps) => {
       if (patientsAnimationRef.current) {
         cancelAnimationFrame(patientsAnimationRef.current);
       }
+      if (claimsAnimationRef.current) {
+        cancelAnimationFrame(claimsAnimationRef.current);
+      }
     };
-  }, [baseRevenue, basePatients, cursorPos]);
+  }, [baseRevenue, basePatients, baseClaimsSuccess, cursorPos, isHoveringJoinButton, hasMouseMoved]);
 
   // Enhanced rotation animation with interaction states
   const startRotation = () => {
@@ -481,9 +535,11 @@ const Hero = ({ variant = 'trust' }: HeroProps) => {
                   <div className="grid grid-cols-3 gap-4">
                     <div className="bg-neutral-100 rounded-lg p-3">
                       <div className={`text-lg font-bold transition-all duration-300 ${
-                        currentRevenue < baseRevenue 
+                        currentRevenue < baseRevenue * 0.8 
                           ? 'text-red-500' 
-                          : 'text-wumi-primary'
+                          : currentRevenue >= baseRevenue
+                          ? 'text-wumi-primary'
+                          : 'text-neutral-700'
                       } ${
                         isHoveringJoinButton 
                           ? 'transform scale-110 font-extrabold' 
@@ -494,11 +550,27 @@ const Hero = ({ variant = 'trust' }: HeroProps) => {
                       <div className="text-xs text-neutral-500">Revenue Today</div>
                     </div>
                     <div className="bg-neutral-100 rounded-lg p-3">
-                      <div className="text-lg font-bold text-red-600">{Math.round(currentPatients)}</div>
+                      <div className={`text-lg font-bold transition-all duration-300 ${
+                        currentPatients >= basePatients 
+                          ? 'text-wumi-primary'
+                          : currentPatients >= basePatients * 0.85
+                          ? 'text-amber-500'
+                          : 'text-red-500'
+                      }`}>
+                        {Math.round(currentPatients)}
+                      </div>
                       <div className="text-xs text-neutral-500">Patients Seen</div>
                     </div>
                     <div className="bg-neutral-100 rounded-lg p-3">
-                      <div className="text-lg font-bold text-wumi-secondary">{animatedData.claimsSuccess}%</div>
+                      <div className={`text-lg font-bold transition-all duration-300 ${
+                        currentClaimsSuccess >= 95 
+                          ? 'text-wumi-primary'
+                          : currentClaimsSuccess >= 90
+                          ? 'text-amber-500'
+                          : 'text-red-500'
+                      }`}>
+                        {Math.round(currentClaimsSuccess)}%
+                      </div>
                       <div className="text-xs text-neutral-500">Claims Success</div>
                     </div>
                   </div>
