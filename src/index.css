@@ -121,3 +121,11 @@ div[style*="bottom"][style*="right"] {
 div.absolute.bottom-4.right-4 {
   display: none !important;
 }
+
+/* Hide unwanted watermark injected by Spline */
+.spline-watermark {
+  display: none !important;
+  visibility: hidden !important;
+  opacity: 0 !important;
+  pointer-events: none !important;
+}
