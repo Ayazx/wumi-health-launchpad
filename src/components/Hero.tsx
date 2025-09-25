@@ -447,25 +447,28 @@ const Hero = ({ variant = 'trust' }: HeroProps) => {
     };
   }, []);
 
-  // Hide Spline watermark
+  // Enhanced watermark removal with continuous checking
   useEffect(() => {
-    const hideWatermark = setTimeout(() => {
-      const watermark = document.querySelector('.spline-watermark, [class*="watermark"], canvas + div, [class*="spline-watermark"]');
+    const hideWatermark = setInterval(() => {
+      // Try multiple selectors as Spline might use different classes
+      const watermark = document.querySelector(
+        '.spline-watermark, ' +
+        '[class*="watermark"], ' +
+        'canvas + div, ' +
+        'canvas ~ div[style*="pointer-events: none"], ' +
+        'div[style*="bottom: 0"][style*="right: 0"]'
+      );
+      
       if (watermark) {
         (watermark as HTMLElement).style.display = 'none';
+        clearInterval(hideWatermark); // Stop checking once found
       }
-      
-      // Also try to hide any overlay divs that might contain watermark
-      const overlays = document.querySelectorAll('div[style*="position: absolute"][style*="pointer-events"]');
-      overlays.forEach(overlay => {
-        if (overlay.textContent?.toLowerCase().includes('spline') || 
-            overlay.textContent?.toLowerCase().includes('watermark')) {
-          (overlay as HTMLElement).style.display = 'none';
-        }
-      });
-    }, 1000);
+    }, 100);
     
-    return () => clearTimeout(hideWatermark);
+    // Clean up after 5 seconds if not found
+    setTimeout(() => clearInterval(hideWatermark), 5000);
+    
+    return () => clearInterval(hideWatermark);
   }, []);
 
   const heroContent = {
@@ -501,7 +504,11 @@ const Hero = ({ variant = 'trust' }: HeroProps) => {
     <section className="pt-20 pb-16 bg-white relative overflow-hidden">
       {/* Spline Background */}
       <div className="absolute inset-0 z-0">
-        <div ref={splineContainerRef} className="spline-orbital-container w-full h-full">
+        <div 
+          ref={splineContainerRef} 
+          className="spline-orbital-container w-full h-full"
+          style={{ position: 'relative' }}
+        >
           <Spline 
             scene="https://prod.spline.design/vzYukMCOf3bmei9x/scene.splinecode" 
             onLoad={handleSplineLoad}
