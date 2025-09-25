@@ -26,7 +26,10 @@ const Hero = ({ variant = 'trust' }: HeroProps) => {
   const [baseRevenue, setBaseRevenue] = useState(0);
   const [currentRevenue, setCurrentRevenue] = useState(0);
   const [isHoveringCTA, setIsHoveringCTA] = useState(false);
+  const [isDirectButtonHover, setIsDirectButtonHover] = useState(false);
+  const [cursorDistance, setCursorDistance] = useState(0);
   const revenueAnimationRef = useRef<number>();
+  const buttonRefs = useRef<(HTMLElement | null)[]>([]);
 
   const [dashboardData, setDashboardData] = useState({
     patients: 0,
@@ -43,8 +46,8 @@ const Hero = ({ variant = 'trust' }: HeroProps) => {
   });
 
   useEffect(() => {
-    // Set baseRevenue once on load (random between $10.2K - $25.6K)
-    const randomBase = Math.random() * (25.6 - 10.2) + 10.2;
+    // Set baseRevenue once on load (random between $10.2K - $155.6K)
+    const randomBase = Math.random() * (155.6 - 10.2) + 10.2;
     setBaseRevenue(randomBase);
     setCurrentRevenue(randomBase);
 
@@ -85,14 +88,64 @@ const Hero = ({ variant = 'trust' }: HeroProps) => {
     return () => clearInterval(timer);
   }, []);
 
+  // Calculate distance from cursor to nearest button
+  const calculateDistanceToButtons = (mouseX: number, mouseY: number) => {
+    let minDistance = Infinity;
+    
+    buttonRefs.current.forEach(button => {
+      if (button) {
+        const rect = button.getBoundingClientRect();
+        const centerX = rect.left + rect.width / 2;
+        const centerY = rect.top + rect.height / 2;
+        const distance = Math.sqrt(
+          Math.pow(mouseX - centerX, 2) + Math.pow(mouseY - centerY, 2)
+        );
+        minDistance = Math.min(minDistance, distance);
+      }
+    });
+    
+    return minDistance;
+  };
+
+  // Global mouse move handler for distance tracking
+  useEffect(() => {
+    const handleGlobalMouseMove = (e: MouseEvent) => {
+      const distance = calculateDistanceToButtons(e.clientX, e.clientY);
+      setCursorDistance(distance);
+    };
+
+    window.addEventListener('mousemove', handleGlobalMouseMove);
+    return () => window.removeEventListener('mousemove', handleGlobalMouseMove);
+  }, []);
+
   // Revenue animation effect
   useEffect(() => {
     if (revenueAnimationRef.current) {
       cancelAnimationFrame(revenueAnimationRef.current);
     }
 
-    const maxRevenue = 30.0; // Target maximum revenue
-    const targetRevenue = isHoveringCTA ? maxRevenue : baseRevenue;
+    const calculateTargetRevenue = () => {
+      if (isHoveringCTA) {
+        // 200-210% of baseRevenue when hovering buttons
+        return baseRevenue * (2.0 + Math.random() * 0.1);
+      }
+      
+      // Distance-based calculation when not hovering
+      const maxDistance = 200; // pixels
+      const clampedDistance = Math.min(cursorDistance, maxDistance);
+      const distanceRatio = clampedDistance / maxDistance;
+      
+      if (distanceRatio < 0.3) {
+        // Close to buttons: slightly above base (100-110%)
+        return baseRevenue * (1.0 + (0.1 * (1 - distanceRatio / 0.3)));
+      } else {
+        // Far from buttons: decrease below base (down to 40% of base)
+        const decreaseFactor = (distanceRatio - 0.3) / 0.7; // 0 to 1
+        return baseRevenue * (1.0 - 0.6 * decreaseFactor);
+      }
+    };
+
+    const targetRevenue = calculateTargetRevenue();
     
     const animateRevenue = () => {
       setCurrentRevenue(prev => {
@@ -119,7 +172,7 @@ const Hero = ({ variant = 'trust' }: HeroProps) => {
         cancelAnimationFrame(revenueAnimationRef.current);
       }
     };
-  }, [isHoveringCTA, baseRevenue]);
+  }, [isHoveringCTA, baseRevenue, cursorDistance]);
 
   // Enhanced rotation animation with interaction states
   const startRotation = () => {
@@ -333,12 +386,19 @@ const Hero = ({ variant = 'trust' }: HeroProps) => {
             </p>
             
             <div className="flex flex-col sm:flex-row gap-4 mb-12">
-              <Button 
+                <Button 
                 variant="hero" 
                 size="xl" 
                 className="group pointer-events-auto" 
-                onMouseEnter={() => setIsHoveringCTA(true)}
-                onMouseLeave={() => setIsHoveringCTA(false)}
+                onMouseEnter={() => {
+                  setIsHoveringCTA(true);
+                  setIsDirectButtonHover(true);
+                }}
+                onMouseLeave={() => {
+                  setIsHoveringCTA(false);
+                  setIsDirectButtonHover(false);
+                }}
+                ref={(el) => buttonRefs.current[0] = el}
                 asChild
               >
                 <Link to={content.primaryCtaLink || "/join-waitlist"}>
@@ -350,8 +410,15 @@ const Hero = ({ variant = 'trust' }: HeroProps) => {
                 variant="hero-secondary" 
                 size="xl" 
                 className="group pointer-events-auto"
-                onMouseEnter={() => setIsHoveringCTA(true)}
-                onMouseLeave={() => setIsHoveringCTA(false)}
+                onMouseEnter={() => {
+                  setIsHoveringCTA(true);
+                  setIsDirectButtonHover(true);
+                }}
+                onMouseLeave={() => {
+                  setIsHoveringCTA(false);
+                  setIsDirectButtonHover(false);
+                }}
+                ref={(el) => buttonRefs.current[1] = el}
                 asChild
               >
                 <Link to={content.secondaryCtaLink || "/see-demo"}>
@@ -398,7 +465,17 @@ const Hero = ({ variant = 'trust' }: HeroProps) => {
                 <div className="space-y-4">
                   <div className="grid grid-cols-3 gap-4">
                     <div className="bg-neutral-100 rounded-lg p-3">
-                      <div className="text-lg font-bold text-wumi-primary">${currentRevenue.toFixed(1)}K</div>
+                      <div className={`text-lg font-bold transition-all duration-300 ${
+                        currentRevenue < baseRevenue 
+                          ? 'text-red-500' 
+                          : 'text-wumi-primary'
+                      } ${
+                        isDirectButtonHover 
+                          ? 'transform scale-110 font-extrabold' 
+                          : ''
+                      }`}>
+                        ${currentRevenue.toFixed(1)}K
+                      </div>
                       <div className="text-xs text-neutral-500">Revenue Today</div>
                     </div>
                     <div className="bg-neutral-100 rounded-lg p-3">
