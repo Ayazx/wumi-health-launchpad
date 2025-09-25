@@ -87,21 +87,43 @@ const Hero = ({ variant = 'trust' }: HeroProps) => {
         if (isDragging) {
           // Direct drag mode - rotation handled in mouse events
         } else if (isHovering) {
-          // Cursor chasing mode with smooth delay
+          // Radius-based hover chasing
           const rect = containerRef.current?.getBoundingClientRect();
           if (rect) {
-            const mouseX = (mousePos.x - rect.width / 2) / (rect.width / 2);
-            const mouseY = (mousePos.y - rect.height / 2) / (rect.height / 2);
-
-            const targetY = mouseX * 0.5;   // horizontal tilt
-            const targetX = -mouseY * 0.3;  // vertical tilt
-
-            brainRef.current.rotation.y += (targetY - brainRef.current.rotation.y) * 0.1;
-            brainRef.current.rotation.x += (targetX - brainRef.current.rotation.x) * 0.1;
+            // Calculate brain center (assume it's roughly centered in the container)
+            const brainCenter = {
+              x: rect.width / 2,
+              y: rect.height / 2
+            };
+            
+            // Calculate distance from cursor to brain center
+            const dx = mousePos.x - brainCenter.x;
+            const dy = mousePos.y - brainCenter.y;
+            const distance = Math.sqrt(dx * dx + dy * dy);
+            const radius = 150; // Detection radius in pixels
+            
+            if (distance < radius) {
+              // Within radius - move brain position toward cursor
+              const targetPos = {
+                x: dx * 0.005,   // scale to dampen movement
+                y: -dy * 0.005  // negative Y for correct direction
+              };
+              brainRef.current.position.x += (targetPos.x - brainRef.current.position.x) * 0.1;
+              brainRef.current.position.y += (targetPos.y - brainRef.current.position.y) * 0.1;
+            } else {
+              // Outside radius - reset position back to center
+              brainRef.current.position.x += (0 - brainRef.current.position.x) * 0.05;
+              brainRef.current.position.y += (0 - brainRef.current.position.y) * 0.05;
+            }
           }
+          // Continue idle rotation
+          brainRef.current.rotation.y += 0.0125;
         } else {
           // Idle rotation - 25% faster
           brainRef.current.rotation.y += 0.0125;
+          // Reset position back to center when not hovering
+          brainRef.current.position.x += (0 - brainRef.current.position.x) * 0.05;
+          brainRef.current.position.y += (0 - brainRef.current.position.y) * 0.05;
           // Smooth reset of X rotation when not hovering
           brainRef.current.rotation.x += (0 - brainRef.current.rotation.x) * 0.05;
         }
