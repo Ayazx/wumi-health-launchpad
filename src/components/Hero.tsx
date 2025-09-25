@@ -312,17 +312,33 @@ const Hero = ({ variant = 'trust' }: HeroProps) => {
     animate();
   };
 
+  
+  const logObjectTree = (object: any, depth: number = 0) => {
+    const prefix = " ".repeat(depth * 2);
+
+    if (!object) {
+      console.log(`${prefix}⚠️ undefined object`);
+      return;
+    }
+
+    console.log(
+      `${prefix}- name="${object.name || "(no name)"}", type=${object.type}, isMesh=${object.isMesh}`
+    );
+
+    if (object.children && object.children.length) {
+      object.children.forEach((child: any) => logObjectTree(child, depth + 1));
+    }
+  };
+
   const handleSplineLoad = (spline: any) => {
     console.log('Loaded spline app:', spline);
     
-    // Log all scene children names regardless of whether brainObj is found
-    console.log("🔎 Top-level scene children:");
-    if (spline.scene && spline.scene.children) {
-      spline.scene.children.forEach((child: any, i: number) => {
-        console.log(`Child[${i}] name=${child.name} type=${child.type} isMesh=${child.isMesh}`);
-      });
+    // Log scene tree
+    console.log("🔎 Scene Tree:");
+    if (spline && spline.scene) {
+      logObjectTree(spline.scene, 0);
     } else {
-      console.warn("⚠️ Scene or scene.children is undefined");
+      console.warn("⚠️ spline.scene is undefined");
     }
 
     // Attempt to find brain
