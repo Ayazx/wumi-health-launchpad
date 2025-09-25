@@ -267,7 +267,7 @@ const Hero = ({ variant = 'trust' }: HeroProps) => {
     }
     
     const animate = () => {
-      if (brainRef.current && splineAppRef.current) {
+      if (brainRef.current) {
         const t = Date.now() * 0.001;
 
         // Exaggerated orbital drift offsets for clear visibility
@@ -280,12 +280,10 @@ const Hero = ({ variant = 'trust' }: HeroProps) => {
         const orbitalZ = baseBrainPosition.current.z + floatZ;
 
         if (isDragging) {
-          // Drag mode: apply orbital position using Spline API
-          splineAppRef.current.setPosition(brainRef.current.id, { 
-            x: orbitalX, 
-            y: orbitalY, 
-            z: orbitalZ 
-          });
+          // Drag mode: apply orbital position directly
+          brainRef.current.position.x = orbitalX;
+          brainRef.current.position.y = orbitalY;
+          brainRef.current.position.z = orbitalZ;
         } else {
           // Idle spin
           brainRef.current.rotation.y += 0.0125;
@@ -299,25 +297,19 @@ const Hero = ({ variant = 'trust' }: HeroProps) => {
               const radius = 150;
 
               if (distance < radius) {
-                splineAppRef.current.setPosition(brainRef.current.id, {
-                  x: orbitalX + dx * 0.005,
-                  y: orbitalY - dy * 0.005,
-                  z: orbitalZ
-                });
+                brainRef.current.position.x = orbitalX + dx * 0.005;
+                brainRef.current.position.y = orbitalY - dy * 0.005;
+                brainRef.current.position.z = orbitalZ;
               } else {
-                splineAppRef.current.setPosition(brainRef.current.id, { 
-                  x: orbitalX, 
-                  y: orbitalY, 
-                  z: orbitalZ 
-                });
+                brainRef.current.position.x = orbitalX;
+                brainRef.current.position.y = orbitalY;
+                brainRef.current.position.z = orbitalZ;
               }
             }
           } else {
-            splineAppRef.current.setPosition(brainRef.current.id, { 
-              x: orbitalX, 
-              y: orbitalY, 
-              z: orbitalZ 
-            });
+            brainRef.current.position.x = orbitalX;
+            brainRef.current.position.y = orbitalY;
+            brainRef.current.position.z = orbitalZ;
           }
         }
       }
