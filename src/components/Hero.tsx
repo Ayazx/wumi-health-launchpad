@@ -594,8 +594,39 @@ const Hero = ({ variant = 'trust' }: HeroProps) => {
           {/* Right Column - Product Mockup */}
           <div className="order-1 lg:order-2">
             <div className="relative">
-              {/* Main Product Card */}
-              <div className="bg-white/10 backdrop-blur-md rounded-2xl shadow-2xl border-0 p-6">
+              {/* Mobile: Brain and Headline */}
+              <div className="block md:hidden text-center">
+                <div className="relative h-80 mb-6">
+                  <div className="absolute inset-0 flex items-center justify-center">
+                    <div className="w-72 h-72">
+                      <Spline 
+                        scene="https://prod.spline.design/vzYukMCOf3bmei9x/scene.splinecode" 
+                        onLoad={handleSplineLoad}
+                        className="w-full h-full"
+                        style={{ pointerEvents: 'none' }}
+                      />
+                    </div>
+                  </div>
+                </div>
+                <h1 className="text-3xl font-bold text-neutral-900 mb-4 leading-tight">
+                  {content.headline.split(' ').map((word, index) => {
+                    // Highlight key words
+                    const keyWords = ['trusted', '$50K+', '2+', 'hours'];
+                    const isKeyWord = keyWords.some(key => word.includes(key));
+                    return (
+                      <span 
+                        key={index} 
+                        className={isKeyWord ? 'text-wumi-primary' : ''}
+                      >
+                        {word}{' '}
+                      </span>
+                    );
+                  })}
+                </h1>
+              </div>
+
+              {/* Desktop: Main Product Card */}
+              <div className="hidden md:block bg-white/10 backdrop-blur-md rounded-2xl shadow-2xl border-0 p-6">
                   <div className="flex items-center justify-between mb-4">
                     <div className="flex items-center space-x-3">
                       <img src={wumiLogoMark} alt="Wumi Health Logo" className="w-10 h-10" />
