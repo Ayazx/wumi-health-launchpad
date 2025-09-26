@@ -59,6 +59,15 @@ This project is built with:
 - React
 - shadcn-ui
 - Tailwind CSS
+- Supabase (Authentication & Database)
+
+## Authentication
+
+This project uses Supabase for authentication. Users can sign up and sign in using:
+- Email and password
+- Google OAuth
+
+The `/dashboard` route is protected and requires authentication to access.
 
 ## How can I deploy this project?
 
