@@ -280,8 +280,8 @@ const Hero = ({ variant = 'trust' }: HeroProps) => {
         // Apply CSS transform
         splineContainerRef.current.style.transform = `translate3d(${orbitalX}px, ${orbitalY}px, ${orbitalZ}px)`;
       } else if (splineContainerRef.current) {
-        // Reset transform on mobile
-        splineContainerRef.current.style.transform = 'none';
+        // Mobile: keep the centering offset
+        splineContainerRef.current.style.transform = 'translateX(50%)';
       }
 
       if (brainRef.current) {
@@ -454,7 +454,7 @@ const Hero = ({ variant = 'trust' }: HeroProps) => {
   useEffect(() => {
     const handleResize = () => {
       if (window.innerWidth < 768 && splineContainerRef.current) {
-        splineContainerRef.current.style.transform = 'none';
+        splineContainerRef.current.style.transform = 'translateX(50%)';
       }
     };
     
@@ -499,8 +499,11 @@ const Hero = ({ variant = 'trust' }: HeroProps) => {
       <div className="absolute inset-0 z-0">
         <div 
           ref={splineContainerRef} 
-          className="spline-orbital-container w-full h-full flex justify-center items-center md:block"
-          style={{ position: 'relative' }}
+          className="spline-orbital-container w-full h-full"
+          style={{ 
+            position: 'relative',
+            transform: window.innerWidth < 768 ? 'translateX(50%)' : 'none'
+          }}
         >
           <Spline 
             scene="https://prod.spline.design/vzYukMCOf3bmei9x/scene.splinecode" 
