@@ -87,23 +87,25 @@ const Footer = () => {
               </p>
             </div>
 
-            {/* Quick Links */}
+            {/* Company Links */}
             <div>
               <h3 className="font-semibold mb-4">Company</h3>
               <ul className="space-y-2 text-white/80">
-                <li><a href="/about" className="hover:text-white transition-colors">About</a></li>
-                <li><a href="/blog" className="hover:text-white transition-colors">Blog</a></li>
-                <li><a href="/contact" className="hover:text-white transition-colors">Contact</a></li>
+                <li><Link to="/about" className="hover:text-white transition-colors">About</Link></li>
+                <li><Link to="/careers" className="hover:text-white transition-colors">Careers</Link></li>
+                <li><Link to="/press" className="hover:text-white transition-colors">Press</Link></li>
+                <li><Link to="/blog" className="hover:text-white transition-colors">Blog</Link></li>
               </ul>
             </div>
 
-            {/* Support */}
+            {/* Support Links */}
             <div>
               <h3 className="font-semibold mb-4">Support</h3>
               <ul className="space-y-2 text-white/80">
-                <li><a href="/contact" className="hover:text-white transition-colors">Help Center</a></li>
-                <li><a href="/contact" className="hover:text-white transition-colors">Contact Support</a></li>
-                <li><a href="/privacy" className="hover:text-white transition-colors">Privacy Policy</a></li>
+                <li><Link to="/docs" className="hover:text-white transition-colors">Docs</Link></li>
+                <li><Link to="/help" className="hover:text-white transition-colors">Help</Link></li>
+                <li><Link to="/privacy" className="hover:text-white transition-colors">Privacy</Link></li>
+                <li><Link to="/terms" className="hover:text-white transition-colors">Terms</Link></li>
               </ul>
             </div>
           </div>
@@ -113,9 +115,9 @@ const Footer = () => {
               © 2024 Wumi Health. All rights reserved.
             </p>
             <div className="flex space-x-6 mt-4 md:mt-0">
-              <a href="#" className="text-white/60 hover:text-white text-sm">Privacy</a>
-              <a href="#" className="text-white/60 hover:text-white text-sm">Terms</a>
-              <a href="#" className="text-white/60 hover:text-white text-sm">Security</a>
+              <Link to="/privacy" className="text-white/60 hover:text-white text-sm">Privacy</Link>
+              <Link to="/terms" className="text-white/60 hover:text-white text-sm">Terms</Link>
+              <Link to="/contact" className="text-white/60 hover:text-white text-sm">Contact</Link>
             </div>
           </div>
         </div>
