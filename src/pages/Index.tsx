@@ -143,22 +143,12 @@ const Index = () => {
         
         <div className="brain-wrapper">
           <div className="w-full h-screen relative brain-container">
-            {/* Desktop iframe with full animations */}
             <iframe 
               src='https://my.spline.design/aheadpill-xQjiHPmn027EVKhwM56Ghm3Z/' 
               frameBorder='0' 
               width='100%' 
               height='100%'
-              className="absolute inset-0 hidden md:block desktop-brain-iframe"
-              style={{ pointerEvents: 'auto' }}
-            />
-            {/* Mobile iframe - attempting URL parameters to reduce motion */}
-            <iframe 
-              src='https://my.spline.design/aheadpill-xQjiHPmn027EVKhwM56Ghm3Z/?autoplay=false' 
-              frameBorder='0' 
-              width='100%' 
-              height='100%'
-              className="absolute inset-0 block md:hidden mobile-brain-iframe"
+              className="absolute inset-0"
               style={{ pointerEvents: 'auto' }}
             />
             {/* Hide Spline watermark */}

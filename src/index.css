@@ -119,21 +119,5 @@
   .brain-container {
     position: relative;
   }
-
-  /* Show mobile iframe only on mobile */
-  .mobile-brain-iframe {
-    display: block !important;
-  }
-
-  /* Hide desktop iframe on mobile */
-  .brain-container iframe:not(.mobile-brain-iframe) {
-    display: none !important;
-  }
-
-  /* Apply static positioning to try to stop orbital motion */
-  .brain-wrapper iframe {
-    filter: contrast(1.1) saturate(0.95);
-    /* Attempt to reduce motion by applying CSS filters that might affect internal animations */
-  }
 }
 
