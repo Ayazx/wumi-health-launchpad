@@ -142,14 +142,17 @@ const Index = () => {
         </div>
         
         <div className="w-full h-screen relative">
-          <iframe 
-            src='https://my.spline.design/aheadpill-xQjiHPmn027EVKhwM56Ghm3Z/' 
-            frameBorder='0' 
-            width='100%' 
-            height='100%'
-            className="absolute inset-0 max-sm:scale-[0.65] max-sm:translate-x-0 sm:scale-100 sm:translate-x-0"
-            style={{ pointerEvents: 'auto' }}
-          />
+          {/* Mobile wrapper for centering and scaling */}
+          <div className="max-sm:fixed max-sm:top-1/2 max-sm:left-1/2 max-sm:-translate-x-1/2 max-sm:-translate-y-1/2 max-sm:scale-85 max-sm:w-full max-sm:h-full max-sm:z-10 w-full h-full">
+            <iframe 
+              src='https://my.spline.design/aheadpill-xQjiHPmn027EVKhwM56Ghm3Z/' 
+              frameBorder='0' 
+              width='100%' 
+              height='100%'
+              className="absolute inset-0"
+              style={{ pointerEvents: 'auto' }}
+            />
+          </div>
           {/* Hide Spline watermark */}
           <div className="absolute bottom-4 right-0 w-40 h-10 bg-[#f4f8f8] z-10"></div>
         </div>
