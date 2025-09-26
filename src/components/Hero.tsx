@@ -15,7 +15,6 @@ const Hero = ({ variant = 'trust' }: HeroProps) => {
   const splineContainerRef = useRef<HTMLDivElement>(null);
   const frameRef = useRef<number>();
   const containerRef = useRef<HTMLDivElement>(null);
-  const [isMobile, setIsMobile] = useState(false);
   const isHoveringRef = useRef(false);
   const mousePosRef = useRef({ x: 0, y: 0 });
   const baseBrainPosition = useRef({ x: 0, y: 0, z: 0 });
@@ -40,14 +39,6 @@ const Hero = ({ variant = 'trust' }: HeroProps) => {
   const patientsAnimationRef = useRef<number>();
   const claimsAnimationRef = useRef<number>();
   const joinButtonRef = useRef<HTMLElement | null>(null);
-
-  // Check if mobile on mount and resize
-  useEffect(() => {
-    const checkMobile = () => setIsMobile(window.innerWidth < 768);
-    checkMobile();
-    window.addEventListener('resize', checkMobile);
-    return () => window.removeEventListener('resize', checkMobile);
-  }, []);
 
   const [dashboardData, setDashboardData] = useState({
     patients: 0,
@@ -289,8 +280,8 @@ const Hero = ({ variant = 'trust' }: HeroProps) => {
         // Apply CSS transform
         splineContainerRef.current.style.transform = `translate3d(${orbitalX}px, ${orbitalY}px, ${orbitalZ}px)`;
       } else if (splineContainerRef.current) {
-        // Mobile: no transform
-        splineContainerRef.current.style.transform = 'none';
+        // Mobile: keep the centering offset
+        splineContainerRef.current.style.transform = 'translateX(50%)';
       }
 
       if (brainRef.current) {
@@ -463,7 +454,7 @@ const Hero = ({ variant = 'trust' }: HeroProps) => {
   useEffect(() => {
     const handleResize = () => {
       if (window.innerWidth < 768 && splineContainerRef.current) {
-        splineContainerRef.current.style.transform = 'none';
+        splineContainerRef.current.style.transform = 'translateX(50%)';
       }
     };
     
@@ -503,7 +494,7 @@ const Hero = ({ variant = 'trust' }: HeroProps) => {
   const content = heroContent[variant];
 
   return (
-    <section className="pt-20 pb-16 bg-white relative overflow-visible md:overflow-hidden">
+    <section className="pt-20 pb-16 bg-white relative overflow-hidden">
       {/* Spline Background */}
       <div className="absolute inset-0 z-0">
         <div 
@@ -511,14 +502,13 @@ const Hero = ({ variant = 'trust' }: HeroProps) => {
           className="spline-orbital-container w-full h-full"
           style={{ 
             position: 'relative',
-            transform: 'none',
-            pointerEvents: isMobile ? 'none' : 'auto'
+            transform: window.innerWidth < 768 ? 'translateX(50%)' : 'none'
           }}
         >
           <Spline 
             scene="https://prod.spline.design/vzYukMCOf3bmei9x/scene.splinecode" 
             onLoad={handleSplineLoad}
-            className="w-full h-full"
+            className="w-full h-full max-w-full overflow-hidden md:overflow-visible"
           />
         </div>
       </div>

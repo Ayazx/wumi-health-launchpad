@@ -6,18 +6,8 @@ import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/com
 import { Badge } from '@/components/ui/badge';
 import { ArrowRight, CheckCircle, Clock, DollarSign, Stethoscope, Brain, FileText, BarChart, Users, Star, Quote } from 'lucide-react';
 import '../styles/spline-overrides.css';
-import { useState, useEffect } from 'react';
 
 const Index = () => {
-  const [isMobile, setIsMobile] = useState(false);
-
-  useEffect(() => {
-    const checkMobile = () => setIsMobile(window.matchMedia('(max-width: 767.98px)').matches);
-    checkMobile();
-    window.addEventListener('resize', checkMobile);
-    return () => window.removeEventListener('resize', checkMobile);
-  }, []);
-
   return (
     <div className="min-h-screen bg-white">
       <Header />
@@ -158,7 +148,7 @@ const Index = () => {
             width='100%' 
             height='100%'
             className="absolute inset-0"
-            style={{ pointerEvents: isMobile ? 'none' : 'auto' }}
+            style={{ pointerEvents: 'auto' }}
           />
           {/* Hide Spline watermark */}
           <div className="absolute bottom-4 right-0 w-40 h-10 bg-[#f4f8f8] z-10"></div>
