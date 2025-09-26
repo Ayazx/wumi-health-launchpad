@@ -141,17 +141,19 @@ const Index = () => {
           </p>
         </div>
         
-        <div className="w-full h-screen relative">
-          <iframe 
-            src='https://my.spline.design/aheadpill-xQjiHPmn027EVKhwM56Ghm3Z/' 
-            frameBorder='0' 
-            width='100%' 
-            height='100%'
-            className="absolute inset-0"
-            style={{ pointerEvents: 'auto' }}
-          />
-          {/* Hide Spline watermark */}
-          <div className="absolute bottom-4 right-0 w-40 h-10 bg-[#f4f8f8] z-10"></div>
+        <div className="brain-wrapper">
+          <div className="w-full h-screen relative brain-container">
+            <iframe 
+              src='https://my.spline.design/aheadpill-xQjiHPmn027EVKhwM56Ghm3Z/' 
+              frameBorder='0' 
+              width='100%' 
+              height='100%'
+              className="absolute inset-0"
+              style={{ pointerEvents: 'auto' }}
+            />
+            {/* Hide Spline watermark */}
+            <div className="absolute bottom-4 right-0 w-40 h-10 bg-[#f4f8f8] z-10"></div>
+          </div>
         </div>
       </section>
 
