@@ -1,39 +1,54 @@
 import { useState, useEffect } from 'react';
-import { Link, useNavigate } from 'react-router-dom';
 import { Button } from '@/components/ui/button';
-import { DropdownMenu, DropdownMenuContent, DropdownMenuItem, DropdownMenuTrigger } from '@/components/ui/dropdown-menu';
-import { Avatar, AvatarFallback } from '@/components/ui/avatar';
-import { Menu, X, User, LogOut } from 'lucide-react';
-import { useAuth } from '@/contexts/AuthContext';
+import { Menu, X } from 'lucide-react';
+import { Link } from 'react-router-dom';
 import wumiLogo from '@/assets/wumi-logo-header.png';
 
 const Header = () => {
   const [isMenuOpen, setIsMenuOpen] = useState(false);
   const [isVisible, setIsVisible] = useState(true);
   const [lastScrollY, setLastScrollY] = useState(0);
-  const { user, signOut } = useAuth();
-  const navigate = useNavigate();
-
-  const handleSignOut = async () => {
-    await signOut();
-    navigate('/');
-  };
 
   useEffect(() => {
+    let timeoutId: NodeJS.Timeout;
+    
     const handleScroll = () => {
       const currentScrollY = window.scrollY;
+      const scrollDifference = Math.abs(currentScrollY - lastScrollY);
       
-      if (currentScrollY > lastScrollY && currentScrollY > 100) {
-        setIsVisible(false);
-      } else {
+      // Clear existing timeout
+      clearTimeout(timeoutId);
+      
+      // Show header immediately when scrolling up or at top
+      if (currentScrollY < lastScrollY || currentScrollY < 100) {
         setIsVisible(true);
+      } else if (currentScrollY > lastScrollY && scrollDifference > 10) {
+        // Hide header when scrolling down with significant movement
+        setIsVisible(false);
       }
+      
+      // Show header briefly after scroll stops
+      timeoutId = setTimeout(() => {
+        if (currentScrollY > 100) {
+          setIsVisible(true);
+          // Hide again after 2 seconds if user continues scrolling
+          setTimeout(() => {
+            if (window.scrollY > currentScrollY + 50) {
+              setIsVisible(false);
+            }
+          }, 2000);
+        }
+      }, 150);
       
       setLastScrollY(currentScrollY);
     };
 
-    window.addEventListener('scroll', handleScroll);
-    return () => window.removeEventListener('scroll', handleScroll);
+    window.addEventListener('scroll', handleScroll, { passive: true });
+    
+    return () => {
+      window.removeEventListener('scroll', handleScroll);
+      clearTimeout(timeoutId);
+    };
   }, [lastScrollY]);
 
   return (
@@ -42,58 +57,35 @@ const Header = () => {
         <div className="flex items-center justify-between h-20">
           {/* Logo */}
           <div className="flex-shrink-0">
-            <Link to="/" className="flex items-center">
+            <a href="/" className="flex items-center">
               <img src={wumiLogo} alt="Wumi Health" className="h-12 w-auto" />
-            </Link>
+            </a>
           </div>
 
           {/* Desktop Navigation */}
-          <nav className="hidden lg:flex items-center space-x-8">
-            <Link to="/about" className="text-neutral-700 hover:text-primary transition-colors">About</Link>
-            <Link to="/contact" className="text-neutral-700 hover:text-primary transition-colors">Contact</Link>
-            <Link to="/blog" className="text-neutral-700 hover:text-primary transition-colors">Blog</Link>
+          <nav className="hidden md:flex items-center space-x-8">
+            <a href="/" className="text-neutral-700 hover:text-wumi-primary transition-colors font-semibold">Home</a>
+            <a href="/about" className="text-neutral-700 hover:text-wumi-primary transition-colors font-semibold">About</a>
+            <a href="/blog" className="text-neutral-700 hover:text-wumi-primary transition-colors font-semibold">Blog</a>
+            <a href="/contact" className="text-neutral-700 hover:text-wumi-primary transition-colors font-semibold">Contact</a>
           </nav>
 
           {/* Desktop CTA */}
-          <div className="hidden lg:flex items-center space-x-4">
-            {user ? (
-              <DropdownMenu>
-                <DropdownMenuTrigger asChild>
-                  <Button variant="ghost" className="relative h-8 w-8 rounded-full">
-                    <Avatar className="h-8 w-8">
-                      <AvatarFallback>
-                        <User className="h-4 w-4" />
-                      </AvatarFallback>
-                    </Avatar>
-                  </Button>
-                </DropdownMenuTrigger>
-                <DropdownMenuContent className="w-56" align="end" forceMount>
-                  <DropdownMenuItem asChild>
-                    <Link to="/dashboard" className="flex items-center">
-                      <User className="mr-2 h-4 w-4" />
-                      <span>Dashboard</span>
-                    </Link>
-                  </DropdownMenuItem>
-                  <DropdownMenuItem onClick={handleSignOut}>
-                    <LogOut className="mr-2 h-4 w-4" />
-                    <span>Sign out</span>
-                  </DropdownMenuItem>
-                </DropdownMenuContent>
-              </DropdownMenu>
-            ) : (
-              <>
-                <Link to="/auth/sign-in">
-                  <Button variant="outline">Sign In</Button>
-                </Link>
-                <Link to="/auth/sign-up">
-                  <Button>Sign Up</Button>
-                </Link>
-              </>
-            )}
+          <div className="hidden md:flex items-center space-x-4">
+            <Link to="/signin">
+              <Button variant="ghost" size="sm" className="text-neutral-900 hover:bg-wumi-primary hover:text-white transition-all">
+                Sign In
+              </Button>
+            </Link>
+            <Link to="/request-demo">
+              <Button variant="hero" size="sm">
+                Request Demo
+              </Button>
+            </Link>
           </div>
 
           {/* Mobile menu button */}
-          <div className="lg:hidden">
+          <div className="md:hidden">
             <Button
               variant="ghost"
               size="icon"
@@ -104,35 +96,27 @@ const Header = () => {
           </div>
         </div>
 
-        {/* Mobile Menu Content */}
+        {/* Mobile Navigation */}
         {isMenuOpen && (
-          <div className="lg:hidden absolute top-full left-0 right-0 bg-white border-t shadow-lg">
-            <nav className="flex flex-col p-4 space-y-4">
-              <Link to="/about" className="text-neutral-700 hover:text-primary transition-colors">About</Link>
-              <Link to="/contact" className="text-neutral-700 hover:text-primary transition-colors">Contact</Link>
-              <Link to="/blog" className="text-neutral-700 hover:text-primary transition-colors">Blog</Link>
-              <div className="flex flex-col space-y-3 pt-4 border-t">
-                {user ? (
-                  <>
-                    <Link to="/dashboard">
-                      <Button variant="outline" className="w-full">Dashboard</Button>
-                    </Link>
-                    <Button onClick={handleSignOut} variant="outline" className="w-full">
-                      Sign Out
-                    </Button>
-                  </>
-                ) : (
-                  <>
-                    <Link to="/auth/sign-in">
-                      <Button variant="outline" className="w-full">Sign In</Button>
-                    </Link>
-                    <Link to="/auth/sign-up">
-                      <Button className="w-full">Sign Up</Button>
-                    </Link>
-                  </>
-                )}
+          <div className="md:hidden">
+            <div className="px-2 pt-2 pb-3 space-y-1 sm:px-3 bg-white border-t border-neutral-300">
+              <a href="/" className="block px-3 py-2 text-neutral-700 hover:text-wumi-primary font-semibold">Home</a>
+              <a href="/about" className="block px-3 py-2 text-neutral-700 hover:text-wumi-primary font-semibold">About</a>
+              <a href="/blog" className="block px-3 py-2 text-neutral-700 hover:text-wumi-primary font-semibold">Blog</a>
+              <a href="/contact" className="block px-3 py-2 text-neutral-700 hover:text-wumi-primary font-semibold">Contact</a>
+              <div className="pt-4 space-y-2">
+                <Link to="/signin" className="block">
+                  <Button variant="ghost" size="sm" className="w-full text-neutral-900 hover:bg-wumi-primary hover:text-white transition-all">
+                    Sign In
+                  </Button>
+                </Link>
+                <Link to="/request-demo" className="block">
+                  <Button variant="hero" size="sm" className="w-full">
+                    Request Demo
+                  </Button>
+                </Link>
               </div>
-            </nav>
+            </div>
           </div>
         )}
       </div>
