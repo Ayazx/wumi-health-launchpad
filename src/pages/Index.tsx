@@ -147,7 +147,7 @@ const Index = () => {
             frameBorder='0' 
             width='100%' 
             height='100%'
-            className="absolute inset-0 max-sm:scale-[0.65] max-sm:translate-x-[15%] sm:scale-100 sm:translate-x-0"
+            className="absolute inset-0 max-sm:scale-[0.65] max-sm:translate-x-0 sm:scale-100 sm:translate-x-0"
             style={{ pointerEvents: 'auto' }}
           />
           {/* Hide Spline watermark */}
