@@ -268,8 +268,8 @@ const Hero = ({ variant = 'trust' }: HeroProps) => {
     }
     
     const animate = () => {
-      // Apply orbital motion using CSS transforms
-      if (splineContainerRef.current) {
+      // Only apply orbital motion on desktop
+      if (splineContainerRef.current && window.innerWidth >= 768) {
         const t = Date.now() * 0.001;
         
         // Calculate orbital position with increased range
@@ -279,6 +279,9 @@ const Hero = ({ variant = 'trust' }: HeroProps) => {
         
         // Apply CSS transform
         splineContainerRef.current.style.transform = `translate3d(${orbitalX}px, ${orbitalY}px, ${orbitalZ}px)`;
+      } else if (splineContainerRef.current) {
+        // Reset transform on mobile
+        splineContainerRef.current.style.transform = 'none';
       }
 
       if (brainRef.current) {
@@ -445,6 +448,18 @@ const Hero = ({ variant = 'trust' }: HeroProps) => {
     return () => {
       window.removeEventListener('mouseup', handleGlobalMouseUp);
     };
+  }, []);
+
+  // Handle viewport changes to disable orbital motion on mobile
+  useEffect(() => {
+    const handleResize = () => {
+      if (window.innerWidth < 768 && splineContainerRef.current) {
+        splineContainerRef.current.style.transform = 'none';
+      }
+    };
+    
+    window.addEventListener('resize', handleResize);
+    return () => window.removeEventListener('resize', handleResize);
   }, []);
 
 
