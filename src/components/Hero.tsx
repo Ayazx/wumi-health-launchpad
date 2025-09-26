@@ -495,19 +495,6 @@ const Hero = ({ variant = 'trust' }: HeroProps) => {
 
   return (
     <section className="pt-20 pb-16 bg-white relative overflow-hidden">
-      {/* Spline Background */}
-      <div className="absolute inset-0 z-0">
-        <div 
-          ref={splineContainerRef} 
-          className="spline-orbital-container w-full h-full"
-          style={{ position: 'relative' }}
-        >
-          <Spline 
-            scene="https://prod.spline.design/vzYukMCOf3bmei9x/scene.splinecode" 
-            onLoad={handleSplineLoad}
-          />
-        </div>
-      </div>
       <div 
         ref={containerRef}
         className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10 pointer-events-none"

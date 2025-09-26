@@ -144,7 +144,7 @@ const Index = () => {
         <div className="brain-wrapper">
           <div className="w-full h-screen relative brain-container">
             <iframe 
-              src='https://my.spline.design/aheadpill-xQjiHPmn027EVKhwM56Ghm3Z/' 
+              src='https://prod.spline.design/vzYukMCOf3bmei9x/scene.splinecode' 
               frameBorder='0' 
               width='100%' 
               height='100%'
