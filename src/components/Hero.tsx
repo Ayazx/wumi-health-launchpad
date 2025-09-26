@@ -43,7 +43,7 @@ const Hero = ({ variant = 'trust' }: HeroProps) => {
 
   // Check if mobile on mount and resize
   useEffect(() => {
-    const checkMobile = () => setIsMobile(window.innerWidth < 768);
+    const checkMobile = () => setIsMobile(window.matchMedia('(max-width: 767.98px)').matches);
     checkMobile();
     window.addEventListener('resize', checkMobile);
     return () => window.removeEventListener('resize', checkMobile);
@@ -505,10 +505,10 @@ const Hero = ({ variant = 'trust' }: HeroProps) => {
   return (
     <section className="pt-20 pb-16 bg-white relative overflow-visible md:overflow-hidden">
       {/* Spline Background */}
-      <div className="absolute inset-0 z-0">
+      <div className="absolute inset-0 z-0 flex items-center justify-center md:block">
         <div 
           ref={splineContainerRef} 
-          className="spline-orbital-container w-full h-full"
+          className="spline-orbital-container w-[70vw] max-w-[420px] aspect-square md:w-full md:h-full"
           style={{ 
             position: 'relative',
             transform: 'none',
@@ -519,6 +519,7 @@ const Hero = ({ variant = 'trust' }: HeroProps) => {
             scene="https://prod.spline.design/vzYukMCOf3bmei9x/scene.splinecode" 
             onLoad={handleSplineLoad}
             className="w-full h-full"
+            style={{ pointerEvents: isMobile ? 'none' : 'auto' }}
           />
         </div>
       </div>
