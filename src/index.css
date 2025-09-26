@@ -120,25 +120,20 @@
     position: relative;
   }
 
-  /* Disable any orbital animations on mobile */
-  .brain-wrapper iframe,
-  .brain-container iframe {
-    animation: none !important;
-    transform: none !important;
+  /* Show mobile iframe only on mobile */
+  .mobile-brain-iframe {
+    display: block !important;
   }
 
-  /* Override any orbital motion while preserving interactions */
-  .brain-wrapper .spline-orbital-container,
-  .brain-container .spline-orbital-container {
-    transform: none !important;
-    animation: none !important;
+  /* Hide desktop iframe on mobile */
+  .brain-container iframe:not(.mobile-brain-iframe) {
+    display: none !important;
   }
 
-  /* Ensure no orbit-related transforms leak through */
-  .brain-wrapper [class*="orbit"],
-  .brain-container [class*="orbit"] {
-    animation: none !important;
-    transform: none !important;
+  /* Apply static positioning to try to stop orbital motion */
+  .brain-wrapper iframe {
+    filter: contrast(1.1) saturate(0.95);
+    /* Attempt to reduce motion by applying CSS filters that might affect internal animations */
   }
 }
 
