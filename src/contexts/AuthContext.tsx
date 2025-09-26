@@ -1,6 +1,7 @@
 import React, { createContext, useContext, useEffect, useState } from 'react';
 import { User, Session, AuthError } from '@supabase/supabase-js';
 import { supabase } from '@/lib/supabase';
+import { identifyChatbotUser, resetChatbotUser } from '@/lib/chatbot';
 
 interface AuthContextType {
   user: User | null;
@@ -34,6 +35,16 @@ export const AuthProvider: React.FC<{ children: React.ReactNode }> = ({ children
         setSession(session);
         setUser(session?.user ?? null);
         setLoading(false);
+        
+        // Update chatbot user identification
+        if (session?.user) {
+          identifyChatbotUser({
+            email: session.user.email,
+            name: session.user.user_metadata?.full_name || session.user.email?.split('@')[0]
+          });
+        } else {
+          resetChatbotUser();
+        }
       }
     );
 
@@ -42,6 +53,14 @@ export const AuthProvider: React.FC<{ children: React.ReactNode }> = ({ children
       setSession(session);
       setUser(session?.user ?? null);
       setLoading(false);
+      
+      // Initial chatbot user identification
+      if (session?.user) {
+        identifyChatbotUser({
+          email: session.user.email,
+          name: session.user.user_metadata?.full_name || session.user.email?.split('@')[0]
+        });
+      }
     });
 
     return () => subscription.unsubscribe();
@@ -79,6 +98,7 @@ export const AuthProvider: React.FC<{ children: React.ReactNode }> = ({ children
   };
 
   const signOut = async () => {
+    resetChatbotUser();
     const { error } = await supabase.auth.signOut();
     return { error };
   };
