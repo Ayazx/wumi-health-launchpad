@@ -268,8 +268,8 @@ const Hero = ({ variant = 'trust' }: HeroProps) => {
     }
     
     const animate = () => {
-      // Only apply orbital motion on desktop
-      if (splineContainerRef.current && window.innerWidth >= 768) {
+      // Apply orbital motion using CSS transforms
+      if (splineContainerRef.current) {
         const t = Date.now() * 0.001;
         
         // Calculate orbital position with increased range
@@ -279,9 +279,6 @@ const Hero = ({ variant = 'trust' }: HeroProps) => {
         
         // Apply CSS transform
         splineContainerRef.current.style.transform = `translate3d(${orbitalX}px, ${orbitalY}px, ${orbitalZ}px)`;
-      } else if (splineContainerRef.current) {
-        // Reset transform on mobile
-        splineContainerRef.current.style.transform = 'none';
       }
 
       if (brainRef.current) {
@@ -450,18 +447,6 @@ const Hero = ({ variant = 'trust' }: HeroProps) => {
     };
   }, []);
 
-  // Handle viewport changes to disable orbital motion on mobile
-  useEffect(() => {
-    const handleResize = () => {
-      if (window.innerWidth < 768 && splineContainerRef.current) {
-        splineContainerRef.current.style.transform = 'none';
-      }
-    };
-    
-    window.addEventListener('resize', handleResize);
-    return () => window.removeEventListener('resize', handleResize);
-  }, []);
-
 
 
   const heroContent = {
@@ -495,6 +480,19 @@ const Hero = ({ variant = 'trust' }: HeroProps) => {
 
   return (
     <section className="pt-20 pb-16 bg-white relative overflow-hidden">
+      {/* Spline Background */}
+      <div className="absolute inset-0 z-0">
+        <div 
+          ref={splineContainerRef} 
+          className="spline-orbital-container w-full h-full"
+          style={{ position: 'relative' }}
+        >
+          <Spline 
+            scene="https://prod.spline.design/vzYukMCOf3bmei9x/scene.splinecode" 
+            onLoad={handleSplineLoad}
+          />
+        </div>
+      </div>
       <div 
         ref={containerRef}
         className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10 pointer-events-none"
