@@ -499,12 +499,13 @@ const Hero = ({ variant = 'trust' }: HeroProps) => {
       <div className="absolute inset-0 z-0">
         <div 
           ref={splineContainerRef} 
-          className="spline-orbital-container w-full h-full"
+          className="spline-orbital-container w-full h-full flex justify-center items-center md:block"
           style={{ position: 'relative' }}
         >
           <Spline 
             scene="https://prod.spline.design/vzYukMCOf3bmei9x/scene.splinecode" 
             onLoad={handleSplineLoad}
+            className="w-full h-full max-w-full overflow-hidden md:overflow-visible"
           />
         </div>
       </div>
