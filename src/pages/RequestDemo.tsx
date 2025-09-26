@@ -6,19 +6,124 @@ import { Textarea } from '@/components/ui/textarea';
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/components/ui/card';
 import { Link } from 'react-router-dom';
 import { Check, ArrowLeft } from 'lucide-react';
+import { supabase } from '@/lib/supabase';
+import { useToast } from '@/hooks/use-toast';
+
+interface FormData {
+  name: string;
+  email: string;
+  org: string;
+  phone: string;
+  notes: string;
+  honeypot: string; // Hidden field for spam protection
+}
 
 const RequestDemo = () => {
-  const [fullName, setFullName] = useState('');
-  const [email, setEmail] = useState('');
-  const [company, setCompany] = useState('');
-  const [message, setMessage] = useState('');
+  const [formData, setFormData] = useState<FormData>({
+    name: '',
+    email: '',
+    org: '',
+    phone: '',
+    notes: '',
+    honeypot: ''
+  });
+  const [isSubmitting, setIsSubmitting] = useState(false);
   const [isSubmitted, setIsSubmitted] = useState(false);
+  const { toast } = useToast();
 
-  const handleSubmit = (e: React.FormEvent) => {
+  const handleInputChange = (e: React.ChangeEvent<HTMLInputElement | HTMLTextAreaElement>) => {
+    const { name, value } = e.target;
+    setFormData(prev => ({ ...prev, [name]: value }));
+  };
+
+  const validateForm = (): string | null => {
+    if (!formData.name.trim()) return 'Name is required';
+    if (!formData.email.trim()) return 'Email is required';
+    if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(formData.email)) return 'Invalid email format';
+    if (formData.honeypot) return 'Spam detected'; // Honeypot check
+    return null;
+  };
+
+  const triggerZapierWebhook = async (data: any) => {
+    const webhookUrl = import.meta.env.VITE_ZAPIER_WEBHOOK_URL;
+    if (!webhookUrl) return;
+
+    try {
+      await fetch(webhookUrl, {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        mode: 'no-cors',
+        body: JSON.stringify({
+          type: 'demo_request',
+          timestamp: new Date().toISOString(),
+          ...data
+        })
+      });
+    } catch (error) {
+      console.error('Zapier webhook error:', error);
+    }
+  };
+
+  const trackGAEvent = () => {
+    if (typeof window !== 'undefined' && (window as any).gtag) {
+      (window as any).gtag('event', 'request_demo_submitted', {
+        event_category: 'engagement',
+        event_label: 'demo_form'
+      });
+    }
+  };
+
+  const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
-    // Handle demo request logic here
-    console.log('Demo request:', { fullName, email, company, message });
-    setIsSubmitted(true);
+    
+    const validationError = validateForm();
+    if (validationError) {
+      toast({
+        title: 'Error',
+        description: validationError,
+        variant: 'destructive'
+      });
+      return;
+    }
+
+    setIsSubmitting(true);
+
+    try {
+      const submitData = {
+        name: formData.name.trim(),
+        email: formData.email.trim().toLowerCase(),
+        org: formData.org.trim() || null,
+        phone: formData.phone.trim() || null,
+        notes: formData.notes.trim() || null
+      };
+
+      const { error } = await supabase
+        .from('demo_requests')
+        .insert([submitData]);
+
+      if (error) throw error;
+
+      // Fire analytics event
+      trackGAEvent();
+
+      // Trigger Zapier webhook
+      await triggerZapierWebhook(submitData);
+
+      setIsSubmitted(true);
+      toast({
+        title: 'Success!',
+        description: 'Demo request submitted successfully. We\'ll be in touch soon!'
+      });
+    } catch (error) {
+      console.error('Demo request error:', error);
+      toast({
+        title: 'Error',
+        description: 'Failed to submit demo request. Please try again.',
+        variant: 'destructive'
+      });
+    } finally {
+      setIsSubmitting(false);
+    }
   };
 
   if (isSubmitted) {
@@ -85,13 +190,27 @@ const RequestDemo = () => {
           </CardHeader>
           <CardContent className="space-y-6">
             <form onSubmit={handleSubmit} className="space-y-4">
-              <div className="space-y-2">
-                <Label htmlFor="fullName">Full Name</Label>
+              {/* Honeypot field - hidden from users */}
+              <div style={{ display: 'none' }}>
+                <Label htmlFor="honeypot">Leave this field empty</Label>
                 <Input
-                  id="fullName"
+                  id="honeypot"
+                  name="honeypot"
+                  value={formData.honeypot}
+                  onChange={handleInputChange}
+                  tabIndex={-1}
+                  autoComplete="off"
+                />
+              </div>
+
+              <div className="space-y-2">
+                <Label htmlFor="name">Full Name</Label>
+                <Input
+                  id="name"
+                  name="name"
                   type="text"
-                  value={fullName}
-                  onChange={(e) => setFullName(e.target.value)}
+                  value={formData.name}
+                  onChange={handleInputChange}
                   required
                   className="bg-white/20 backdrop-blur-sm border-0 shadow-inner text-white placeholder:text-primary/80 focus:bg-white/30 transition-all"
                 />
@@ -101,32 +220,46 @@ const RequestDemo = () => {
                 <Label htmlFor="email">Work Email</Label>
                 <Input
                   id="email"
+                  name="email"
                   type="email"
-                  value={email}
-                  onChange={(e) => setEmail(e.target.value)}
+                  value={formData.email}
+                  onChange={handleInputChange}
                   required
                   className="bg-white/20 backdrop-blur-sm border-0 shadow-inner text-white placeholder:text-primary/80 focus:bg-white/30 transition-all"
                 />
               </div>
 
               <div className="space-y-2">
-                <Label htmlFor="company">Company Name / Organization</Label>
+                <Label htmlFor="org">Company Name / Organization</Label>
                 <Input
-                  id="company"
+                  id="org"
+                  name="org"
                   type="text"
-                  value={company}
-                  onChange={(e) => setCompany(e.target.value)}
-                  required
+                  value={formData.org}
+                  onChange={handleInputChange}
+                  className="bg-white/20 backdrop-blur-sm border-0 shadow-inner text-white placeholder:text-primary/80 focus:bg-white/30 transition-all"
+                />
+              </div>
+
+              <div className="space-y-2">
+                <Label htmlFor="phone">Phone Number <span className="text-neutral-500">(Optional)</span></Label>
+                <Input
+                  id="phone"
+                  name="phone"
+                  type="tel"
+                  value={formData.phone}
+                  onChange={handleInputChange}
                   className="bg-white/20 backdrop-blur-sm border-0 shadow-inner text-white placeholder:text-primary/80 focus:bg-white/30 transition-all"
                 />
               </div>
               
               <div className="space-y-2">
-                <Label htmlFor="message">Anything specific you'd like us to cover? <span className="text-neutral-500">(Optional)</span></Label>
+                <Label htmlFor="notes">Anything specific you'd like us to cover? <span className="text-neutral-500">(Optional)</span></Label>
                 <Textarea
-                  id="message"
-                  value={message}
-                  onChange={(e) => setMessage(e.target.value)}
+                  id="notes"
+                  name="notes"
+                  value={formData.notes}
+                  onChange={handleInputChange}
                   rows={4}
                   className="resize-none bg-white/20 backdrop-blur-sm border-0 shadow-inner text-white placeholder:text-primary/80 focus:bg-white/30 transition-all"
                 />
@@ -134,9 +267,10 @@ const RequestDemo = () => {
 
               <Button 
                 type="submit" 
+                disabled={isSubmitting}
                 className="w-full bg-primary hover:bg-primary/90 text-white font-semibold py-3 rounded-md transition-colors"
               >
-                Show Me the Demo
+                {isSubmitting ? 'Submitting...' : 'Show Me the Demo'}
               </Button>
             </form>
 

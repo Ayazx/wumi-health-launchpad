@@ -69,6 +69,23 @@ This project uses Supabase for authentication. Users can sign up and sign in usi
 
 The `/dashboard` route is protected and requires authentication to access.
 
+## Forms & Data Collection
+
+The project includes:
+- **Request Demo Form**: Collects user information for demo requests
+- **Waitlist Form**: Allows users to join the product waitlist
+
+Both forms include:
+- Form validation and honeypot spam protection
+- Data storage in Supabase tables (`demo_requests`, `waitlist`)
+- Optional Zapier webhook integration (set `VITE_ZAPIER_WEBHOOK_URL`)
+- Google Analytics event tracking for form submissions
+
+## Environment Variables
+
+Optional environment variables:
+- `VITE_ZAPIER_WEBHOOK_URL`: Webhook URL for Zapier integration
+
 ## How can I deploy this project?
 
 Simply open [Lovable](https://lovable.dev/projects/36380c3e-8095-479a-b314-dfc18222851d) and click on Share -> Publish.
