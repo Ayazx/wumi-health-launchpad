@@ -5,6 +5,7 @@ import { Input } from '@/components/ui/input';
 import { Label } from '@/components/ui/label';
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/components/ui/card';
 import { useAuth } from '@/contexts/AuthContext';
+import { analytics } from '@/lib/analytics';
 import { Eye, EyeOff } from 'lucide-react';
 
 const SignIn = () => {
@@ -30,6 +31,9 @@ const SignIn = () => {
     
     if (error) {
       setError(error.message);
+    } else {
+      // Track successful login
+      analytics.trackLogin('email');
     }
     
     setLoading(false);
@@ -43,6 +47,9 @@ const SignIn = () => {
     
     if (error) {
       setError(error.message);
+    } else {
+      // Track successful login
+      analytics.trackLogin('google');
     }
     
     setLoading(false);

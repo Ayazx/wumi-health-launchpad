@@ -65,9 +65,18 @@ This project is built with:
 
 This project uses Supabase for authentication. Users can sign up and sign in using:
 - Email and password
-- Google OAuth
+- Google OAuth (requires Google provider to be enabled in Supabase dashboard)
 
 The `/dashboard` route is protected and requires authentication to access.
+
+### Setting up Google OAuth
+
+To enable Google sign-in:
+1. Go to your Supabase project dashboard
+2. Navigate to Authentication > Providers
+3. Enable the Google provider
+4. Configure your Google OAuth credentials
+5. Add your domain to the allowed redirect URLs
 
 ## Forms & Data Collection
 
@@ -81,10 +90,25 @@ Both forms include:
 - Optional Zapier webhook integration (set `VITE_ZAPIER_WEBHOOK_URL`)
 - Google Analytics event tracking for form submissions
 
+## Analytics & Tracking
+
+The project includes Google Analytics 4 (GA4) integration:
+- Automatic page view tracking on route changes
+- Custom event tracking for user interactions
+- Events tracked: `sign_up`, `login`, `request_demo_submitted`, `join_waitlist_submitted`, `contact_message_submitted`
+
+### Setting up GA4
+
+1. Create a Google Analytics 4 property
+2. Get your Measurement ID (G-XXXXXXXXXX)
+3. Set the `VITE_GA_MEASUREMENT_ID` environment variable
+4. Analytics will automatically initialize when the environment variable is present
+
 ## Environment Variables
 
 Optional environment variables:
 - `VITE_ZAPIER_WEBHOOK_URL`: Webhook URL for Zapier integration
+- `VITE_GA_MEASUREMENT_ID`: Google Analytics 4 Measurement ID for tracking
 
 ## How can I deploy this project?
 
