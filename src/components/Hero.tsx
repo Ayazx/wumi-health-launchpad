@@ -508,7 +508,7 @@ const Hero = ({ variant = 'trust' }: HeroProps) => {
       <div className="absolute inset-0 z-0 flex items-center justify-center md:block">
         <div 
           ref={splineContainerRef} 
-          className="spline-orbital-container w-[70vw] max-w-[420px] aspect-square md:w-full md:h-full"
+          className="spline-orbital-container absolute left-1/2 top-[58%] -translate-x-1/2 -translate-y-1/2 w-[78vw] max-w-[440px] aspect-square md:static md:w-full md:h-full md:transform-none"
           style={{ 
             position: 'relative',
             transform: 'none',
