@@ -5,7 +5,9 @@ import { Label } from '@/components/ui/label';
 import { Textarea } from '@/components/ui/textarea';
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/components/ui/card';
 import { Link } from 'react-router-dom';
-import { Check, ArrowLeft } from 'lucide-react';
+import { Check, ArrowLeft, Loader2 } from 'lucide-react';
+import { supabase } from '@/integrations/supabase/client';
+import { useToast } from '@/hooks/use-toast';
 
 const RequestDemo = () => {
   const [fullName, setFullName] = useState('');
@@ -13,12 +15,37 @@ const RequestDemo = () => {
   const [company, setCompany] = useState('');
   const [message, setMessage] = useState('');
   const [isSubmitted, setIsSubmitted] = useState(false);
+  const [isLoading, setIsLoading] = useState(false);
+  const { toast } = useToast();
 
-  const handleSubmit = (e: React.FormEvent) => {
+  const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
-    // Handle demo request logic here
-    console.log('Demo request:', { fullName, email, company, message });
-    setIsSubmitted(true);
+    setIsLoading(true);
+
+    try {
+      const { data, error } = await supabase.functions.invoke('submit-demo-request', {
+        body: {
+          name: fullName,
+          email: email,
+          org: company,
+          notes: message,
+        },
+      });
+
+      if (error) throw error;
+
+      console.log('Demo request submitted:', data);
+      setIsSubmitted(true);
+    } catch (error) {
+      console.error('Error submitting demo request:', error);
+      toast({
+        title: 'Error',
+        description: 'Failed to submit demo request. Please try again.',
+        variant: 'destructive',
+      });
+    } finally {
+      setIsLoading(false);
+    }
   };
 
   if (isSubmitted) {
@@ -134,9 +161,17 @@ const RequestDemo = () => {
 
               <Button 
                 type="submit" 
+                disabled={isLoading}
                 className="w-full bg-primary hover:bg-primary/90 text-white font-semibold py-3 rounded-md transition-colors"
               >
-                Show Me the Demo
+                {isLoading ? (
+                  <>
+                    <Loader2 className="mr-2 h-4 w-4 animate-spin" />
+                    Submitting...
+                  </>
+                ) : (
+                  'Show Me the Demo'
+                )}
               </Button>
             </form>
 
