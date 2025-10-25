@@ -1,5 +1,5 @@
 import { useParams, Link as RouterLink } from 'react-router-dom';
-import { Header } from '@/components/Header';
+import Header from '@/components/Header';
 import Footer from '@/components/Footer';
 import { Button } from '@/components/ui/button';
 import { ArrowLeft, Calendar, Clock, Share2, Twitter, Linkedin, Link } from 'lucide-react';

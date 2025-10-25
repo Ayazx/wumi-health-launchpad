@@ -15,7 +15,7 @@ import SignIn from "./pages/SignIn";
 import SignUp from "./pages/SignUp";
 import RequestDemo from "./pages/RequestDemo";
 import JoinWaitlist from "./pages/JoinWaitlist";
-import SeeDemo from "./pages/SeeDemo";
+import SeeDemoGated from "./pages/SeeDemoGated";
 import AdminAccessRequests from "./pages/AdminAccessRequests";
 import AuthDebug from "./pages/AuthDebug";
 import NotFound from "./pages/NotFound";
@@ -39,7 +39,7 @@ const App = () => (
             <Route path="/signup" element={<SignUp />} />
             <Route path="/request-demo" element={<RequestDemo />} />
             <Route path="/join-waitlist" element={<JoinWaitlist />} />
-            <Route path="/see-demo" element={<ProtectedRoute><SeeDemo /></ProtectedRoute>} />
+            <Route path="/see-demo" element={<ProtectedRoute><SeeDemoGated /></ProtectedRoute>} />
             <Route path="/admin/access-requests" element={<AdminRoute><AdminAccessRequests /></AdminRoute>} />
             <Route path="/auth-debug" element={<AuthDebug />} />
             {/* ADD ALL CUSTOM ROUTES ABOVE THE CATCH-ALL "*" ROUTE */}
