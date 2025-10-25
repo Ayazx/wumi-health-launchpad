@@ -4,54 +4,58 @@ import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/com
 import { Link, useNavigate } from 'react-router-dom';
 import { ArrowLeft, Lock, Loader2 } from 'lucide-react';
 import { supabase } from '@/integrations/supabase/client';
+import { useAuth } from '@/hooks/useAuth';
 import SeeDemo from './SeeDemo';
 
 const SeeDemoGated = () => {
   const [isLoading, setIsLoading] = useState(true);
-  const [user, setUser] = useState<any>(null);
   const [hasAccess, setHasAccess] = useState(false);
   const navigate = useNavigate();
+  const { user, signOut } = useAuth();
 
   useEffect(() => {
-    const checkAccess = async () => {
-      try {
-        // Check if user is signed in
-        const { data: { user: currentUser } } = await supabase.auth.getUser();
-        setUser(currentUser);
+    let mounted = true;
 
-        if (currentUser) {
-          // Check if user has demo access
-          const { data, error } = await supabase.functions.invoke('get-access-state');
-          
+    const checkAccess = async () => {
+      if (!user) {
+        if (mounted) {
+          setHasAccess(false);
+          setIsLoading(false);
+        }
+        return;
+      }
+
+      try {
+        const { data, error } = await supabase.functions.invoke('get-access-state');
+        
+        if (mounted) {
           if (error) {
             console.error('Error checking access:', error);
+            setHasAccess(false);
           } else if (data?.demo_access) {
             setHasAccess(true);
+          } else {
+            setHasAccess(false);
           }
         }
       } catch (error) {
         console.error('Error in checkAccess:', error);
+        if (mounted) {
+          setHasAccess(false);
+        }
       } finally {
-        setIsLoading(false);
+        if (mounted) {
+          setIsLoading(false);
+        }
       }
     };
 
     checkAccess();
 
-    // Listen for auth changes
-    const { data: { subscription } } = supabase.auth.onAuthStateChange((_event, session) => {
-      if (session?.user) {
-        setUser(session.user);
-        checkAccess();
-      } else {
-        setUser(null);
-        setHasAccess(false);
-        setIsLoading(false);
-      }
-    });
-
-    return () => subscription.unsubscribe();
-  }, []);
+    return () => {
+      mounted = false;
+    };
+  }, [user]);
 
   // If loading, show loader
   if (isLoading) {
@@ -148,13 +152,22 @@ const SeeDemoGated = () => {
             </p>
           </div>
           
-          <Button 
-            className="w-full" 
-            variant="outline"
-            onClick={() => navigate('/request-demo')}
-          >
-            View Request Details
-          </Button>
+          <div className="flex gap-2">
+            <Button 
+              className="flex-1" 
+              variant="outline"
+              onClick={() => navigate('/request-demo')}
+            >
+              View Request Details
+            </Button>
+            <Button 
+              className="flex-1" 
+              variant="ghost"
+              onClick={signOut}
+            >
+              Sign Out
+            </Button>
+          </div>
           
           <div className="text-center">
             <p className="text-xs text-muted-foreground">
