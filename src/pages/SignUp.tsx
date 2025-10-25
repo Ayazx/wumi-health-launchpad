@@ -73,7 +73,7 @@ const SignUp = () => {
             </div>
             <CardTitle className="text-2xl font-bold text-neutral-900">Welcome to Wumi! 🚀</CardTitle>
             <CardDescription className="text-neutral-600">
-              Your account has been created successfully. Check your email for verification.
+              Your account has been created successfully. You can now sign in immediately!
             </CardDescription>
             <Link to="/signin">
               <Button className="mt-6 bg-primary hover:bg-primary/90 text-white font-semibold">
