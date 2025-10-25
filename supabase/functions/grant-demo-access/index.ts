@@ -92,7 +92,7 @@ serve(async (req: Request): Promise<Response> => {
       const { error: updateError } = await supabase
         .from("profiles")
         .update({ demo_access: true })
-        .eq("user_id", targetUserId);
+        .eq("id", targetUserId);
 
       if (updateError) {
         console.error("Error granting demo access:", updateError);
@@ -174,7 +174,7 @@ serve(async (req: Request): Promise<Response> => {
           const { error: updateError } = await supabase
             .from("profiles")
             .update({ demo_access: true })
-            .eq("user_id", foundUser.id);
+            .eq("id", foundUser.id);
 
           if (updateError) {
             console.error("Error granting demo access:", updateError);

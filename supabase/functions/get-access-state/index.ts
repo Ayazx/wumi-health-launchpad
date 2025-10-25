@@ -14,15 +14,19 @@ serve(async (req: Request): Promise<Response> => {
 
   try {
     const supabaseUrl = Deno.env.get("SUPABASE_URL")!;
-    const supabaseAnonKey = Deno.env.get("SUPABASE_PUBLISHABLE_KEY")!;
-    const supabase = createClient(supabaseUrl, supabaseAnonKey, {
-      global: {
-        headers: { Authorization: req.headers.get("authorization")! },
-      },
-    });
+    const serviceKey = Deno.env.get("SUPABASE_SERVICE_ROLE_KEY")!;
+    const supabase = createClient(supabaseUrl, serviceKey);
 
-    // Get authenticated user
-    const { data: { user }, error: authError } = await supabase.auth.getUser();
+    const authHeader = req.headers.get("authorization");
+    if (!authHeader) {
+      return new Response(
+        JSON.stringify({ error: "Unauthorized" }),
+        { status: 401, headers: { ...corsHeaders, "Content-Type": "application/json" } }
+      );
+    }
+
+    const token = authHeader.replace("Bearer ", "");
+    const { data: { user }, error: authError } = await supabase.auth.getUser(token);
     
     if (authError || !user) {
       return new Response(
@@ -32,22 +36,32 @@ serve(async (req: Request): Promise<Response> => {
     }
 
     // Fetch user's profile to check demo_access
-    const { data: profile, error: profileError } = await supabase
+    const { data: profile } = await supabase
       .from("profiles")
       .select("demo_access")
-      .eq("user_id", user.id)
+      .eq("id", user.id)
       .maybeSingle();
 
-    if (profileError) {
-      console.error("Error fetching profile:", profileError);
-      return new Response(
-        JSON.stringify({ error: "Failed to fetch profile" }),
-        { status: 500, headers: { ...corsHeaders, "Content-Type": "application/json" } }
-      );
-    }
+    let demoAccess = profile?.demo_access ?? false;
 
-    // If no profile found, return false
-    const demoAccess = profile?.demo_access ?? false;
+    // Auto-grant if email has an approved request but profile not yet updated
+    if (!demoAccess && user.email) {
+      const { data: approvedRequest } = await supabase
+        .from("demo_requests")
+        .select("id")
+        .eq("email", user.email)
+        .eq("status", "approved")
+        .limit(1)
+        .maybeSingle();
+
+      if (approvedRequest) {
+        await supabase
+          .from("profiles")
+          .update({ demo_access: true })
+          .eq("id", user.id);
+        demoAccess = true;
+      }
+    }
 
     return new Response(
       JSON.stringify({ demo_access: demoAccess }),
