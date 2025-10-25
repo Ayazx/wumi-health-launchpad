@@ -77,14 +77,15 @@ serve(async (req) => {
       });
     }
 
-    // Create profile if it doesn't exist
+    // Create profile if it doesn't exist (match actual profiles schema)
+    // profiles: id uuid PK, user_id uuid, display_name text, demo_access boolean
     if (newUser.user) {
       const { error: profileError } = await supabase
         .from('profiles')
         .upsert({
           id: newUser.user.id,
           user_id: newUser.user.id,
-          display_name: email.split('@')[0],
+          display_name: newUser.user.user_metadata?.full_name || email.split('@')[0] || 'User',
           demo_access: false,
         }, { onConflict: 'id' });
 
