@@ -77,15 +77,18 @@ serve(async (req) => {
       });
     }
 
-    // Create profile if it doesn't exist (match actual profiles schema)
-    // profiles: id uuid PK, user_id uuid, display_name text, demo_access boolean
+    // Create profile if it doesn't exist (match MVP schema)
+    // profiles: id uuid PK, user_id uuid, display_name text, full_name text, role text, demo_access boolean
     if (newUser.user) {
+      const fullName = newUser.user.user_metadata?.full_name || email.split('@')[0] || 'User';
       const { error: profileError } = await supabase
         .from('profiles')
         .upsert({
           id: newUser.user.id,
           user_id: newUser.user.id,
-          display_name: newUser.user.user_metadata?.full_name || email.split('@')[0] || 'User',
+          display_name: fullName,
+          full_name: fullName,
+          role: 'patient',
           demo_access: false,
         }, { onConflict: 'id' });
 
