@@ -13,12 +13,17 @@ const SignIn = () => {
   const [password, setPassword] = useState('');
   const [showPassword, setShowPassword] = useState(false);
   const [loading, setLoading] = useState(false);
+  const [needsVerification, setNeedsVerification] = useState(false);
+  const [sending, setSending] = useState(false);
+  const [msg, setMsg] = useState<string | null>(null);
   const navigate = useNavigate();
   const { toast } = useToast();
 
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
     setLoading(true);
+    setNeedsVerification(false);
+    setMsg(null);
 
     const { error } = await supabase.auth.signInWithPassword({
       email,
@@ -28,6 +33,18 @@ const SignIn = () => {
     setLoading(false);
 
     if (error) {
+      // Check if email needs verification
+      const notConfirmed = /confirm|verification|email not confirmed/i.test(error.message);
+      if (notConfirmed) {
+        setNeedsVerification(true);
+        toast({
+          variant: 'destructive',
+          title: 'Email not verified',
+          description: 'Please verify your email to continue.',
+        });
+        return;
+      }
+
       toast({
         variant: 'destructive',
         title: 'Sign in failed',
@@ -42,6 +59,21 @@ const SignIn = () => {
     });
     
     navigate('/see-demo');
+  };
+
+  const resendVerification = async () => {
+    setSending(true); setMsg(null);
+    const { error } = await supabase.auth.resend({ type: 'signup', email });
+    setSending(false);
+    if (error) {
+      toast({
+        variant: 'destructive',
+        title: 'Error',
+        description: error.message,
+      });
+    } else {
+      setMsg('Verification email sent. Check your inbox.');
+    }
   };
 
   return (
@@ -119,6 +151,23 @@ const SignIn = () => {
                 'Sign In'
               )}
             </Button>
+
+            {needsVerification && (
+              <div className="text-center space-y-2">
+                <p className="text-sm text-neutral-600">
+                  Didn't get the email?{' '}
+                  <button 
+                    className="text-primary hover:text-primary/80 underline font-medium" 
+                    onClick={resendVerification}
+                    disabled={sending}
+                    type="button"
+                  >
+                    {sending ? 'Resending…' : 'Resend verification'}
+                  </button>
+                </p>
+                {msg && <div className="text-green-600 text-sm">{msg}</div>}
+              </div>
+            )}
           </form>
 
           <div className="text-center space-y-4">

@@ -8,6 +8,82 @@ import { Eye, EyeOff, Check, Loader2 } from 'lucide-react';
 import { supabase } from '@/integrations/supabase/client';
 import { useToast } from '@/hooks/use-toast';
 
+function AfterSignup({ email }: { email: string }) {
+  const [sending, setSending] = useState(false);
+  const [msg, setMsg] = useState<string | null>(null);
+  const [err, setErr] = useState<string | null>(null);
+
+  const resend = async () => {
+    setSending(true); setMsg(null); setErr(null);
+    const { error } = await supabase.auth.resend({ type: 'signup', email });
+    setSending(false);
+    if (error) setErr(error.message);
+    else setMsg('Verification email sent. Please check your inbox.');
+  };
+
+  return (
+    <div className="fixed inset-0 w-full h-full overflow-hidden">
+      <iframe 
+        src='https://my.spline.design/abstractgradientbackground-2IQJPyEwMJRSEu3lwhQvN7cC/' 
+        frameBorder='0' 
+        width='100%' 
+        height='100%'
+        className="absolute inset-0 w-full h-full pointer-events-none"
+        style={{ border: 'none' }}
+      />
+      <div className="absolute inset-0 flex items-center justify-center p-4 z-10 pointer-events-auto">
+        <Card className="w-full max-w-md border-0 bg-white/10 backdrop-blur-md shadow-2xl">
+          <CardContent className="text-center py-12 space-y-4">
+            <div className="w-16 h-16 bg-green-100 rounded-full flex items-center justify-center mx-auto">
+              <Check className="w-8 h-8 text-green-600" />
+            </div>
+            <CardTitle className="text-2xl font-bold text-neutral-900">Check Your Email 📧</CardTitle>
+            <CardDescription className="text-neutral-600">
+              We sent a verification link to <strong>{email}</strong>. Click it to activate your account.
+            </CardDescription>
+            
+            <div className="mt-4 space-y-3">
+              <div className="flex gap-3 justify-center flex-wrap">
+                <button 
+                  className="text-sm underline text-primary hover:text-primary/80" 
+                  onClick={resend} 
+                  disabled={sending}
+                >
+                  {sending ? 'Resending…' : 'Resend verification email'}
+                </button>
+                <a 
+                  href="https://mail.google.com" 
+                  className="text-sm underline text-primary hover:text-primary/80" 
+                  target="_blank" 
+                  rel="noreferrer"
+                >
+                  Open Gmail
+                </a>
+                <a 
+                  href="https://outlook.live.com" 
+                  className="text-sm underline text-primary hover:text-primary/80" 
+                  target="_blank" 
+                  rel="noreferrer"
+                >
+                  Open Outlook
+                </a>
+              </div>
+              {msg && <div className="text-green-600 text-sm">{msg}</div>}
+              {err && <div className="text-red-600 text-sm">{err}</div>}
+            </div>
+
+            <Link to="/signin" className="inline-block mt-6">
+              <Button variant="outline" className="bg-white/20 backdrop-blur-sm border-0 hover:bg-white/30">
+                Go to Sign In
+              </Button>
+            </Link>
+          </CardContent>
+        </Card>
+      </div>
+    </div>
+  );
+}
+
 const SignUp = () => {
   const [fullName, setFullName] = useState('');
   const [email, setEmail] = useState('');
@@ -55,36 +131,7 @@ const SignUp = () => {
   const isPasswordValid = Object.values(passwordRequirements).every(Boolean);
 
   if (isSubmitted) {
-    return (
-      <div className="fixed inset-0 w-full h-full overflow-hidden">
-        <iframe 
-          src='https://my.spline.design/abstractgradientbackground-2IQJPyEwMJRSEu3lwhQvN7cC/' 
-          frameBorder='0' 
-          width='100%' 
-          height='100%'
-          className="absolute inset-0 w-full h-full pointer-events-none"
-          style={{ border: 'none' }}
-        />
-        <div className="absolute inset-0 flex items-center justify-center p-4 z-10 pointer-events-auto">
-          <Card className="w-full max-w-md border-0 bg-white/10 backdrop-blur-md shadow-2xl">
-          <CardContent className="text-center py-12 space-y-4">
-            <div className="w-16 h-16 bg-green-100 rounded-full flex items-center justify-center mx-auto">
-              <Check className="w-8 h-8 text-green-600" />
-            </div>
-            <CardTitle className="text-2xl font-bold text-neutral-900">Welcome to Wumi! 🚀</CardTitle>
-            <CardDescription className="text-neutral-600">
-              Your account has been created successfully. You can now sign in immediately!
-            </CardDescription>
-            <Link to="/signin">
-              <Button className="mt-6 bg-primary hover:bg-primary/90 text-white font-semibold">
-                Continue to Sign In
-              </Button>
-            </Link>
-          </CardContent>
-          </Card>
-        </div>
-      </div>
-    );
+    return <AfterSignup email={email} />;
   }
 
   return (
