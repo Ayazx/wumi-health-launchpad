@@ -17,6 +17,7 @@ import RequestDemo from "./pages/RequestDemo";
 import JoinWaitlist from "./pages/JoinWaitlist";
 import SeeDemoGated from "./pages/SeeDemoGated";
 import AdminAccessRequests from "./pages/AdminAccessRequests";
+import AuthDebug from "./pages/AuthDebug";
 import NotFound from "./pages/NotFound";
 
 const queryClient = new QueryClient();
@@ -40,6 +41,7 @@ const App = () => (
             <Route path="/join-waitlist" element={<JoinWaitlist />} />
             <Route path="/see-demo" element={<ProtectedRoute><SeeDemoGated /></ProtectedRoute>} />
             <Route path="/admin/access-requests" element={<AdminRoute><AdminAccessRequests /></AdminRoute>} />
+            <Route path="/auth-debug" element={<AuthDebug />} />
             {/* ADD ALL CUSTOM ROUTES ABOVE THE CATCH-ALL "*" ROUTE */}
             <Route path="*" element={<NotFound />} />
           </Routes>

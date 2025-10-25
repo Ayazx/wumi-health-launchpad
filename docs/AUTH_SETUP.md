@@ -19,13 +19,20 @@ SUPABASE_SERVICE_ROLE_KEY=your-service-role-key
 
 ## Supabase Dashboard Settings
 
+### Authentication → URL Configuration (CRITICAL)
+- **Site URL**: Your live Lovable domain (e.g., `https://your-lovable-domain.app` or custom domain)
+- **Additional Redirect URLs**: Add ALL environments:
+  - `http://localhost:5173`
+  - `https://localhost:5173`
+  - Your staging preview domain(s)
+  - Any custom domains
+
+**Common Error**: "redirect not allowed" → Fix Site URL and Additional Redirect URLs
+
 ### Authentication → Email Provider
 - **Confirm email**: OFF (for MVP speed - can enable later for production)
 - Allows users to sign in immediately without email verification
-
-### Authentication → URL Configuration
-- **Site URL**: Your Lovable staging domain (e.g., `https://yourapp.lovable.app`)
-- **Additional Redirect URLs**: Add localhost for development (e.g., `http://localhost:5173`)
+- **Alternative**: If email confirmation must stay ON, use Dashboard → Authentication → Add user with "Auto confirm user" enabled
 
 ## Database Schema
 
@@ -136,6 +143,22 @@ Edge functions have appropriate JWT verification settings based on their access 
 
 ## Troubleshooting
 
+### Sign Up Issues
+
+#### "redirect not allowed" error
+- Fix Site URL and Additional Redirect URLs in Supabase Dashboard
+- Ensure your current domain is listed in Additional Redirect URLs
+
+#### No verification email received
+- Check if "Confirm email" is ON in Email Provider settings
+- For MVP: Turn OFF "Confirm email" for immediate sign-in
+- Alternative: Use Dashboard → Authentication → Add user with "Auto confirm user"
+
+#### "Invalid credentials" on sign in
+- Verify signup succeeded by checking Authentication → Users in Dashboard
+- Check browser Network tab for actual error from `/auth/v1/signup` or `/auth/v1/token`
+- Form validation may have prevented submission
+
 ### "Cannot access /admin/access-requests"
 - Verify user has admin role in `user_roles` table
 - Log out and back in to refresh JWT token
@@ -150,3 +173,6 @@ Edge functions have appropriate JWT verification settings based on their access 
 - Verify `VITE_SUPABASE_URL` and `VITE_SUPABASE_ANON_KEY` are set correctly
 - Check browser localStorage for Supabase auth token
 - Ensure `persistSession: true` in Supabase client config
+
+### Debug Page
+Visit `/auth-debug` to see current user session state and diagnose auth issues.
