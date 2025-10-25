@@ -1,15 +1,14 @@
 import { createContext, useContext, useEffect, useState, ReactNode } from 'react';
-import { User } from '@supabase/supabase-js';
 import { supabase } from '@/integrations/supabase/client';
 
-type AuthContextType = {
-  user: User | null;
+type AuthCtx = {
+  user: any | null;
   loading: boolean;
   signOut: () => Promise<void>;
   refresh: () => Promise<void>;
 };
 
-const AuthContext = createContext<AuthContextType>({
+const AuthContext = createContext<AuthCtx>({
   user: null,
   loading: true,
   signOut: async () => {},
@@ -17,7 +16,7 @@ const AuthContext = createContext<AuthContextType>({
 });
 
 export function AuthProvider({ children }: { children: ReactNode }) {
-  const [user, setUser] = useState<User | null>(null);
+  const [user, setUser] = useState<any | null>(null);
   const [loading, setLoading] = useState(true);
 
   const refresh = async () => {
@@ -26,14 +25,10 @@ export function AuthProvider({ children }: { children: ReactNode }) {
   };
 
   useEffect(() => {
-    // Initial session check
     refresh().finally(() => setLoading(false));
-
-    // Listen for auth changes
     const { data: { subscription } } = supabase.auth.onAuthStateChange((_event, session) => {
       setUser(session?.user ?? null);
     });
-
     return () => subscription.unsubscribe();
   }, []);
 

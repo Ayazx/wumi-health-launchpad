@@ -1,218 +1,69 @@
 import { useState } from 'react';
+import { Link } from 'react-router-dom';
+import { supabase } from '@/integrations/supabase/client';
 import { Button } from '@/components/ui/button';
 import { Input } from '@/components/ui/input';
 import { Label } from '@/components/ui/label';
-import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/components/ui/card';
-import { Link } from 'react-router-dom';
-import { Eye, EyeOff, Check, Loader2 } from 'lucide-react';
-import { supabase } from '@/integrations/supabase/client';
-import { useToast } from '@/hooks/use-toast';
 
-const SignUp = () => {
+export default function SignUp() {
   const [fullName, setFullName] = useState('');
   const [email, setEmail] = useState('');
   const [password, setPassword] = useState('');
-  const [showPassword, setShowPassword] = useState(false);
-  const [isSubmitted, setIsSubmitted] = useState(false);
   const [loading, setLoading] = useState(false);
-  const { toast } = useToast();
+  const [done, setDone] = useState(false);
+  const [err, setErr] = useState<string | null>(null);
 
-  const handleSubmit = async (e: React.FormEvent) => {
+  const onSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
-    setLoading(true);
-
+    setLoading(true); setErr(null);
     const { error } = await supabase.auth.signUp({
-      email,
-      password,
+      email, password,
       options: {
         emailRedirectTo: `${window.location.origin}/signin`,
-        data: {
-          full_name: fullName,
-        },
-      },
+        data: { full_name: fullName },
+      }
     });
-
     setLoading(false);
-
-    if (error) {
-      toast({
-        variant: 'destructive',
-        title: 'Sign up failed',
-        description: error.message,
-      });
-      return;
-    }
-
-    setIsSubmitted(true);
+    if (error) return setErr(error.message);
+    setDone(true);
   };
 
-  const passwordRequirements = {
-    length: password.length >= 8,
-    hasLetter: /[a-zA-Z]/.test(password),
-    hasNumber: /\d/.test(password)
-  };
-
-  const isPasswordValid = Object.values(passwordRequirements).every(Boolean);
-
-  if (isSubmitted) {
+  if (done) {
     return (
-      <div className="fixed inset-0 w-full h-full overflow-hidden">
-        <iframe 
-          src='https://my.spline.design/abstractgradientbackground-2IQJPyEwMJRSEu3lwhQvN7cC/' 
-          frameBorder='0' 
-          width='100%' 
-          height='100%'
-          className="absolute inset-0 w-full h-full pointer-events-none"
-          style={{ border: 'none' }}
-        />
-        <div className="absolute inset-0 flex items-center justify-center p-4 z-10 pointer-events-auto">
-          <Card className="w-full max-w-md border-0 bg-white/10 backdrop-blur-md shadow-2xl">
-          <CardContent className="text-center py-12 space-y-4">
-            <div className="w-16 h-16 bg-green-100 rounded-full flex items-center justify-center mx-auto">
-              <Check className="w-8 h-8 text-green-600" />
-            </div>
-            <CardTitle className="text-2xl font-bold text-neutral-900">Welcome to Wumi! 🚀</CardTitle>
-            <CardDescription className="text-neutral-600">
-              Your account has been created successfully. You can now sign in immediately!
-            </CardDescription>
-            <Link to="/signin">
-              <Button className="mt-6 bg-primary hover:bg-primary/90 text-white font-semibold">
-                Continue to Sign In
-              </Button>
-            </Link>
-          </CardContent>
-          </Card>
+      <div className="mx-auto max-w-md p-6">
+        <h1 className="text-2xl font-semibold mb-2">Account created</h1>
+        <p className="text-sm text-muted-foreground">
+          You can now sign in with your email and password.
+        </p>
+        <div className="mt-4">
+          <Link to="/signin" className="underline">Go to Sign In</Link>
         </div>
       </div>
     );
   }
 
   return (
-    <div className="fixed inset-0 w-full h-full overflow-hidden">
-      <iframe 
-        src='https://my.spline.design/abstractgradientbackground-2IQJPyEwMJRSEu3lwhQvN7cC/' 
-        frameBorder='0' 
-        width='100%' 
-        height='100%'
-        className="absolute inset-0 w-full h-full pointer-events-none"
-        style={{ border: 'none' }}
-      />
-      <div className="absolute inset-0 flex items-center justify-center p-4 z-10 pointer-events-auto">
-        <Card className="w-full max-w-md border-0 bg-white/10 backdrop-blur-md shadow-2xl">
-        <CardHeader className="text-center space-y-1">
-          <CardTitle className="text-2xl font-bold text-neutral-900">Create Your Account</CardTitle>
-          <CardDescription className="text-neutral-600">
-            Join thousands of healthcare professionals
-          </CardDescription>
-        </CardHeader>
-        <CardContent className="space-y-6">
-          <form onSubmit={handleSubmit} className="space-y-4">
-            <div className="space-y-2">
-              <Label htmlFor="fullName">Full Name</Label>
-              <Input
-                id="fullName"
-                type="text"
-                value={fullName}
-                onChange={(e) => setFullName(e.target.value)}
-                required
-                className="bg-white/20 backdrop-blur-sm border-0 shadow-inner text-white placeholder:text-primary/80 focus:bg-white/30 transition-all"
-              />
-            </div>
-
-            <div className="space-y-2">
-              <Label htmlFor="email">Work Email</Label>
-              <Input
-                id="email"
-                type="email"
-                value={email}
-                onChange={(e) => setEmail(e.target.value)}
-                required
-                className="bg-white/20 backdrop-blur-sm border-0 shadow-inner text-white placeholder:text-primary/80 focus:bg-white/30 transition-all"
-              />
-            </div>
-            
-            <div className="space-y-2">
-              <Label htmlFor="password">Password</Label>
-              <div className="relative">
-                <Input
-                  id="password"
-                  type={showPassword ? "text" : "password"}
-                  value={password}
-                  onChange={(e) => setPassword(e.target.value)}
-                  required
-                  className="bg-white/20 backdrop-blur-sm border-0 shadow-inner text-white placeholder:text-primary/80 focus:bg-white/30 transition-all pr-12"
-                />
-                <Button
-                  type="button"
-                  variant="ghost"
-                  size="icon"
-                  className="absolute right-0 top-0 h-full px-3 hover:bg-transparent"
-                  onClick={() => setShowPassword(!showPassword)}
-                >
-                  {showPassword ? (
-                    <EyeOff className="h-4 w-4 text-white/70" />
-                  ) : (
-                    <Eye className="h-4 w-4 text-white/70" />
-                  )}
-                </Button>
-              </div>
-              
-              {password && (
-                <div className="text-xs space-y-1 mt-2">
-                  <p className="text-neutral-600 mb-1">Password requirements:</p>
-                  <div className="space-y-1">
-                    <div className={`flex items-center gap-2 ${passwordRequirements.length ? 'text-green-600' : 'text-neutral-500'}`}>
-                      <div className={`w-1.5 h-1.5 rounded-full ${passwordRequirements.length ? 'bg-green-600' : 'bg-neutral-300'}`} />
-                      At least 8 characters
-                    </div>
-                    <div className={`flex items-center gap-2 ${passwordRequirements.hasLetter ? 'text-green-600' : 'text-neutral-500'}`}>
-                      <div className={`w-1.5 h-1.5 rounded-full ${passwordRequirements.hasLetter ? 'bg-green-600' : 'bg-neutral-300'}`} />
-                      Contains letters
-                    </div>
-                    <div className={`flex items-center gap-2 ${passwordRequirements.hasNumber ? 'text-green-600' : 'text-neutral-500'}`}>
-                      <div className={`w-1.5 h-1.5 rounded-full ${passwordRequirements.hasNumber ? 'bg-green-600' : 'bg-neutral-300'}`} />
-                      Contains numbers
-                    </div>
-                  </div>
-                  <p className="text-neutral-500 italic mt-2">
-                    No, 'password123' doesn't count 😉
-                  </p>
-                </div>
-              )}
-            </div>
-
-            <Button 
-              type="submit" 
-              className="w-full bg-primary hover:bg-primary/90 text-white font-semibold py-3 rounded-md transition-colors"
-              disabled={!isPasswordValid || loading}
-            >
-              {loading ? (
-                <>
-                  <Loader2 className="mr-2 h-4 w-4 animate-spin" />
-                  Creating account...
-                </>
-              ) : (
-                'Create Account'
-              )}
-            </Button>
-          </form>
-
-          <div className="text-center">
-            <p className="text-neutral-600 text-sm">
-              Already have an account?{' '}
-              <Link 
-                to="/signin" 
-                className="text-primary hover:text-primary/80 font-medium transition-colors"
-              >
-                Sign In
-              </Link>
-            </p>
-          </div>
-        </CardContent>
-        </Card>
-      </div>
+    <div className="mx-auto max-w-md p-6">
+      <h1 className="text-2xl font-semibold mb-2">Create Account</h1>
+      <form onSubmit={onSubmit} className="space-y-4">
+        <div>
+          <Label>Full Name</Label>
+          <Input required value={fullName} onChange={e=>setFullName(e.target.value)} />
+        </div>
+        <div>
+          <Label>Work Email</Label>
+          <Input type="email" required value={email} onChange={e=>setEmail(e.target.value)} />
+        </div>
+        <div>
+          <Label>Password</Label>
+          <Input type="password" required value={password} onChange={e=>setPassword(e.target.value)} />
+        </div>
+        {err && <div className="text-red-600 text-sm">{err}</div>}
+        <Button type="submit" disabled={loading} className="w-full">
+          {loading ? 'Creating…' : 'Create Account'}
+        </Button>
+      </form>
+      <p className="text-sm mt-4">Already have an account? <Link to="/signin" className="underline">Sign in</Link></p>
     </div>
   );
-};
-
-export default SignUp;
+}
