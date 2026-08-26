@@ -4,6 +4,7 @@ import wumiLogoMark from '@/assets/wumi-logo-mark.png';
 import { useState, useEffect, useRef } from 'react';
 import { Link } from 'react-router-dom';
 import Spline from '@splinetool/react-spline';
+import { BorderBeam } from '@/components/magic/BorderBeam';
 
 interface SplineObject {
   rotation: { x: number; y: number; z: number };
@@ -101,8 +102,10 @@ const Hero = ({ variant = 'trust' }: HeroProps) => {
 
   return (
     <section className="pt-32 pb-16 relative overflow-hidden">
-      {/* Spline Background */}
-      <div className="absolute inset-0 z-0">
+      {/* Spotlight glows + Spline Background */}
+      <div className="absolute inset-0 z-0 overflow-hidden">
+        <div className="spotlight spotlight--a"></div>
+        <div className="spotlight spotlight--b"></div>
         <div
           ref={splineContainerRef}
           className="w-full h-full opacity-90 md:translate-x-[35%] md:scale-[1.15]"
@@ -180,7 +183,8 @@ const Hero = ({ variant = 'trust' }: HeroProps) => {
 
         {/* Product truth card — structural facts only, no fabricated numbers */}
         <div className="hidden lg:block absolute right-8 top-1/2 -translate-y-1/2 w-[380px] pointer-events-auto">
-          <div className="ember-card p-6 backdrop-blur-md">
+          <div className="ember-card p-6 backdrop-blur-md relative overflow-hidden">
+            <BorderBeam size={110} duration={8} />
             <div className="flex items-center justify-between mb-5">
               <div className="flex items-center space-x-3">
                 <img src={wumiLogoMark} alt="Wumi Health" className="w-9 h-9" />

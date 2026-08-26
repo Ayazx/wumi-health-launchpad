@@ -19,7 +19,7 @@ const buttonVariants = cva(
         link: "text-primary underline-offset-4 hover:underline",
         /* Primary CTA — the one loud object on the surface (Founder-OS --grad pill,
            deep-ink label 9.6:1). Hover contract: brightness lift, no bounce. */
-        hero: "text-[#0e1319] bg-[image:var(--grad)] shadow-glow hover:brightness-[1.07] hover:-translate-y-px active:translate-y-0",
+        hero: "btn-shine text-[#0e1319] bg-[image:var(--grad)] shadow-glow hover:brightness-[1.07] hover:-translate-y-px active:translate-y-0",
         "hero-outline": "border border-hairline bg-transparent text-current hover:bg-surface2",
         "hero-secondary": "border border-hairline bg-transparent hover:bg-surface2 transition-all duration-medium ease-wumi",
         sec: "bg-surface2 hover:brightness-110",
