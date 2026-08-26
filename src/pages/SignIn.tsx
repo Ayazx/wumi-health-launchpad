@@ -57,7 +57,7 @@ const SignIn = () => {
       title: 'Success!',
       description: 'You have been signed in.',
     });
-    
+
     navigate('/see-demo');
   };
 
@@ -77,118 +77,110 @@ const SignIn = () => {
   };
 
   return (
-    <div className="fixed inset-0 w-full h-full overflow-hidden">
-      <iframe 
-        src='https://my.spline.design/abstractgradientbackground-2IQJPyEwMJRSEu3lwhQvN7cC/' 
-        frameBorder='0' 
-        width='100%' 
-        height='100%'
-        className="absolute inset-0 w-full h-full pointer-events-none"
-        style={{ border: 'none' }}
-      />
-      <div className="absolute inset-0 flex items-center justify-center p-4 z-10 pointer-events-auto">
-        <Link 
-          to="/" 
-          className="absolute top-6 left-6 p-2 rounded-full bg-white/20 backdrop-blur-sm hover:bg-white/30 transition-all text-white/80 hover:text-white"
+    <div className="fixed inset-0 w-full h-full overflow-auto flex items-start justify-center p-4 pt-28 pb-10"
+      style={{ background: 'var(--hero-grad)' }}>
+      <div className="w-full max-w-md">
+        <Link
+          to="/"
+          className="inline-flex p-2 rounded-pill mb-4 transition-colors hover:bg-surface2"
+          style={{ color: 'var(--text-muted)', boxShadow: 'inset 0 0 0 1px var(--hairline)' }}
         >
           <ArrowLeft className="h-5 w-5" />
         </Link>
-        <Card className="w-full max-w-md border-0 bg-white/10 backdrop-blur-md shadow-2xl">
-        <CardHeader className="text-center space-y-1">
-          <CardTitle className="text-2xl font-bold text-neutral-900">Welcome Back 👋</CardTitle>
-          <CardDescription className="text-neutral-600">
-            Good to see you again
-          </CardDescription>
-        </CardHeader>
-        <CardContent className="space-y-6">
-          <form onSubmit={handleSubmit} className="space-y-4">
-            <div className="space-y-2">
-              <Label htmlFor="email">Email</Label>
-              <Input
-                id="email"
-                type="email"
-                value={email}
-                onChange={(e) => setEmail(e.target.value)}
-                required
-                className="bg-white/20 backdrop-blur-sm border-0 shadow-inner text-white placeholder:text-primary/80 focus:bg-white/30 transition-all"
-              />
-            </div>
-            
-            <div className="space-y-2">
-              <Label htmlFor="password">Password</Label>
-              <div className="relative">
+        <Card className="border-0 ember-card">
+          <CardHeader className="text-center space-y-1">
+            <CardTitle className="text-2xl font-bold" style={{ color: 'var(--text)' }}>Welcome back</CardTitle>
+            <CardDescription style={{ color: 'var(--text-muted)' }}>
+              Sign in to your Wumi Health workspace
+            </CardDescription>
+          </CardHeader>
+          <CardContent className="space-y-6">
+            <form onSubmit={handleSubmit} className="space-y-4">
+              <div className="space-y-2">
+                <Label htmlFor="email" style={{ color: 'var(--text)' }}>Email</Label>
                 <Input
-                  id="password"
-                  type={showPassword ? "text" : "password"}
-                  value={password}
-                  onChange={(e) => setPassword(e.target.value)}
+                  id="email"
+                  type="email"
+                  value={email}
+                  onChange={(e) => setEmail(e.target.value)}
                   required
-                  className="bg-white/20 backdrop-blur-sm border-0 shadow-inner text-white placeholder:text-primary/80 focus:bg-white/30 transition-all pr-12"
                 />
-                <Button
-                  type="button"
-                  variant="ghost"
-                  size="icon"
-                  className="absolute right-0 top-0 h-full px-3 hover:bg-transparent"
-                  onClick={() => setShowPassword(!showPassword)}
-                >
-                  {showPassword ? (
-                    <EyeOff className="h-4 w-4 text-white/70" />
-                  ) : (
-                    <Eye className="h-4 w-4 text-white/70" />
-                  )}
-                </Button>
               </div>
-            </div>
 
-            <Button type="submit" disabled={loading} className="w-full bg-primary hover:bg-primary/90 text-white font-semibold py-3 rounded-md transition-colors">
-              {loading ? (
-                <>
-                  <Loader2 className="mr-2 h-4 w-4 animate-spin" />
-                  Signing in...
-                </>
-              ) : (
-                'Sign In'
-              )}
-            </Button>
-
-            {needsVerification && (
-              <div className="text-center space-y-2">
-                <p className="text-sm text-neutral-600">
-                  Didn't get the email?{' '}
-                  <button 
-                    className="text-primary hover:text-primary/80 underline font-medium" 
-                    onClick={resendVerification}
-                    disabled={sending}
+              <div className="space-y-2">
+                <Label htmlFor="password" style={{ color: 'var(--text)' }}>Password</Label>
+                <div className="relative">
+                  <Input
+                    id="password"
+                    type={showPassword ? "text" : "password"}
+                    value={password}
+                    onChange={(e) => setPassword(e.target.value)}
+                    required
+                    className="pr-12"
+                  />
+                  <Button
                     type="button"
+                    variant="ghost"
+                    size="icon"
+                    className="absolute right-0 top-0 h-full px-3 hover:bg-transparent"
+                    onClick={() => setShowPassword(!showPassword)}
+                    aria-label={showPassword ? 'Hide password' : 'Show password'}
                   >
-                    {sending ? 'Resending…' : 'Resend verification'}
-                  </button>
-                </p>
-                {msg && <div className="text-green-600 text-sm">{msg}</div>}
+                    {showPassword ? (
+                      <EyeOff className="h-4 w-4" style={{ color: 'var(--text-muted)' }} />
+                    ) : (
+                      <Eye className="h-4 w-4" style={{ color: 'var(--text-muted)' }} />
+                    )}
+                  </Button>
+                </div>
               </div>
-            )}
-          </form>
 
-          <div className="text-center space-y-4">
-            <Link 
-              to="/forgot-password" 
-              className="text-blue-600 hover:text-blue-700 text-sm font-medium transition-colors"
-            >
-              Forgot password?
-            </Link>
-            
-            <p className="text-neutral-600 text-sm">
-              Don't have an account?{' '}
-              <Link 
-                to="/signup" 
-                className="text-primary hover:text-primary/80 font-medium transition-colors"
+              <Button type="submit" variant="hero" size="lg" className="w-full" disabled={loading}>
+                {loading ? (
+                  <>
+                    <Loader2 className="mr-2 h-4 w-4 animate-spin" />
+                    Signing in…
+                  </>
+                ) : (
+                  'Sign In'
+                )}
+              </Button>
+
+              {needsVerification && (
+                <div className="text-center space-y-2">
+                  <p className="text-sm" style={{ color: 'var(--text-muted)' }}>
+                    Didn't get the email?{' '}
+                    <button
+                      className="text-primary underline font-medium"
+                      onClick={resendVerification}
+                      disabled={sending}
+                      type="button"
+                    >
+                      {sending ? 'Resending…' : 'Resend verification'}
+                    </button>
+                  </p>
+                  {msg && <div className="text-sm" style={{ color: 'var(--color-brand-core)' }}>{msg}</div>}
+                </div>
+              )}
+            </form>
+
+            <div className="text-center space-y-4">
+              <Link
+                to="/contact"
+                className="link-slide text-sm font-medium transition-colors hover:text-mint-core"
+                style={{ color: 'var(--text-muted)' }}
               >
-                Sign Up
+                Trouble signing in?
               </Link>
-            </p>
-          </div>
-        </CardContent>
+
+              <p className="text-sm" style={{ color: 'var(--text-muted)' }}>
+                Don't have an account?{' '}
+                <Link to="/signup" className="text-primary font-medium transition-colors hover:brightness-110">
+                  Sign Up
+                </Link>
+              </p>
+            </div>
+          </CardContent>
         </Card>
       </div>
     </div>

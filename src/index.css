@@ -1,92 +1,140 @@
-@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=JetBrains+Mono:wght@400;500&family=Space+Grotesk:wght@400;500;600;700&display=swap');
 
 @tailwind base;
 @tailwind components;
 @tailwind utilities;
 
-/* Wumi Health Design System */
-@layer base {
-  :root {
-    /* Wumi Health Brand Colors */
-    --color-primary: 162 71% 46%; /* #2EB597 in HSL */
-    --color-secondary: 200 70% 19%; /* #0A3B53 in HSL */
-    --color-accent: 38 100% 62%; /* #FFB13B in HSL */
-    
-    /* Neutral Palette */
-    --neutral-900: 215 25% 13%; /* #0F1720 in HSL */
-    --neutral-700: 215 20% 33%; /* #334155 in HSL */
-    --neutral-500: 215 14% 47%; /* #64748B in HSL */
-    --neutral-300: 215 20% 73%; /* #CBD5E1 in HSL */
-    --neutral-100: 210 17% 97%; /* #F8FAFC in HSL */
-    --white: 0 0% 100%; /* #FFFFFF in HSL */
-    
-    /* Design System Tokens */
-    --background: var(--white);
-    --foreground: var(--neutral-900);
-    --card: var(--white);
-    --card-foreground: var(--neutral-900);
-    --primary: var(--color-primary);
-    --primary-foreground: var(--white);
-    --secondary: var(--neutral-100);
-    --secondary-foreground: var(--neutral-900);
-    --accent: var(--color-accent);
-    --accent-foreground: var(--neutral-900);
-    --muted: var(--neutral-100);
-    --muted-foreground: var(--neutral-500);
-    --border: var(--neutral-300);
-    --input: var(--neutral-300);
-    --ring: var(--color-accent);
-    
-    /* Typography Scale */
-    --font-family: 'Inter', system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial;
-    --h1-size: 48px;
-    --h2-size: 34px;
-    --h3-size: 24px;
-    --lead-size: 18px;
-    --body-size: 16px;
-    
-    /* Spacing Scale */
-    --space-1: 4px;
-    --space-2: 8px;
-    --space-3: 12px;
-    --space-4: 16px;
-    --space-5: 24px;
-    --space-6: 32px;
-    --space-7: 48px;
-    --space-8: 64px;
-    
-    /* Border Radius */
-    --radius-1: 8px;
-    --radius-2: 12px;
-    --radius: 0.5rem;
-    
-    /* Shadows */
-    --shadow-1: 0 6px 18px rgba(12, 20, 30, 0.06);
-    
-    /* Motion */
-    --motion-fast: 160ms;
-    --motion-medium: 300ms;
-    --motion-slow: 600ms;
-    --easing: cubic-bezier(0.2, 0.9, 0.2, 1);
-    
-    /* Gradients */
-    --gradient-hero: linear-gradient(135deg, hsl(var(--color-primary)) 0%, hsl(var(--color-secondary)) 100%);
-    --gradient-feature: linear-gradient(180deg, hsl(var(--white)) 0%, hsl(var(--neutral-100)) 100%);
-    --gradient-flow: linear-gradient(135deg, hsl(330 70% 60%) 0%, hsl(260 70% 60%) 100%);
-  }
-  
-  .dark {
-    --background: var(--neutral-900);
-    --foreground: var(--white);
-    --card: var(--neutral-900);
-    --card-foreground: var(--white);
-    --secondary: var(--neutral-700);
-    --secondary-foreground: var(--white);
-    --muted: var(--neutral-700);
-    --muted-foreground: var(--neutral-500);
-    --border: var(--neutral-700);
-    --input: var(--neutral-700);
-  }
+/* ---------------------------------------------------------------------------
+ * Wumi Health — Terminal Mint design system
+ * Ported from Founder-OS mconstruct/web globals.css (Ember family).
+ * Dark-default marketing surfaces ([data-theme="light"] overrides), mint brand,
+ * ease-out-only motion contract, global reduced-motion block.
+ * ------------------------------------------------------------------------ */
+:root {
+  /* Brand — Terminal Mint (#12) */
+  --color-brand-700: #046b50;
+  --color-brand-500: #00926d;
+  --color-brand-300: #66e0bd;
+  --color-brand-core: #00d9a6;
+
+  /* Neutrals — cool mint-tinted ink/paper */
+  --neutral-900: #14201d;
+  --neutral-700: #2c3d38;
+  --neutral-500: #5d716c;
+  --neutral-300: #b7c6c2;
+  --neutral-100: #f0f5f3;
+  --white: #ffffff;
+
+  /* shadcn aliases — dark default, mirroring Ember :root */
+  --background: var(--canvas);
+  --foreground: #e9f1f0;
+  --card: var(--surface);
+  --card-foreground: #e9f1f0;
+  --primary: var(--color-brand-core);
+  --primary-foreground: #0e1319;
+  --secondary: var(--surface2);
+  --secondary-foreground: #e9f1f0;
+  --accent: var(--color-brand-core);
+  --accent-foreground: #0e1319;
+  --muted: var(--surface2);
+  --muted-foreground: #8fa3a8;
+  --border: rgba(233, 241, 240, 0.09);
+  --input: rgba(233, 241, 240, 0.05);
+  --ring: var(--color-brand-core);
+
+  /* Theme surfaces — dark default (Terminal Mint night) */
+  --canvas: #0e1319;
+  --band: #131b23;
+  --deep: #070b10;
+  --surface: #17212c;
+  --surface2: #202d3a;
+  --hairline: rgba(233, 241, 240, 0.09);
+  --text: #e9f1f0;
+  --text-muted: #8fa3a8;
+
+  /* Brand alphas */
+  --chip: rgba(0, 217, 166, 0.13);
+  --brand-ring: rgba(0, 217, 166, 0.35);
+
+  /* Gradients — text-fill gradient stays mint-only (AA on dark surfaces);
+     CTA fill gradient carries the amber tail. */
+  --grad: linear-gradient(120deg, #00d9a6, #ffb454);
+  --grad-text: linear-gradient(120deg, #00d9a6, #5cf0cd);
+  --hero-grad: linear-gradient(165deg, #17222d 0%, #101923 52%, #0b1218 100%);
+  --gradient-feature: linear-gradient(180deg, var(--surface) 0%, var(--band) 100%);
+
+  /* Elevation — warm-tinted + lit rim (shadow alone can't separate cards on near-black) */
+  --lift-sm: 0 0 0 1px rgba(233, 241, 240, 0.06), 0 1px 2px rgba(4, 8, 13, 0.5);
+  --lift-md: 0 0 0 1px rgba(233, 241, 240, 0.06), 0 8px 24px -10px rgba(4, 8, 13, 0.6);
+  --lift: 0 0 0 1px rgba(233, 241, 240, 0.06), 0 24px 70px -18px rgba(4, 8, 13, 0.8);
+  --glow: 0 0 70px rgba(0, 217, 166, 0.28);
+  --shadow-1: var(--lift-md);
+
+  /* Typography scale — tracking tightens above 28px (Founder-OS type contract) */
+  --font-family: 'Inter', system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial;
+  --font-nav: 'Space Grotesk', 'Inter', system-ui, sans-serif;
+  --h1-size: clamp(40px, 5vw, 56px);
+  --h2-size: clamp(28px, 4vw, 48px);
+  --h3-size: 22px;
+  --lead-size: 18px;
+  --body-size: 16px;
+
+  /* Spacing scale */
+  --space-1: 4px;
+  --space-2: 8px;
+  --space-3: 12px;
+  --space-4: 16px;
+  --space-5: 24px;
+  --space-6: 32px;
+  --space-7: 48px;
+  --space-8: 64px;
+  --space-section: 104px;
+
+  /* Radius — marketing surfaces may use 16/24/pill */
+  --radius-1: 8px;
+  --radius-2: 12px;
+  --radius-card: 14px;
+  --radius-pill: 9999px;
+  --radius: 0.5rem;
+
+  /* Motion — ease-out only (Founder-OS motion contract). No bounce/elastic. */
+  --motion-fast: 120ms;
+  --motion-medium: 180ms;
+  --motion-slow: 320ms;
+  --dur-micro: 150ms;
+  --dur-enter: 550ms;
+  --easing: cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+[data-theme="light"] {
+  --canvas: #edf3f1;
+  --band: #f4f8f6;
+  --deep: #dde9e5;
+  --surface: #ffffff;
+  --surface2: #e6efeb;
+  --hairline: rgba(20, 32, 29, 0.10);
+  --text: #14201d;
+  --text-muted: #566b66;
+  --foreground: #14201d;
+  --card-foreground: #14201d;
+  --background: var(--canvas);
+  --secondary: var(--surface2);
+  --secondary-foreground: #14201d;
+  --muted: var(--surface2);
+  --muted-foreground: #566b66;
+  --border: rgba(20, 32, 29, 0.10);
+  --input: rgba(20, 32, 29, 0.04);
+  --primary: #00926d;
+  --primary-foreground: #ffffff;
+  --ring: #047a5c;
+  --chip: rgba(4, 107, 80, 0.09);
+  --grad-text: linear-gradient(120deg, #046b50, #00926d);
+  --grad: linear-gradient(120deg, #00926d, #ffb454);
+  --hero-grad: linear-gradient(165deg, #ffffff 0%, #f0f7f4 52%, #e2efe9 100%);
+  --lift-sm: 0 1px 2px rgba(20, 32, 29, 0.08);
+  --lift-md: 0 8px 24px -10px rgba(20, 32, 29, 0.14);
+  --lift: 0 18px 50px -18px rgba(20, 32, 29, 0.2);
+  --glow: 0 0 70px rgba(0, 180, 130, 0.16);
 }
 
 @layer base {
@@ -95,7 +143,105 @@
   }
 
   body {
-    @apply bg-background text-foreground;
+    background: var(--canvas);
+    color: var(--text);
+    font-family: var(--font-family);
+  }
+
+  ::selection {
+    background: var(--chip);
   }
 }
 
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
+
+@layer components {
+  .mono {
+    font-family: 'JetBrains Mono', monospace;
+    font-variant-numeric: tabular-nums;
+  }
+
+  /* Kinetic accent word — gradient text fill, first paint from CSS, no JS wait */
+  .accent-word {
+    background: var(--grad-text);
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+    transition: filter var(--dur-micro) var(--easing);
+  }
+
+  h1:hover .accent-word,
+  h2:hover .accent-word {
+    filter: brightness(1.15) saturate(1.1);
+  }
+
+  /* Hairline card — rim + lift, never shadow alone on the dark canvas */
+  .ember-card {
+    border-radius: var(--radius-card);
+    background: var(--surface);
+    box-shadow: inset 0 0 0 1px var(--hairline), var(--lift-sm);
+  }
+
+  .ember-card-hover {
+    transition: box-shadow var(--motion-medium) var(--easing),
+      transform var(--motion-medium) var(--easing);
+  }
+  .ember-card-hover:hover {
+    box-shadow: inset 0 0 0 1px var(--brand-ring), var(--lift);
+    transform: translateY(-2px);
+  }
+
+  /* Slide underline link (Founder-OS link-hover--slide) */
+  .link-slide {
+    position: relative;
+    display: inline-flex;
+    width: fit-content;
+    white-space: nowrap;
+    color: inherit;
+    text-decoration: none;
+  }
+  .link-slide::before {
+    content: "";
+    position: absolute;
+    left: 0;
+    top: 100%;
+    width: 100%;
+    height: 1px;
+    background: currentColor;
+    pointer-events: none;
+    transform: scale3d(0, 1, 1);
+    transform-origin: 100% 50%;
+    transition: transform 0.3s ease;
+  }
+  .link-slide:hover::before,
+  .link-slide:focus-visible::before {
+    transform: scale3d(1, 1, 1);
+    transform-origin: 0% 50%;
+  }
+
+  /* Section eyebrow chip */
+  .eyebrow-chip {
+    display: inline-flex;
+    align-items: center;
+    border-radius: var(--radius-pill);
+    padding: 4px 12px;
+    font-size: 12px;
+    font-weight: 600;
+    letter-spacing: 0.02em;
+    color: var(--color-brand-300);
+    background: var(--chip);
+  }
+
+  [data-theme="light"] .eyebrow-chip {
+    color: var(--color-brand-700);
+  }
+}

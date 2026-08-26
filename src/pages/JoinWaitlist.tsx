@@ -10,130 +10,110 @@ import { Check, ArrowLeft } from 'lucide-react';
 const JoinWaitlist = () => {
   const [fullName, setFullName] = useState('');
   const [email, setEmail] = useState('');
-  const [usage, setUsage] = useState('');
+  const [role, setRole] = useState('');
   const [isSubmitted, setIsSubmitted] = useState(false);
 
   const handleSubmit = (e: React.FormEvent) => {
     e.preventDefault();
-    // Handle waitlist logic here
-    console.log('Waitlist signup:', { fullName, email, usage });
+    console.log('Waitlist signup:', { fullName, email, role });
     setIsSubmitted(true);
   };
 
   if (isSubmitted) {
     return (
-      <div className="fixed inset-0 w-full h-full overflow-hidden">
-        <iframe 
-          src='https://my.spline.design/animatedbackgroundgradientforweb-QQJp2dBfngHGTzFBGlCKPEmD/' 
-          frameBorder='0' 
-          width='100%' 
-          height='100%'
-          className="absolute inset-0 w-full h-full pointer-events-none"
-          style={{ border: 'none' }}
-        />
-        <div className="absolute inset-0 flex items-center justify-center p-4 z-10 pointer-events-auto">
-          <Link 
-            to="/" 
-            className="absolute top-6 left-6 p-2 rounded-full bg-white/20 backdrop-blur-sm hover:bg-white/30 transition-all text-white/80 hover:text-white"
-          >
-            <ArrowLeft className="h-5 w-5" />
-          </Link>
-          <Card className="w-full max-w-md border-0 bg-white/10 backdrop-blur-md shadow-2xl">
-            <CardContent className="text-center py-12 space-y-4">
-              <div className="w-16 h-16 bg-primary/20 rounded-full flex items-center justify-center mx-auto">
-                <Check className="w-8 h-8 text-primary" />
-              </div>
-              <CardTitle className="text-2xl font-bold text-white">Boom! You're officially lovable</CardTitle>
-              <CardDescription className="text-white/80 text-lg">
-                Get ready for something amazing coming your way.
-              </CardDescription>
-              <div className="text-sm text-white/60 space-y-1 mt-6">
-                <p>You'll be the first to know when we launch</p>
-                <p>No spam, just lovable updates</p>
-              </div>
-            </CardContent>
-          </Card>
-        </div>
+      <div className="fixed inset-0 w-full h-full overflow-hidden flex items-center justify-center p-4"
+        style={{ background: 'var(--hero-grad)' }}>
+        <Link
+          to="/"
+          className="absolute top-6 left-6 p-2 rounded-pill transition-colors hover:bg-surface2 text-current"
+          style={{ color: 'var(--text-muted)', boxShadow: 'inset 0 0 0 1px var(--hairline)' }}
+        >
+          <ArrowLeft className="h-5 w-5" />
+        </Link>
+        <Card className="w-full max-w-md border-0 ember-card">
+          <CardContent className="text-center py-12 space-y-4">
+            <div className="w-16 h-16 rounded-full flex items-center justify-center mx-auto shadow-glow" style={{ background: 'var(--chip)' }}>
+              <Check className="w-8 h-8 text-mint-core" />
+            </div>
+            <CardTitle className="text-2xl font-bold" style={{ color: 'var(--text)' }}>You're on the list</CardTitle>
+            <CardDescription className="text-lg" style={{ color: 'var(--text-muted)' }}>
+              We'll reach out when your cohort opens.
+            </CardDescription>
+            <div className="text-sm space-y-1 mt-6" style={{ color: 'var(--text-muted)' }}>
+              <p>First to know when the pharmacy vertical closes</p>
+              <p>No spam — early access updates only</p>
+            </div>
+          </CardContent>
+        </Card>
       </div>
     );
   }
 
   return (
-    <div className="fixed inset-0 w-full h-full overflow-hidden">
-      <iframe 
-        src='https://my.spline.design/animatedbackgroundgradientforweb-QQJp2dBfngHGTzFBGlCKPEmD/' 
-        frameBorder='0' 
-        width='100%' 
-        height='100%'
-        className="absolute inset-0 w-full h-full pointer-events-none"
-        style={{ border: 'none' }}
-      />
-      <div className="absolute inset-0 flex items-center justify-center p-4 z-10 pointer-events-auto">
-        <Link 
-          to="/" 
-          className="absolute top-6 left-6 p-2 rounded-full bg-white/20 backdrop-blur-sm hover:bg-white/30 transition-all text-white/80 hover:text-white"
+    <div className="fixed inset-0 w-full h-full overflow-hidden flex items-center justify-center p-4 pt-28 pb-10"
+      style={{ background: 'var(--hero-grad)' }}>
+      <div className="w-full max-w-md">
+        <Link
+          to="/"
+          className="inline-flex p-2 rounded-pill mb-4 transition-colors hover:bg-surface2"
+          style={{ color: 'var(--text-muted)', boxShadow: 'inset 0 0 0 1px var(--hairline)' }}
         >
           <ArrowLeft className="h-5 w-5" />
         </Link>
-        <Card className="w-full max-w-md border-0 bg-white/10 backdrop-blur-md shadow-2xl">
+        <Card className="border-0 ember-card">
           <CardHeader className="text-center space-y-1">
-            <CardTitle className="text-2xl font-bold text-white">Be the first to know</CardTitle>
-            <CardDescription className="text-white/80">
-              Spots are limited — sign up to get early access.
+            <CardTitle className="text-2xl font-bold" style={{ color: 'var(--text)' }}>Join the waitlist</CardTitle>
+            <CardDescription style={{ color: 'var(--text-muted)' }}>
+              Early access for clinics, labs and pharmacies — first cohort is intentionally small.
             </CardDescription>
           </CardHeader>
-          <CardContent className="space-y-6">
+          <CardContent className="space-y-5">
             <form onSubmit={handleSubmit} className="space-y-4">
               <div className="space-y-2">
-                <Label htmlFor="fullName" className="text-white">Full Name</Label>
+                <Label htmlFor="fullName" style={{ color: 'var(--text)' }}>Full Name</Label>
                 <Input
                   id="fullName"
                   type="text"
                   value={fullName}
                   onChange={(e) => setFullName(e.target.value)}
                   required
-                  className="bg-white/20 backdrop-blur-sm border-0 shadow-inner text-white placeholder:text-primary/80 focus:bg-white/30 transition-all"
                 />
               </div>
 
               <div className="space-y-2">
-                <Label htmlFor="email" className="text-white">Email Address</Label>
+                <Label htmlFor="email" style={{ color: 'var(--text)' }}>Email Address</Label>
                 <Input
                   id="email"
                   type="email"
                   value={email}
                   onChange={(e) => setEmail(e.target.value)}
                   required
-                  className="bg-white/20 backdrop-blur-sm border-0 shadow-inner text-white placeholder:text-primary/80 focus:bg-white/30 transition-all"
                 />
               </div>
 
               <div className="space-y-2">
-                <Label htmlFor="usage" className="text-white">How do you plan to use Wumi? <span className="text-white/60">(Optional)</span></Label>
-                <Select value={usage} onValueChange={setUsage}>
-                  <SelectTrigger className="bg-white/20 backdrop-blur-sm border-0 shadow-inner text-white focus:bg-white/30 transition-all">
-                    <SelectValue />
+                <Label htmlFor="role" style={{ color: 'var(--text)' }}>I am a…</Label>
+                <Select value={role} onValueChange={setRole} required>
+                  <SelectTrigger>
+                    <SelectValue placeholder="Choose one" />
                   </SelectTrigger>
                   <SelectContent>
-                    <SelectItem value="research">Research</SelectItem>
-                    <SelectItem value="team-collaboration">Team Collaboration</SelectItem>
-                    <SelectItem value="personal">Personal Projects</SelectItem>
-                    <SelectItem value="business">Business Use</SelectItem>
+                    <SelectItem value="clinic">Clinic / Physician</SelectItem>
+                    <SelectItem value="lab">Laboratory</SelectItem>
+                    <SelectItem value="pharmacy">Pharmacy</SelectItem>
+                    <SelectItem value="patient">Patient</SelectItem>
                     <SelectItem value="other">Other</SelectItem>
                   </SelectContent>
                 </Select>
               </div>
 
-              <Button 
-                type="submit" 
-                className="w-full bg-primary hover:bg-primary/90 text-white font-semibold py-3 rounded-md transition-colors"
-              >
+              <Button type="submit" variant="hero" size="lg" className="w-full">
                 Count Me In
               </Button>
             </form>
 
-            <div className="text-center text-sm text-white/60">
-              <p>We'll only email you about early access — no spam</p>
+            <div className="text-center text-sm" style={{ color: 'var(--text-muted)' }}>
+              <p>We'll only email you about early access — no spam.</p>
             </div>
           </CardContent>
         </Card>

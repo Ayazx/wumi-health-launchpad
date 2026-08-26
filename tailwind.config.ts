@@ -1,3 +1,5 @@
+import tailwindcssAnimate from 'tailwindcss-animate';
+
 import type { Config } from "tailwindcss";
 
 export default {
@@ -15,70 +17,94 @@ export default {
     extend: {
       fontFamily: {
         sans: ['Inter', 'system-ui', '-apple-system', 'BlinkMacSystemFont', 'Segoe UI', 'Roboto', 'Helvetica Neue', 'Arial', 'sans-serif'],
+        nav: ['Space Grotesk', 'Inter', 'system-ui', 'sans-serif'],
       },
       fontSize: {
-        'h1': ['var(--h1-size)', { lineHeight: '1.1', fontWeight: '800' }],
-        'h2': ['var(--h2-size)', { lineHeight: '1.2', fontWeight: '700' }],
-        'h3': ['var(--h3-size)', { lineHeight: '1.3', fontWeight: '600' }],
-        'lead': ['var(--lead-size)', { lineHeight: '1.5', fontWeight: '400' }],
+        'h1': ['var(--h1-size)', { lineHeight: '1.05', fontWeight: '800', letterSpacing: '-0.03em' }],
+        'h2': ['var(--h2-size)', { lineHeight: '1.1', fontWeight: '700', letterSpacing: '-0.02em' }],
+        'h3': ['var(--h3-size)', { lineHeight: '1.3', fontWeight: '600', letterSpacing: '-0.01em' }],
+        'lead': ['var(--lead-size)', { lineHeight: '1.6', fontWeight: '400' }],
         'body': ['var(--body-size)', { lineHeight: '1.6', fontWeight: '400' }],
       },
       spacing: {
-        '1': 'var(--space-1)',
-        '2': 'var(--space-2)', 
-        '3': 'var(--space-3)',
-        '4': 'var(--space-4)',
-        '5': 'var(--space-5)',
-        '6': 'var(--space-6)',
-        '7': 'var(--space-7)',
-        '8': 'var(--space-8)',
+        'section': 'var(--space-section)',
+      },
+      maxWidth: {
+        measure: '1152px',
       },
       colors: {
-        border: "hsl(var(--border))",
-        input: "hsl(var(--input))",
-        ring: "hsl(var(--ring))",
-        background: "hsl(var(--background))",
-        foreground: "hsl(var(--foreground))",
+        border: "var(--border)",
+        input: "var(--input)",
+        ring: "var(--ring)",
+        background: "var(--background)",
+        foreground: "var(--foreground)",
         primary: {
-          DEFAULT: "hsl(var(--primary))",
-          foreground: "hsl(var(--primary-foreground))",
+          DEFAULT: "var(--primary)",
+          foreground: "var(--primary-foreground)",
         },
         secondary: {
-          DEFAULT: "hsl(var(--secondary))",
-          foreground: "hsl(var(--secondary-foreground))",
+          DEFAULT: "var(--secondary)",
+          foreground: "var(--secondary-foreground)",
         },
         accent: {
-          DEFAULT: "hsl(var(--accent))",
-          foreground: "hsl(var(--accent-foreground))",
+          DEFAULT: "var(--accent)",
+          foreground: "var(--accent-foreground)",
         },
         muted: {
-          DEFAULT: "hsl(var(--muted))",
-          foreground: "hsl(var(--muted-foreground))",
+          DEFAULT: "var(--muted)",
+          foreground: "var(--muted-foreground)",
         },
         card: {
-          DEFAULT: "hsl(var(--card))",
-          foreground: "hsl(var(--card-foreground))",
+          DEFAULT: "var(--card)",
+          foreground: "var(--card-foreground)",
         },
+        /* Terminal Mint brand ramp */
+        mint: {
+          700: "var(--color-brand-700)",
+          500: "var(--color-brand-500)",
+          300: "var(--color-brand-300)",
+          core: "var(--color-brand-core)",
+        },
+        canvas: "var(--canvas)",
+        band: "var(--band)",
+        surface: {
+          DEFAULT: "var(--surface)",
+          2: "var(--surface2)",
+        },
+        hairline: "var(--hairline)",
+        /* Legacy aliases kept so existing class names resolve during the sweep.
+           Values now come from the token layer, not the old teal/navy palette. */
         wumi: {
-          primary: "hsl(var(--color-primary))",
-          secondary: "hsl(var(--color-secondary))",
-          accent: "hsl(var(--color-accent))",
+          primary: "var(--primary)",
+          secondary: "var(--color-brand-700)",
+          accent: "#ffb454",
         },
         neutral: {
-          900: "hsl(var(--neutral-900))",
-          700: "hsl(var(--neutral-700))",
-          500: "hsl(var(--neutral-500))",
-          300: "hsl(var(--neutral-300))",
-          100: "hsl(var(--neutral-100))",
+          900: "var(--text)",
+          700: "var(--neutral-700)",
+          500: "var(--text-muted)",
+          300: "var(--hairline)",
+          100: "var(--surface2)",
         },
       },
       backgroundImage: {
-        'gradient-hero': 'var(--gradient-hero)',
+        'gradient-hero': 'var(--grad)',
         'gradient-feature': 'var(--gradient-feature)',
-        'gradient-flow': 'var(--gradient-flow)',
+        'gradient-flow': 'var(--grad-text)',
+        'hero-grad': 'var(--hero-grad)',
       },
       boxShadow: {
-        'wumi': 'var(--shadow-1)',
+        'wumi': 'var(--lift-sm)',
+        'wumi-md': 'var(--lift-md)',
+        'wumi-lg': 'var(--lift)',
+        'glow': 'var(--glow)',
+      },
+      borderRadius: {
+        card: 'var(--radius-card)',
+        pill: 'var(--radius-pill)',
+        lg: "var(--radius)",
+        md: "calc(var(--radius) - 2px)",
+        sm: "calc(var(--radius) - 4px)",
       },
       transitionDuration: {
         'fast': 'var(--motion-fast)',
@@ -87,11 +113,6 @@ export default {
       },
       transitionTimingFunction: {
         'wumi': 'var(--easing)',
-      },
-      borderRadius: {
-        lg: "var(--radius)",
-        md: "calc(var(--radius) - 2px)",
-        sm: "calc(var(--radius) - 4px)",
       },
       keyframes: {
         "accordion-down": {
@@ -117,5 +138,5 @@ export default {
       },
     },
   },
-  plugins: [require("tailwindcss-animate")],
+  plugins: [tailwindcssAnimate],
 } satisfies Config;

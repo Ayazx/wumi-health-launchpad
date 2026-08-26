@@ -4,29 +4,31 @@ import { cva, type VariantProps } from "class-variance-authority";
 
 import { cn } from "@/lib/utils";
 
+/* Founder-OS CTA contract: primary pill = brand gradient w/ lift + brightness
+   on hover; secondary = hairline surface; both ease-out only. */
 const buttonVariants = cva(
-  "inline-flex items-center justify-center gap-2 whitespace-nowrap rounded-lg text-sm font-medium ring-offset-background transition-all duration-medium ease-wumi focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-wumi-accent focus-visible:ring-offset-2 disabled:pointer-events-none disabled:opacity-50 [&_svg]:pointer-events-none [&_svg]:size-4 [&_svg]:shrink-0",
+  "inline-flex items-center justify-center gap-2 whitespace-nowrap rounded-pill text-sm font-semibold ring-offset-background transition-[filter,transform,background-color,border-color,box-shadow] duration-medium ease-wumi focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-mint-core focus-visible:ring-offset-2 disabled:pointer-events-none disabled:opacity-50 [&_svg]:pointer-events-none [&_svg]:size-4 [&_svg]:shrink-0",
   {
     variants: {
       variant: {
-        default: "bg-primary text-primary-foreground hover:bg-primary/90 shadow-wumi",
+        default: "bg-primary text-primary-foreground hover:brightness-110",
         destructive: "bg-destructive text-destructive-foreground hover:bg-destructive/90",
-        outline: "border border-input bg-background hover:bg-accent hover:text-accent-foreground",
-        secondary: "bg-secondary text-secondary-foreground hover:bg-secondary/80",
-        ghost: "hover:bg-accent hover:text-accent-foreground",
+        outline: "border border-hairline bg-transparent hover:bg-surface2 hover:text-foreground",
+        secondary: "bg-secondary text-secondary-foreground hover:brightness-110",
+        ghost: "hover:bg-surface2 hover:text-foreground",
         link: "text-primary underline-offset-4 hover:underline",
-        // Wumi-specific variants
-        hero: "border-2 border-neutral-900 bg-neutral-900 text-white shadow-wumi hover:bg-neutral-700 hover:border-neutral-700 hover:shadow-lg",
-        "hero-outline": "border-2 border-white text-white bg-transparent hover:bg-white hover:text-neutral-900",
-        "hero-secondary": "border-2 border-transparent bg-transparent text-neutral-900 hover:bg-wumi-primary hover:text-white hover:border-wumi-primary transition-all duration-300 ease-out",
-        accent: "bg-wumi-accent text-neutral-900 hover:bg-wumi-accent/90 shadow-lg",
-        primary: "bg-wumi-primary text-white hover:bg-wumi-primary/90 shadow-wumi",
+        /* Primary CTA — the one loud object on the surface (Founder-OS --grad pill,
+           deep-ink label 9.6:1). Hover contract: brightness lift, no bounce. */
+        hero: "text-[#0e1319] bg-[image:var(--grad)] shadow-glow hover:brightness-[1.07] hover:-translate-y-px active:translate-y-0",
+        "hero-outline": "border border-hairline bg-transparent text-current hover:bg-surface2",
+        "hero-secondary": "border border-hairline bg-transparent hover:bg-surface2 transition-all duration-medium ease-wumi",
+        sec: "bg-surface2 hover:brightness-110",
       },
       size: {
-        default: "h-10 px-4 py-2",
-        sm: "h-9 rounded-md px-3",
-        lg: "h-12 rounded-lg px-8 text-base font-semibold",
-        xl: "h-14 rounded-lg px-5 text-lg font-semibold",
+        default: "h-10 px-5 py-2",
+        sm: "h-9 rounded-pill px-4",
+        lg: "h-12 px-8 text-base",
+        xl: "h-14 px-7 text-base font-bold",
         icon: "h-10 w-10",
       },
     },
