@@ -1,4 +1,5 @@
 import { useState, useRef, useEffect } from 'react';
+import { Tilt } from '@/components/magic/Tilt';
 import {
   Activity,
   ClipboardList,
@@ -102,7 +103,8 @@ const DashboardPreview = () => {
         </BlurFade>
 
         <BlurFade delay={120}>
-          <div className="dash-frame pointer-glow max-w-5xl mx-auto" ref={frameRef}>
+          <Tilt max={2.5} className="max-w-5xl mx-auto">
+            <div className="dash-frame pointer-glow" ref={frameRef}>
             {/* Browser chrome */}
             <div className="dash-chrome">
               <span className="dash-chrome__dot"></span>
@@ -260,6 +262,7 @@ const DashboardPreview = () => {
               </div>
             </div>
           </div>
+          </Tilt>
         </BlurFade>
 
         <BlurFade delay={200}>

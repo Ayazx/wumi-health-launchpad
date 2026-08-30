@@ -6,6 +6,9 @@ import ScrollProgress from '@/components/ScrollProgress';
 import NumberFlow from '@number-flow/react';
 import { Button } from '@/components/ui/button';
 import { BlurFade } from '@/components/magic/BlurFade';
+import { BlurText } from '@/components/magic/BlurText';
+import { Marquee } from '@/components/magic/Marquee';
+import { Magnetic } from '@/components/magic/Magnetic';
 import {
   Fingerprint,
   FlaskConical,
@@ -39,9 +42,9 @@ const Index = () => {
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative">
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 mb-4">
             <BlurFade className="lg:col-span-5">
-              <h2 className="text-h2" style={{ color: 'var(--text)' }}>
-                Records that follow the <span className="accent-word">patient</span>
-              </h2>
+              <BlurText as="h2" className="text-h2" accentWord="patient">
+                Records that follow the patient
+              </BlurText>
             </BlurFade>
             <BlurFade delay={100} className="lg:col-span-6 lg:col-start-7 self-end">
               <p className="text-lead" style={{ color: 'var(--text-muted)' }}>
@@ -102,9 +105,9 @@ const Index = () => {
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-12">
             <BlurFade className="lg:col-span-4">
-              <h2 className="text-h2 mb-6" style={{ color: 'var(--text)' }}>
-                One loop, <span className="accent-word">end to end</span>
-              </h2>
+              <BlurText as="h2" className="text-h2 mb-6" accentWord="finish">
+                One loop, start to finish
+              </BlurText>
               <p className="text-lead" style={{ color: 'var(--text-muted)' }}>
                 Clinic, labs, pharmacy — three rails writing to a single patient-owned record.
                 Every entry lands with a full audit trail.
@@ -185,9 +188,9 @@ const Index = () => {
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 mb-12">
             <BlurFade className="lg:col-span-5">
-              <h2 className="text-h2" style={{ color: 'var(--text)' }}>
-                What's <span className="accent-word">live</span> today
-              </h2>
+              <BlurText as="h2" className="text-h2" accentWord="live">
+                What's live today
+              </BlurText>
             </BlurFade>
             <BlurFade delay={100} className="lg:col-span-6 lg:col-start-7 self-end">
               <p className="text-lead" style={{ color: 'var(--text-muted)' }}>
@@ -229,20 +232,43 @@ const Index = () => {
         </div>
       </section>
 
+      {/* Ticker strip — real product phrases, no logos */}
+      <Marquee
+        duration={30}
+        className="py-6 bg-deep"
+        items={[
+          <span key="a" className="mono text-sm uppercase tracking-widest" style={{ color: 'var(--text-muted)' }}>One record</span>,
+          <span key="b" className="mono text-sm uppercase tracking-widest" style={{ color: 'var(--text-muted)' }}>CNIC-anchored</span>,
+          <span key="c" className="mono text-sm uppercase tracking-widest" style={{ color: 'var(--color-brand-300)' }}>Consent-governed</span>,
+          <span key="d" className="mono text-sm uppercase tracking-widest" style={{ color: 'var(--text-muted)' }}>Clinic OS</span>,
+          <span key="e" className="mono text-sm uppercase tracking-widest" style={{ color: 'var(--text-muted)' }}>Labs on rails</span>,
+          <span key="f" className="mono text-sm uppercase tracking-widest" style={{ color: 'var(--color-brand-300)' }}>Pharmacy-ready</span>,
+          <span key="g" className="mono text-sm uppercase tracking-widest" style={{ color: 'var(--text-muted)' }}>Immutable audit</span>,
+          <span key="h" className="mono text-sm uppercase tracking-widest" style={{ color: 'var(--text-muted)' }}>Patient-owned</span>,
+        ]}
+      />
+
       {/* Closing statement + CTA */}
       <section className="py-section bg-band grain relative overflow-hidden">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative">
           <BlurFade>
-            <h2 className="text-h2 max-w-3xl mb-10" style={{ color: 'var(--text)', fontSize: 'clamp(32px, 4.6vw, 56px)' }}>
-              If you run a clinic, a lab, or a pharmacy — <span className="accent-word">talk to us</span>
-            </h2>
+            <BlurText
+              as="h2"
+              className="text-h2 max-w-3xl mb-10"
+              accentWord="talk"
+              stagger={60}
+            >
+              If you run a clinic, a lab, or a pharmacy — talk to us
+            </BlurText>
             <div className="flex flex-col sm:flex-row items-start gap-6">
-              <Link to="/request-demo">
-                <Button variant="hero" size="xl" className="group">
-                  Request a demo
-                  <ArrowRight className="ml-1 h-5 w-5 transition-transform group-hover:translate-x-1" />
-                </Button>
-              </Link>
+              <Magnetic strength={9}>
+                <Link to="/request-demo">
+                  <Button variant="hero" size="xl" className="group">
+                    Request a demo
+                    <ArrowRight className="ml-1 h-5 w-5 transition-transform group-hover:translate-x-1" />
+                  </Button>
+                </Link>
+              </Magnetic>
               <Link to="/join-waitlist" className="link-slide inline-flex items-center text-base font-medium py-3" style={{ color: 'var(--text)' }}>
                 Or join the waitlist
                 <ArrowRight className="icon-nudge ml-2 h-4 w-4" style={{ color: 'var(--grad-text)' }} />

@@ -11,7 +11,7 @@ interface BlurFadeProps {
   y?: number; // px offset
 }
 
-export function BlurFade({ children, className, delay = 0, y = 16 }: BlurFadeProps) {
+export function BlurFade({ children, className, delay = 0, y = 26 }: BlurFadeProps) {
   const ref = useRef<HTMLDivElement>(null);
   const [visible, setVisible] = useState(false);
 
@@ -37,9 +37,9 @@ export function BlurFade({ children, className, delay = 0, y = 16 }: BlurFadePro
       className={className}
       style={{
         opacity: visible ? 1 : 0,
-        filter: visible ? 'blur(0px)' : 'blur(8px)',
+        filter: visible ? 'blur(0px)' : 'blur(14px)',
         transform: visible ? 'translateY(0)' : `translateY(${y}px)`,
-        transition: `opacity var(--dur-enter) var(--easing) ${delay}ms, filter var(--dur-enter) var(--easing) ${delay}ms, transform var(--dur-enter) var(--easing) ${delay}ms`,
+        transition: `opacity 700ms var(--easing) ${delay}ms, filter 700ms var(--easing) ${delay}ms, transform 700ms var(--easing) ${delay}ms`,
         willChange: 'opacity, filter, transform',
       }}
     >

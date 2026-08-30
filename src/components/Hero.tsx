@@ -2,6 +2,7 @@ import { Button } from '@/components/ui/button';
 import { ArrowRight } from 'lucide-react';
 import { useState, useEffect, useRef } from 'react';
 import { Link } from 'react-router-dom';
+import { Magnetic } from '@/components/magic/Magnetic';
 
 interface HeroProps {
   variant?: 'trust' | 'urgency' | 'clinician';
@@ -51,6 +52,22 @@ const Hero = ({ variant = 'trust' }: HeroProps) => {
     };
   }, []);
 
+  // Scroll parallax — content drifts up and settles as the hero leaves
+  const [scrollY, setScrollY] = useState(0);
+  const scrollRaf = useRef<number>();
+  useEffect(() => {
+    const onScroll = () => {
+      cancelAnimationFrame(scrollRaf.current!);
+      scrollRaf.current = requestAnimationFrame(() => setScrollY(window.scrollY));
+    };
+    window.addEventListener('scroll', onScroll, { passive: true });
+    return () => {
+      window.removeEventListener('scroll', onScroll);
+      cancelAnimationFrame(scrollRaf.current!);
+    };
+  }, []);
+  const parallax = Math.min(scrollY, 600);
+
   const lineCount = content.lines.length + 1; // + subheadline
 
   return (
@@ -74,9 +91,9 @@ const Hero = ({ variant = 'trust' }: HeroProps) => {
       </div>
 
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative">
-        <div className="max-w-4xl">
-          <p className="mono text-sm mb-8" style={{ color: 'var(--text-muted)' }}>
-            <span className="status-dot mr-2" style={{ background: 'var(--color-brand-300)', verticalAlign: 'middle' }} />
+        <div className="max-w-4xl" style={{ transform: `translateY(${parallax * -0.08}px)`, opacity: Math.max(0, 1 - parallax / 620) }}>
+          <p className="mono text-sm mb-8 flex items-center" style={{ color: 'var(--text-muted)' }}>
+            <span className="status-dot mr-2.5" style={{ background: 'var(--color-brand-300)', animation: 'pulse-dot 2.4s var(--easing) infinite' }} />
             Pakistan-first · MENA next · pre-seed build
           </p>
 
@@ -95,12 +112,14 @@ const Hero = ({ variant = 'trust' }: HeroProps) => {
           </div>
 
           <div className="flex flex-col sm:flex-row items-start gap-6 mb-14">
-            <Button variant="hero" size="xl" className="group pointer-events-auto" asChild>
-              <Link to="/join-waitlist">
-                {content.primaryCta}
-                <ArrowRight className="ml-1 h-5 w-5 transition-transform group-hover:translate-x-1" />
-              </Link>
-            </Button>
+            <Magnetic strength={9}>
+              <Button variant="hero" size="xl" className="group pointer-events-auto" asChild>
+                <Link to="/join-waitlist">
+                  {content.primaryCta}
+                  <ArrowRight className="ml-1 h-5 w-5 transition-transform group-hover:translate-x-1" />
+                </Link>
+              </Button>
+            </Magnetic>
             <Link
               to="/see-demo"
               className="link-slide inline-flex items-center text-base font-medium py-3 pointer-events-auto"
