@@ -29,8 +29,10 @@ const App = () => (
       <TooltipProvider>
         <Toaster />
         <Sonner />
+        <a className="skip-link" href="#main">Skip to content</a>
         <BrowserRouter>
-          <Routes>
+          <main id="main" tabIndex={-1}>
+            <Routes>
             <Route path="/" element={<Index />} />
             <Route path="/about" element={<About />} />
             <Route path="/contact" element={<Contact />} />
@@ -46,7 +48,8 @@ const App = () => (
             <Route path="/auth-debug" element={<AuthDebug />} />
             {/* ADD ALL CUSTOM ROUTES ABOVE THE CATCH-ALL "*" ROUTE */}
             <Route path="*" element={<NotFound />} />
-          </Routes>
+            </Routes>
+          </main>
         </BrowserRouter>
       </TooltipProvider>
     </AuthProvider>

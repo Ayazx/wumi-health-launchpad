@@ -5,6 +5,7 @@ import { Link } from 'react-router-dom';
 import wumiLogo from '@/assets/wumi-logo-header.png';
 import { useAuth } from '@/hooks/useAuth';
 import { supabase } from '@/integrations/supabase/client';
+import ThemeToggle from '@/components/ThemeToggle';
 
 const Header = () => {
   const [isMenuOpen, setIsMenuOpen] = useState(false);
@@ -102,8 +103,9 @@ const Header = () => {
             ))}
           </nav>
 
-          {/* Desktop CTA */}
+          {/* Theme toggle + Desktop CTA */}
           <div className="hidden md:flex items-center space-x-3">
+            <ThemeToggle />
             {user ? (
               <>
                 <Link to="/see-demo">
@@ -132,7 +134,8 @@ const Header = () => {
           </div>
 
           {/* Mobile menu button */}
-          <div className="md:hidden">
+          <div className="md:hidden flex items-center gap-1">
+            <ThemeToggle />
             <Button variant="ghost" size="icon" onClick={() => setIsMenuOpen(!isMenuOpen)}>
               {isMenuOpen ? <X className="h-5 w-5" /> : <Menu className="h-5 w-5" />}
             </Button>

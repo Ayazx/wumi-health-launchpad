@@ -16,12 +16,13 @@ export default {
     },
     extend: {
       fontFamily: {
-        sans: ['Inter', 'system-ui', '-apple-system', 'BlinkMacSystemFont', 'Segoe UI', 'Roboto', 'Helvetica Neue', 'Arial', 'sans-serif'],
-        nav: ['Space Grotesk', 'Inter', 'system-ui', 'sans-serif'],
+        sans: ['Satoshi', 'Inter', 'system-ui', '-apple-system', 'BlinkMacSystemFont', 'Segoe UI', 'Roboto', 'Helvetica Neue', 'Arial', 'sans-serif'],
+        display: ['The Seasons', 'Satoshi', 'Georgia', 'serif'],
+        nav: ['Satoshi', 'Inter', 'system-ui', 'sans-serif'],
       },
       fontSize: {
-        'h1': ['var(--h1-size)', { lineHeight: '1.05', fontWeight: '800', letterSpacing: '-0.03em' }],
-        'h2': ['var(--h2-size)', { lineHeight: '1.1', fontWeight: '700', letterSpacing: '-0.02em' }],
+        'h1': ['var(--h1-size)', { lineHeight: '1.08', fontWeight: '400', letterSpacing: '-0.01em' }],
+        'h2': ['var(--h2-size)', { lineHeight: '1.12', fontWeight: '400', letterSpacing: '-0.01em' }],
         'h3': ['var(--h3-size)', { lineHeight: '1.3', fontWeight: '600', letterSpacing: '-0.01em' }],
         'lead': ['var(--lead-size)', { lineHeight: '1.6', fontWeight: '400' }],
         'body': ['var(--body-size)', { lineHeight: '1.6', fontWeight: '400' }],

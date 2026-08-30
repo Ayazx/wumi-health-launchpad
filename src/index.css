@@ -1,80 +1,88 @@
-@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=JetBrains+Mono:wght@400;500&family=Space+Grotesk:wght@400;500;600;700&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=The+Seasons:ital@0;1&family=Inter:wght@400;500&family=JetBrains+Mono:wght@400;500&display=swap');
+@import url('https://api.fontshare.com/v2/css?f[]=satoshi@400,500,700,900&display=swap');
 
 @tailwind base;
 @tailwind components;
 @tailwind utilities;
 
 /* ---------------------------------------------------------------------------
- * Wumi Health — Terminal Mint design system
- * Ported from Founder-OS mconstruct/web globals.css (Ember family).
- * Dark-default marketing surfaces ([data-theme="light"] overrides), mint brand,
+ * Wumi Health — "Lagoon" design system
+ * Deep-teal clinical night + acid-lime signal. Light mode = paper #f7f7f1
+ * with pale-cream #F1f8dd bands. Display: The Seasons (serif) + Satoshi body.
+ * Dark-default marketing surfaces ([data-theme="light"] overrides),
  * ease-out-only motion contract, global reduced-motion block.
  * ------------------------------------------------------------------------ */
 :root {
-  /* Brand — Terminal Mint (#12) */
-  --color-brand-700: #046b50;
-  --color-brand-500: #00926d;
-  --color-brand-300: #66e0bd;
-  --color-brand-core: #00d9a6;
+  /* Signal ramp — acid lime carries the brand on the lagoon dark */
+  --color-brand-700: #447868;
+  --color-brand-500: #25c77a;
+  --color-brand-300: #a7e302;
+  --color-brand-core: #c7ff2e;
 
-  /* Neutrals — cool mint-tinted ink/paper */
-  --neutral-900: #14201d;
-  --neutral-700: #2c3d38;
-  --neutral-500: #5d716c;
-  --neutral-300: #b7c6c2;
-  --neutral-100: #f0f5f3;
+  /* Secondary signal — turquoise (info, links, charts) */
+  --signal-tide: #00cec9;
+  --signal-info: #0984e3;
+  --signal-alert: #e1272e;
+
+  /* Neutrals — teal-tinted ink ramp */
+  --neutral-900: #0a0a0a;
+  --neutral-700: #1d1f24;
+  --neutral-500: #6f7780;
+  --neutral-300: #c9d0d6;
+  --neutral-100: #f5f6fa;
   --white: #ffffff;
 
-  /* shadcn aliases — dark default, mirroring Ember :root */
+  /* shadcn aliases — dark default */
   --background: var(--canvas);
-  --foreground: #e9f1f0;
+  --foreground: #e7fff2;
   --card: var(--surface);
-  --card-foreground: #e9f1f0;
+  --card-foreground: #e7fff2;
   --primary: var(--color-brand-core);
-  --primary-foreground: #0e1319;
+  --primary-foreground: #041e23;
   --secondary: var(--surface2);
-  --secondary-foreground: #e9f1f0;
+  --secondary-foreground: #e7fff2;
   --accent: var(--color-brand-core);
-  --accent-foreground: #0e1319;
+  --accent-foreground: #041e23;
   --muted: var(--surface2);
-  --muted-foreground: #8fa3a8;
-  --border: rgba(233, 241, 240, 0.09);
-  --input: rgba(233, 241, 240, 0.05);
+  --muted-foreground: #96b3ac;
+  --border: rgba(231, 255, 242, 0.10);
+  --input: rgba(231, 255, 242, 0.05);
   --ring: var(--color-brand-core);
 
-  /* Theme surfaces — dark default (Terminal Mint night) */
-  --canvas: #0e1319;
-  --band: #131b23;
-  --deep: #070b10;
-  --surface: #17212c;
-  --surface2: #202d3a;
-  --hairline: rgba(233, 241, 240, 0.09);
-  --text: #e9f1f0;
-  --text-muted: #8fa3a8;
+  /* Theme surfaces — dark default (lagoon night) */
+  --canvas: #082d34;
+  --band: #0b3941;
+  --deep: #041e23;
+  --surface: #0e3d45;
+  --surface2: #134a52;
+  --hairline: rgba(231, 255, 242, 0.10);
+  --text: #e7fff2;
+  --text-muted: #96b3ac;
 
   /* Brand alphas */
-  --chip: rgba(0, 217, 166, 0.13);
-  --brand-ring: rgba(0, 217, 166, 0.35);
+  --chip: rgba(199, 255, 46, 0.11);
+  --brand-ring: rgba(199, 255, 46, 0.38);
 
-  /* Gradients — text-fill gradient stays mint-only (AA on dark surfaces);
-     CTA fill gradient carries the amber tail. */
-  --grad: linear-gradient(120deg, #00d9a6, #ffb454);
-  --grad-text: linear-gradient(120deg, #00d9a6, #5cf0cd);
-  --hero-grad: linear-gradient(165deg, #17222d 0%, #101923 52%, #0b1218 100%);
+  /* CTA gradient — acid into tide; text-fill accent stays solid (no gradient text) */
+  --grad: linear-gradient(120deg, #c7ff2e, #00cec9);
+  --grad-ink: #041e23;
+  --grad-text: #c7ff2e;
+  --hero-grad: linear-gradient(165deg, #0d3a42 0%, #0a3138 52%, #072930 100%);
   --gradient-feature: linear-gradient(180deg, var(--surface) 0%, var(--band) 100%);
 
-  /* Elevation — warm-tinted + lit rim (shadow alone can't separate cards on near-black) */
-  --lift-sm: 0 0 0 1px rgba(233, 241, 240, 0.06), 0 1px 2px rgba(4, 8, 13, 0.5);
-  --lift-md: 0 0 0 1px rgba(233, 241, 240, 0.06), 0 8px 24px -10px rgba(4, 8, 13, 0.6);
-  --lift: 0 0 0 1px rgba(233, 241, 240, 0.06), 0 24px 70px -18px rgba(4, 8, 13, 0.8);
-  --glow: 0 0 70px rgba(0, 217, 166, 0.28);
+  /* Elevation — lit rim + deep shadow */
+  --lift-sm: 0 0 0 1px rgba(231, 255, 242, 0.07), 0 1px 2px rgba(2, 12, 15, 0.5);
+  --lift-md: 0 0 0 1px rgba(231, 255, 242, 0.07), 0 8px 24px -10px rgba(2, 12, 15, 0.6);
+  --lift: 0 0 0 1px rgba(231, 255, 242, 0.07), 0 24px 70px -18px rgba(2, 12, 15, 0.85);
+  --glow: 0 0 70px rgba(0, 206, 201, 0.22);
   --shadow-1: var(--lift-md);
 
-  /* Typography scale — tracking tightens above 28px (Founder-OS type contract) */
-  --font-family: 'Inter', system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial;
-  --font-nav: 'Space Grotesk', 'Inter', system-ui, sans-serif;
-  --h1-size: clamp(40px, 5vw, 56px);
-  --h2-size: clamp(28px, 4vw, 48px);
+  /* Typography — The Seasons display / Satoshi body / JetBrains data */
+  --font-display: 'The Seasons', 'Satoshi', Georgia, serif;
+  --font-family: 'Satoshi', 'Inter', system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial;
+  --font-nav: 'Satoshi', 'Inter', system-ui, sans-serif;
+  --h1-size: clamp(42px, 5.4vw, 64px);
+  --h2-size: clamp(30px, 4vw, 48px);
   --h3-size: 22px;
   --lead-size: 18px;
   --body-size: 16px;
@@ -90,14 +98,14 @@
   --space-8: 64px;
   --space-section: 104px;
 
-  /* Radius — marketing surfaces may use 16/24/pill */
-  --radius-1: 8px;
-  --radius-2: 12px;
-  --radius-card: 14px;
+  /* Radius */
+  --radius-1: 10px;
+  --radius-2: 14px;
+  --radius-card: 18px;
   --radius-pill: 9999px;
   --radius: 0.5rem;
 
-  /* Motion — ease-out only (Founder-OS motion contract). No bounce/elastic. */
+  /* Motion — ease-out only. No bounce/elastic. */
   --motion-fast: 120ms;
   --motion-medium: 180ms;
   --motion-slow: 320ms;
@@ -107,34 +115,45 @@
 }
 
 [data-theme="light"] {
-  --canvas: #edf3f1;
-  --band: #f4f8f6;
-  --deep: #dde9e5;
+  --color-brand-700: #2d5a4c;
+  --color-brand-500: #447868;
+  --color-brand-300: #569588;
+  --color-brand-core: #447868;
+
+  --signal-tide: #0e8f8c;
+  --signal-info: #0984e3;
+  --signal-alert: #c92028;
+
+  --canvas: #f7f7f1;
+  --band: #F1f8dd;
+  --deep: #e9f0d8;
   --surface: #ffffff;
-  --surface2: #e6efeb;
-  --hairline: rgba(20, 32, 29, 0.10);
-  --text: #14201d;
-  --text-muted: #566b66;
-  --foreground: #14201d;
-  --card-foreground: #14201d;
+  --surface2: #edf3e2;
+  --hairline: rgba(10, 10, 10, 0.10);
+  --text: #0a0a0a;
+  --text-muted: #5c655e;
+  --foreground: #0a0a0a;
+  --card-foreground: #0a0a0a;
   --background: var(--canvas);
   --secondary: var(--surface2);
-  --secondary-foreground: #14201d;
+  --secondary-foreground: #0a0a0a;
   --muted: var(--surface2);
-  --muted-foreground: #566b66;
-  --border: rgba(20, 32, 29, 0.10);
-  --input: rgba(20, 32, 29, 0.04);
-  --primary: #00926d;
-  --primary-foreground: #ffffff;
-  --ring: #047a5c;
-  --chip: rgba(4, 107, 80, 0.09);
-  --grad-text: linear-gradient(120deg, #046b50, #00926d);
-  --grad: linear-gradient(120deg, #00926d, #ffb454);
-  --hero-grad: linear-gradient(165deg, #ffffff 0%, #f0f7f4 52%, #e2efe9 100%);
-  --lift-sm: 0 1px 2px rgba(20, 32, 29, 0.08);
-  --lift-md: 0 8px 24px -10px rgba(20, 32, 29, 0.14);
-  --lift: 0 18px 50px -18px rgba(20, 32, 29, 0.2);
-  --glow: 0 0 70px rgba(0, 180, 130, 0.16);
+  --muted-foreground: #5c655e;
+  --border: rgba(10, 10, 10, 0.10);
+  --input: rgba(10, 10, 10, 0.04);
+  --primary: #0a0a0a;
+  --primary-foreground: #F1f8dd;
+  --ring: #2d5a4c;
+  --chip: rgba(68, 120, 104, 0.10);
+  --grad-text: #2d5a4c;
+  --grad: linear-gradient(120deg, #447868, #25c77a);
+  --grad-ink: #ffffff;
+  --hero-grad: linear-gradient(165deg, #ffffff 0%, #f7f7f1 52%, #eef4e0 100%);
+  --brand-ring: rgba(68, 120, 104, 0.35);
+  --lift-sm: 0 1px 2px rgba(10, 10, 10, 0.08);
+  --lift-md: 0 8px 24px -10px rgba(10, 10, 10, 0.14);
+  --lift: 0 18px 50px -18px rgba(10, 10, 10, 0.2);
+  --glow: 0 0 70px rgba(68, 120, 104, 0.16);
 }
 
 @layer base {
@@ -146,11 +165,59 @@
     background: var(--canvas);
     color: var(--text);
     font-family: var(--font-family);
+    font-size: var(--body-size);
   }
 
   ::selection {
-    background: var(--chip);
+    background: var(--color-brand-core);
+    color: var(--deep);
   }
+
+  /* Display headings — The Seasons serif, Satoshi fallback so a blocked
+     CDN never breaks a page. h3 stays sans for UI-scale contrast. */
+  h1, h2 {
+    font-family: var(--font-display);
+    font-weight: 400;
+    letter-spacing: -0.01em;
+    text-wrap: balance;
+  }
+
+  h3 {
+    font-family: var(--font-family);
+    letter-spacing: -0.01em;
+    text-wrap: balance;
+  }
+
+  /* Global focus-visible ring — keyboard-only (mouse clicks never show it). */
+  :focus { outline: none; }
+  :focus-visible {
+    outline: 2px solid var(--signal-tide);
+    outline-offset: 3px;
+    border-radius: 4px;
+  }
+
+  /* Press state on anything with the .press helper. */
+  .press:active { transform: scale(0.98); }
+}
+
+/* Skip link — keyboard users bypass the header straight to main content. */
+.skip-link {
+  position: absolute;
+  left: -9999px;
+  top: 0;
+  z-index: 10000;
+  padding: 10px 16px;
+  border-radius: 8px;
+  font-weight: 600;
+  font-size: 14px;
+  color: #041e23;
+  background: var(--color-brand-core);
+}
+.skip-link:focus-visible {
+  left: 12px;
+  top: 12px;
+  outline: 2px solid var(--signal-tide);
+  outline-offset: 3px;
 }
 
 @media (prefers-reduced-motion: reduce) {
@@ -184,18 +251,20 @@
     font-variant-numeric: tabular-nums;
   }
 
-  /* Kinetic accent word — gradient text fill, first paint from CSS, no JS wait */
+  /* Kinetic accent word — italic serif in the signal color. Solid color,
+     no gradient fill (gradient text is banned in this system). */
   .accent-word {
-    background: var(--grad-text);
-    -webkit-background-clip: text;
-    background-clip: text;
-    color: transparent;
-    transition: filter var(--dur-micro) var(--easing);
+    font-style: italic;
+    color: var(--grad-text);
   }
 
   h1:hover .accent-word,
   h2:hover .accent-word {
-    filter: brightness(1.15) saturate(1.1);
+    color: var(--color-brand-300);
+  }
+  [data-theme="light"] h1:hover .accent-word,
+  [data-theme="light"] h2:hover .accent-word {
+    color: var(--color-brand-500);
   }
 
   /* Hairline card — rim + lift, never shadow alone on the dark canvas */
@@ -214,7 +283,7 @@
     transform: translateY(-2px);
   }
 
-  /* Slide underline link (Founder-OS link-hover--slide) */
+  /* Slide underline link (link-hover--slide) */
   .link-slide {
     position: relative;
     display: inline-flex;
@@ -259,32 +328,56 @@
     color: var(--color-brand-700);
   }
 
-  /* --- Magic UI / Aceternity patterns, Terminal Mint edition ------------- */
+  /* --- Motion utilities (hand-ported: lucide-animated / itshover patterns) */
 
-  /* BorderBeam — conic light chasing the card rim. @property animates the
-     angle in Chromium/Safari 16.4+; Firefox falls back to a static rim
-     highlight (the gradient still paints at its initial angle). */
-  .border-beam__runner {
-    position: absolute;
-    inset: -2px;
-    border-radius: inherit;
-    background: conic-gradient(
-      from var(--beam-angle),
-      transparent 0deg,
-      transparent calc(360deg - 60deg),
-      var(--color-brand-core) calc(360deg - 12deg),
-      transparent 360deg
-    );
-    animation: beam-spin linear infinite;
-    opacity: 0.9;
-    -webkit-mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
-    -webkit-mask-composite: xor;
-    mask: linear-gradient(#fff 0 0) content-box exclude, linear-gradient(#fff 0 0);
-    padding: 1.5px;
+  /* Icon nudge — arrow slides right inside its slot on hover */
+  .icon-nudge svg {
+    transition: transform var(--motion-medium) var(--easing);
+  }
+  .icon-nudge:hover svg,
+  a:hover > .icon-nudge svg,
+  button:hover > .icon-nudge svg {
+    transform: translateX(4px);
   }
 
-  /* Shine sweep on primary CTAs — a one-pass specular highlight on hover.
-     Pseudo-element rides ::after of .btn-shine; overflow hidden by the pill. */
+  /* Icon tumble — 90° quarter-turn on hover (menu toggles, theme switch) */
+  .icon-tumble svg {
+    transition: transform var(--motion-slow) var(--easing);
+  }
+  .icon-tumble:hover svg {
+    transform: rotate(90deg);
+  }
+
+  /* Icon draw — stroke-dashoffset sweep (lucide-animated "trace") */
+  .icon-draw svg [stroke] {
+    stroke-dasharray: 1;
+    stroke-dashoffset: 0;
+  }
+
+  /* Card shine — specular sweep on hover (kept from motion pass) */
+  .card-shine {
+    position: relative;
+    overflow: hidden;
+  }
+  .card-shine::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(
+      105deg,
+      transparent 40%,
+      rgba(255, 255, 255, 0.5) 50%,
+      transparent 60%
+    );
+    transform: translateX(-120%);
+    transition: transform 0.6s var(--easing);
+    pointer-events: none;
+  }
+  .card-shine:hover::after {
+    transform: translateX(120%);
+  }
+
+  /* Shine sweep on primary CTAs */
   .btn-shine {
     position: relative;
     overflow: hidden;
@@ -307,8 +400,20 @@
     transform: translateX(120%);
   }
 
-  /* Hero spotlight — two fixed radial mint glows behind the Spline canvas.
-     Pure CSS, no JS, zero layout cost. */
+  /* Scroll progress rail — acid line tracks read position (fixed top) */
+  .scroll-progress {
+    position: fixed;
+    top: 0;
+    left: 0;
+    height: 2px;
+    z-index: 10001;
+    background: var(--grad);
+    width: 0%;
+    will-change: width;
+    border-radius: 0 2px 2px 0;
+  }
+
+  /* Hero spotlight — fixed radial glows. Pure CSS, no JS, zero layout cost. */
   .spotlight {
     position: absolute;
     border-radius: 50%;
@@ -320,18 +425,17 @@
     height: 560px;
     top: -180px;
     right: -80px;
-    background: radial-gradient(circle, rgba(0, 217, 166, 0.16), transparent 65%);
+    background: radial-gradient(circle, rgba(0, 206, 201, 0.15), transparent 65%);
   }
   .spotlight--b {
     width: 420px;
     height: 420px;
     bottom: -160px;
     left: -120px;
-    background: radial-gradient(circle, rgba(92, 240, 205, 0.08), transparent 65%);
+    background: radial-gradient(circle, rgba(199, 255, 46, 0.07), transparent 65%);
   }
 
-  /* Faint blueprint grid for section backdrops (Aceternity grid pattern,
-     mint hairline at 4% — texture, not decoration). */
+  /* Faint blueprint grid for section backdrops — texture, not decoration. */
   .bg-grid {
     background-image:
       linear-gradient(to right, var(--hairline) 1px, transparent 1px),
@@ -339,5 +443,71 @@
     background-size: 72px 72px;
     mask-image: radial-gradient(ellipse 80% 60% at 50% 0%, black 30%, transparent 75%);
     -webkit-mask-image: radial-gradient(ellipse 80% 60% at 50% 0%, black 30%, transparent 75%);
+  }
+
+  /* --- Dashboard preview (honest product mock) ---------------------------- */
+
+  .dash-frame {
+    border-radius: var(--radius-card);
+    background: var(--deep);
+    box-shadow: inset 0 0 0 1px var(--hairline), var(--lift);
+    overflow: hidden;
+  }
+
+  .dash-chrome {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    padding: 12px 16px;
+    background: var(--band);
+    border-bottom: 1px solid var(--hairline);
+  }
+  .dash-chrome__dot {
+    width: 10px;
+    height: 10px;
+    border-radius: 50%;
+    background: var(--hairline);
+  }
+
+  .dash-row {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 10px 14px;
+    border-radius: 12px;
+    transition: background var(--motion-fast) var(--easing);
+    cursor: default;
+  }
+  .dash-row:hover {
+    background: var(--surface2);
+  }
+
+  .dash-tr {
+    transition: background var(--motion-fast) var(--easing);
+  }
+  .dash-tr:hover {
+    background: var(--surface2);
+  }
+
+  .dash-pill {
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+    padding: 2px 9px;
+    border-radius: var(--radius-pill);
+    font-size: 11px;
+    font-weight: 600;
+    background: var(--chip);
+    color: var(--color-brand-300);
+  }
+  [data-theme="light"] .dash-pill {
+    color: var(--color-brand-700);
+  }
+
+  .dash-spark {
+    stroke: var(--signal-tide);
+    fill: none;
+    stroke-width: 2;
+    stroke-linecap: round;
   }
 }

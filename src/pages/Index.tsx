@@ -1,6 +1,8 @@
 import Header from '@/components/Header';
 import Footer from '@/components/Footer';
 import Hero from '@/components/Hero';
+import DashboardPreview from '@/components/DashboardPreview';
+import ScrollProgress from '@/components/ScrollProgress';
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/components/ui/card';
 import { BlurFade } from '@/components/magic/BlurFade';
 import { NumberTicker } from '@/components/magic/NumberTicker';
@@ -20,10 +22,14 @@ import {
 const Index = () => {
   return (
     <div className="min-h-screen">
+      <ScrollProgress />
       <Header />
 
       {/* Hero Section */}
       <Hero variant="trust" />
+
+      {/* Dashboard preview — the clinic OS on one screen */}
+      <DashboardPreview />
 
       {/* Value Pillars Section */}
       <section className="py-section bg-band relative overflow-hidden">
@@ -118,7 +124,7 @@ const Index = () => {
                     style={{ background: 'var(--surface)', boxShadow: 'inset 0 0 0 1px var(--hairline), var(--lift-md)' }}>
                     <item.icon className="h-9 w-9 text-mint-core" />
                     <span className="absolute -top-1 -right-1 w-7 h-7 rounded-pill text-xs font-bold flex items-center justify-center"
-                      style={{ background: 'var(--grad)', color: '#0e1319' }}>{item.step}</span>
+                      style={{ background: 'var(--grad)', color: 'var(--grad-ink)' }}>{item.step}</span>
                   </div>
                   <h3 className="text-h3 font-semibold mb-4 transition-colors group-hover:text-mint-core" style={{ color: 'var(--text)' }}>
                     {item.title}
