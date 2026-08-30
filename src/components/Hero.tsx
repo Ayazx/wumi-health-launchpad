@@ -1,6 +1,7 @@
 import { Button } from '@/components/ui/button';
 import { ArrowRight } from 'lucide-react';
 import { useState, useEffect, useRef } from 'react';
+import type { ReactNode } from 'react';
 import { Link } from 'react-router-dom';
 import { Magnetic } from '@/components/magic/Magnetic';
 
@@ -8,28 +9,54 @@ interface HeroProps {
   variant?: 'trust' | 'urgency' | 'clinician';
 }
 
-const Hero = ({ variant = 'trust' }: HeroProps) => {
-  const heroContent = {
-    trust: {
-      lines: ["One record for", "every Pakistani patient"],
-      subheadline: "Wumi Health unifies clinics, labs and pharmacies around a single consent-governed health record anchored to each patient's CNIC — so care follows the person, not the paper file.",
-      primaryCta: "Join the Waitlist",
-      secondaryCta: "See How It Works"
-    },
-    urgency: {
-      lines: ["Your patient's history", "shouldn't live in a", "shopping bag"],
-      subheadline: "Most Pakistani patients carry their records by hand — or not at all. Wumi Health anchors every encounter, lab result and prescription to a CNIC-anchored record the patient owns and controls.",
-      primaryCta: "Join the Waitlist",
-      secondaryCta: "See How It Works"
-    },
-    clinician: {
-      lines: ["The clinic OS built", "with clinicians,", "not just for them"],
-      subheadline: "Co-founded by a practicing physician, Wumi Health gives doctors, nurses, labs and pharmacists one consent-governed workspace — encounters, e-prescribing, test orders and structured lab results in one loop.",
-      primaryCta: "Join the Waitlist",
-      secondaryCta: "Meet the Team"
-    }
-  };
+type Variant = NonNullable<HeroProps['variant']>;
 
+type HeroCopy = Record<
+  Variant,
+  {
+    lines: ReactNode[];
+    subheadline: string;
+    primaryCta: string;
+    secondaryCta: string;
+  }
+>;
+
+const heroContent: HeroCopy = {
+  trust: {
+    lines: [
+      <>One <span className="hot-word">record</span> for</>,
+      <>every Pakistani patient</>,
+    ],
+    subheadline:
+      "One consent-governed record anchored to each patient's CNIC. Clinics, labs and pharmacy write to it. The patient owns it.",
+    primaryCta: 'Join the Waitlist',
+    secondaryCta: 'See How It Works',
+  },
+  urgency: {
+    lines: [
+      <>Your patient's history</>,
+      <>shouldn't live in a</>,
+      <><span className="hot-word">shopping bag</span></>,
+    ],
+    subheadline:
+      'Records travel by hand — or not at all. Every encounter, lab result and prescription lands on one CNIC-anchored record the patient owns and controls.',
+    primaryCta: 'Join the Waitlist',
+    secondaryCta: 'See How It Works',
+  },
+  clinician: {
+    lines: [
+      <>The clinic OS built</>,
+      <><span className="hot-word">with clinicians,</span></>,
+      <>not just for them</>,
+    ],
+    subheadline:
+      'Co-founded by a practicing physician. Encounters, e-prescribing, test orders and structured lab results run in one consent-governed loop.',
+    primaryCta: 'Join the Waitlist',
+    secondaryCta: 'Meet the Team',
+  },
+};
+
+const Hero = ({ variant = 'trust' }: HeroProps) => {
   const content = heroContent[variant];
 
   // One pointer-tracked tide glow (rAF-throttled state, passive listener)
@@ -91,13 +118,13 @@ const Hero = ({ variant = 'trust' }: HeroProps) => {
       </div>
 
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative">
-        <div className="max-w-4xl" style={{ transform: `translateY(${parallax * -0.08}px)`, opacity: Math.max(0, 1 - parallax / 620) }}>
+        <div className="max-w-5xl" style={{ transform: `translateY(${parallax * -0.08}px)`, opacity: Math.max(0, 1 - parallax / 620) }}>
           <p className="mono text-sm mb-8 flex items-center" style={{ color: 'var(--text-muted)' }}>
             <span className="status-dot mr-2.5" style={{ background: 'var(--color-brand-300)', animation: 'pulse-dot 2.4s var(--easing) infinite' }} />
             Pakistan-first · MENA next · pre-seed build
           </p>
 
-          <h1 className="text-h1 mb-8" style={{ color: 'var(--text)', fontSize: 'clamp(46px, 6.4vw, 84px)' }}>
+          <h1 className="text-h1 max-w-5xl leading-[1.04] mb-8" style={{ color: 'var(--text)', fontSize: 'clamp(48px, 6.8vw, 92px)' }}>
             {content.lines.map((line, i) => (
               <span className="reveal-line" key={i}>
                 <span style={{ '--line-i': i } as React.CSSProperties}>{line}{' '}</span>
@@ -130,11 +157,17 @@ const Hero = ({ variant = 'trust' }: HeroProps) => {
             </Link>
           </div>
 
-          {/* Verified engineering posture — plain text, mono, no chips (BUILD_FACTS.md) */}
-          <div className="mono text-xs flex flex-wrap gap-x-8 gap-y-2" style={{ color: 'var(--text-muted)' }}>
-            <span>6/13 phases closed</span>
+          {/* Verified engineering posture — terminal telemetry line */}
+          <div className="mono text-xs flex flex-wrap items-center gap-x-5 gap-y-2" style={{ color: 'var(--text-muted)' }}>
+            <span className="flex items-center">
+              <span className="status-dot mr-2.5" style={{ background: 'var(--color-brand-300)', animation: 'pulse-dot 2.4s var(--easing) infinite' }} />
+              6/13 phases closed
+            </span>
+            <span aria-hidden="true" className="w-px h-3 shrink-0" style={{ background: 'var(--text-muted)', opacity: 0.35 }} />
             <span>RLS on every table</span>
+            <span aria-hidden="true" className="w-px h-3 shrink-0" style={{ background: 'var(--text-muted)', opacity: 0.35 }} />
             <span>immutable audit · 26 tables</span>
+            <span aria-hidden="true" className="w-px h-3 shrink-0" style={{ background: 'var(--text-muted)', opacity: 0.35 }} />
             <span>PHI encrypted at rest</span>
           </div>
         </div>

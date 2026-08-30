@@ -81,7 +81,12 @@ const Index = () => {
             ].map((row, i) => (
               <BlurFade key={row.num} delay={i * 90}>
                 <div className="edit-row group">
-                  <span className="edit-row__num">{row.num}</span>
+                  <span
+                    className="edit-row__num group-hover:text-brand-core transition-colors duration-fast"
+                    style={{ fontSize: 15, fontWeight: 600 }}
+                  >
+                    {row.num}
+                  </span>
                   <div>
                     <span className="inline-icon-row mb-3">
                       <row.icon />
@@ -151,33 +156,40 @@ const Index = () => {
         </div>
       </section>
 
-      {/* Build status — oversized mono numerals, NumberFlow */}
-      <section className="py-24 bg-deep relative overflow-hidden">
+      {/* Build status — the drenched moment: acid block on dark canvas */}
+      <section className="py-20 bg-canvas relative overflow-hidden">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative">
-          <BlurFade className="mb-12">
-            <p className="mono text-sm mb-10" style={{ color: 'var(--text-muted)' }}>
-              Built in the open · measured against the repository
-            </p>
-            <div className="grid grid-cols-2 md:grid-cols-4">
-              {[
-                { value: 6, suffix: '/13', label: 'Build phases closed' },
-                { value: 40, label: 'Tables under row-level security' },
-                { value: 748, label: 'Database security assertions passing' },
-                { value: 26, label: 'Tables with immutable audit' },
-              ].map((s, i) => (
-                <BlurFade key={s.label} delay={i * 80}>
-                  <div className="stat-cell">
-                    <NumberFlow
-                      value={s.value}
-                      className="mono text-5xl md:text-6xl font-medium mb-3"
-                      style={{ color: 'var(--color-brand-300)' }}
-                      suffix={s.suffix}
-                      transformTiming={{ duration: 900, easing: 'cubic-bezier(0.22, 1, 0.36, 1)' }}
-                    />
-                    <div className="text-sm mt-2" style={{ color: 'var(--text-muted)' }}>{s.label}</div>
-                  </div>
-                </BlurFade>
-              ))}
+          <BlurFade>
+            <div className="acid-block rounded-card p-12 md:p-16">
+              <p
+                className="mono text-sm font-semibold mb-10"
+                style={{ color: 'rgba(4, 30, 35, 0.72)' }}
+              >
+                Built in the open · measured against the repository
+              </p>
+              <div className="grid grid-cols-2 md:grid-cols-4">
+                {[
+                  { value: 6, suffix: '/13', label: 'Build phases closed' },
+                  { value: 40, label: 'Tables under row-level security' },
+                  { value: 748, label: 'Database security assertions passing' },
+                  { value: 26, label: 'Tables with immutable audit' },
+                ].map((s, i) => (
+                  <BlurFade key={s.label} delay={i * 80}>
+                    <div className="stat-cell">
+                      <NumberFlow
+                        value={s.value}
+                        className="mono text-6xl md:text-7xl font-medium mb-3"
+                        style={{ color: '#041e23' }}
+                        suffix={s.suffix}
+                        transformTiming={{ duration: 900, easing: 'cubic-bezier(0.22, 1, 0.36, 1)' }}
+                      />
+                      <div className="text-sm mt-2" style={{ color: 'rgba(4, 30, 35, 0.72)' }}>
+                        {s.label}
+                      </div>
+                    </div>
+                  </BlurFade>
+                ))}
+              </div>
             </div>
           </BlurFade>
         </div>
@@ -211,7 +223,7 @@ const Index = () => {
             ].map((feature, i) => (
               <BlurFade key={feature.title} delay={i * 70} className={feature.span}>
                 <div
-                  className="ember-card ember-card-hover p-7 h-full"
+                  className={`ember-card ember-card-hover p-7 h-full${feature.featured ? ' card-shine' : ''}`}
                   style={feature.featured ? { boxShadow: 'inset 0 0 0 1px var(--brand-ring), var(--lift-md)' } : undefined}
                 >
                   <div className="flex items-center justify-between mb-4">
@@ -232,20 +244,28 @@ const Index = () => {
         </div>
       </section>
 
-      {/* Ticker strip — real product phrases, no logos */}
+      {/* Ticker strip — real product phrases, no logos. Odd muted, even acid. */}
       <Marquee
         duration={30}
         className="py-6 bg-deep"
         items={[
-          <span key="a" className="mono text-sm uppercase tracking-widest" style={{ color: 'var(--text-muted)' }}>One record</span>,
-          <span key="b" className="mono text-sm uppercase tracking-widest" style={{ color: 'var(--text-muted)' }}>CNIC-anchored</span>,
-          <span key="c" className="mono text-sm uppercase tracking-widest" style={{ color: 'var(--color-brand-300)' }}>Consent-governed</span>,
-          <span key="d" className="mono text-sm uppercase tracking-widest" style={{ color: 'var(--text-muted)' }}>Clinic OS</span>,
-          <span key="e" className="mono text-sm uppercase tracking-widest" style={{ color: 'var(--text-muted)' }}>Labs on rails</span>,
-          <span key="f" className="mono text-sm uppercase tracking-widest" style={{ color: 'var(--color-brand-300)' }}>Pharmacy-ready</span>,
-          <span key="g" className="mono text-sm uppercase tracking-widest" style={{ color: 'var(--text-muted)' }}>Immutable audit</span>,
-          <span key="h" className="mono text-sm uppercase tracking-widest" style={{ color: 'var(--text-muted)' }}>Patient-owned</span>,
-        ]}
+          'One record',
+          'CNIC-anchored',
+          'Consent-governed',
+          'Clinic OS',
+          'Labs on rails',
+          'Pharmacy-ready',
+          'Immutable audit',
+          'Patient-owned',
+        ].map((t, i) => (
+          <span
+            key={t}
+            className="mono text-sm uppercase tracking-widest"
+            style={{ color: i % 2 === 0 ? 'var(--text-muted)' : 'var(--color-brand-300)' }}
+          >
+            {t}
+          </span>
+        ))}
       />
 
       {/* Closing statement + CTA */}
@@ -254,7 +274,7 @@ const Index = () => {
           <BlurFade>
             <BlurText
               as="h2"
-              className="text-h2 max-w-3xl mb-10"
+              className="max-w-3xl mb-10 [font-size:clamp(34px,5vw,60px)] leading-[1.12] tracking-[-0.01em]"
               accentWord="talk"
               stagger={60}
             >

@@ -251,21 +251,8 @@
     font-variant-numeric: tabular-nums;
   }
 
-  /* Kinetic accent word — italic serif in the signal color. Solid color,
-     no gradient fill (gradient text is banned in this system). */
-  .accent-word {
-    font-style: italic;
-    color: var(--grad-text);
-  }
-
-  h1:hover .accent-word,
-  h2:hover .accent-word {
-    color: var(--color-brand-300);
-  }
-  [data-theme="light"] h1:hover .accent-word,
-  [data-theme="light"] h2:hover .accent-word {
-    color: var(--color-brand-500);
-  }
+  /* accent-word styles live in the de-slop pass (see .accent-word below
+     with transform/hover states) */
 
   /* Hairline card — rim + lift, never shadow alone on the dark canvas */
   .ember-card {
@@ -550,20 +537,134 @@
   }
   .pointer-glow:hover::before { opacity: 1; }
 
-  /* Line-mask reveal — headline lines rise out of a clipped mask on load
-     (motion-primitives grammar, CSS-only, reduced-motion collapses). */
+  /* Line-mask reveal — headline lines rise out of a clipped mask on load.
+     Padding trick: mask gets 0.16em headroom so serif descenders (y, p, g)
+     are never cropped; margin compensates so layout doesn't shift. */
   .reveal-line {
     display: block;
     overflow: hidden;
+    padding-bottom: 0.16em;
+    margin-bottom: -0.16em;
   }
   .reveal-line > * {
     display: block;
-    transform: translateY(110%);
+    transform: translateY(112%);
     animation: line-rise 0.9s var(--easing) forwards;
     animation-delay: calc(var(--line-i, 0) * 120ms + 80ms);
   }
   @keyframes line-rise {
     to { transform: translateY(0); }
+  }
+
+  /* Accent word — italic serif in signal color; leans + glows on heading hover */
+  .accent-word {
+    font-style: italic;
+    color: var(--grad-text);
+    transition: color var(--motion-medium) var(--easing),
+      transform var(--motion-medium) var(--easing),
+      text-shadow var(--motion-medium) var(--easing);
+  }
+  h1:hover .accent-word,
+  h2:hover .accent-word {
+    transform: skewX(-6deg) translateY(-2px);
+    text-shadow: 0 0 28px var(--brand-ring);
+    color: var(--color-brand-300);
+  }
+  [data-theme="light"] h1:hover .accent-word,
+  [data-theme="light"] h2:hover .accent-word {
+    color: var(--color-brand-500);
+  }
+
+  /* Mixed-type headline word — bold sans italic inside serif headlines
+     (editorial contrast move: serif body + black sans emphasis) */
+  .hot-word {
+    font-family: var(--font-nav);
+    font-weight: 800;
+    font-style: italic;
+    letter-spacing: -0.03em;
+  }
+
+  /* Acid block — the drenched moment: signal color IS the surface */
+  .acid-block {
+    background: linear-gradient(115deg, #c7ff2e 0%, #a7e302 60%, #25c77a 130%);
+    color: #041e23;
+  }
+  .acid-block .stat-cell + .stat-cell {
+    border-left-color: rgba(4, 30, 35, 0.18);
+  }
+
+  /* Floating pill navbar (premium standard: glass pill, hairline rim) */
+  .nav-shell {
+    position: fixed;
+    top: 16px;
+    left: 0;
+    right: 0;
+    z-index: 9999;
+    display: flex;
+    justify-content: center;
+    padding: 0 16px;
+    pointer-events: none;
+  }
+  .nav-pill {
+    pointer-events: auto;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    width: 100%;
+    max-width: 1120px;
+    border-radius: var(--radius-pill);
+    padding: 10px 12px 10px 20px;
+    background: color-mix(in srgb, var(--canvas) 72%, transparent);
+    backdrop-filter: blur(22px) saturate(1.4);
+    -webkit-backdrop-filter: blur(22px) saturate(1.4);
+    box-shadow:
+      inset 0 0 0 1px var(--hairline),
+      0 12px 40px -12px rgba(2, 12, 15, 0.55);
+    transition: box-shadow var(--motion-medium) var(--easing),
+      background var(--motion-medium) var(--easing);
+  }
+  .nav-pill--scrolled {
+    background: color-mix(in srgb, var(--canvas) 88%, transparent);
+    box-shadow:
+      inset 0 0 0 1px var(--hairline),
+      0 18px 50px -12px rgba(2, 12, 15, 0.7);
+  }
+
+  /* Nav link — slide underline + active dot */
+  .nav-link {
+    position: relative;
+    font-size: 14px;
+    font-weight: 500;
+    padding: 8px 12px;
+    border-radius: var(--radius-pill);
+    color: var(--text-muted);
+    transition: color var(--motion-fast) var(--easing),
+      background var(--motion-fast) var(--easing),
+      letter-spacing var(--motion-medium) var(--easing);
+  }
+  .nav-link:hover {
+    color: var(--text);
+    background: var(--chip);
+    letter-spacing: 0.03em;
+  }
+  .nav-link--active {
+    color: var(--text);
+  }
+  .nav-link--active::after {
+    content: "";
+    position: absolute;
+    left: 50%;
+    bottom: 1px;
+    width: 4px;
+    height: 4px;
+    border-radius: 50%;
+    transform: translateX(-50%);
+    background: var(--grad-text);
+  }
+
+  /* Heading hover: base transition for all h2 */
+  h2 {
+    transition: color var(--motion-fast) var(--easing);
   }
 
   /* Editorial row — hairline-divided list row (replaces icon-card grids). */

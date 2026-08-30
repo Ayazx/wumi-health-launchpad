@@ -1,12 +1,19 @@
 import { useState, useEffect } from 'react';
 import { Button } from '@/components/ui/button';
 import { Menu, X } from 'lucide-react';
-import { Link } from 'react-router-dom';
+import { Link, useLocation } from 'react-router-dom';
 import wumiLogo from '@/assets/wumi-logo-header.png';
 import { useAuth } from '@/hooks/useAuth';
 import { supabase } from '@/integrations/supabase/client';
 import ThemeToggle from '@/components/ThemeToggle';
 import { Magnetic } from '@/components/magic/Magnetic';
+
+const NAV_LINKS = [
+  { href: '/', label: 'Home' },
+  { href: '/about', label: 'About' },
+  { href: '/blog', label: 'Field Notes' },
+  { href: '/contact', label: 'Contact' },
+];
 
 const Header = () => {
   const [isMenuOpen, setIsMenuOpen] = useState(false);
@@ -15,6 +22,10 @@ const Header = () => {
   const [entered, setEntered] = useState(false);
   const { user, signOut } = useAuth();
   const [isAdmin, setIsAdmin] = useState(false);
+  const { pathname } = useLocation();
+
+  const isActive = (href: string) =>
+    href === '/' ? pathname === '/' : pathname.startsWith(href);
 
   useEffect(() => {
     // Entrance slide on first paint
@@ -83,59 +94,42 @@ const Header = () => {
     };
   }, [user]);
 
-  const navLinks = [
-    { href: '/', label: 'Home' },
-    { href: '/about', label: 'About' },
-    { href: '/blog', label: 'Field Notes' },
-    { href: '/contact', label: 'Contact' },
-  ];
-
   return (
     <header
-      className={`fixed top-0 left-0 right-0 z-[9999] transition-transform duration-medium ease-wumi ${isVisible ? 'translate-y-0' : '-translate-y-full'}`}
-      style={{
-        background: `color-mix(in srgb, var(--canvas) ${scrolled ? 82 : 60}%, transparent)`,
-        backdropFilter: `blur(${scrolled ? 20 : 12}px)`,
-        borderBottom: '1px solid var(--hairline)',
-        transform: entered ? undefined : 'translateY(-100%)',
-        transition: 'transform 700ms var(--easing), background 300ms var(--easing), backdrop-filter 300ms var(--easing)',
-      }}
+      className={`nav-shell ${entered && isVisible ? 'translate-y-0' : '-translate-y-full'}`}
+      style={{ transition: 'transform 700ms var(--easing)' }}
     >
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        <div className={`flex items-center justify-between transition-[height] duration-medium ease-wumi ${scrolled ? 'h-14' : 'h-20'}`}>
+      {/* Wrapper matches pill width so the mobile panel aligns with the pill */}
+      <div className="relative w-full max-w-[1120px]">
+        <div className={`nav-pill ${scrolled ? 'nav-pill--scrolled' : ''}`}>
           {/* Logo — pops on hover */}
-          <div className="flex-shrink-0">
-            <a href="/" className="flex items-center group" aria-label="Wumi Health — home">
-              <img
-                src={wumiLogo}
-                alt="Wumi Health"
-                className="h-12 w-auto transition-transform duration-medium ease-wumi group-hover:scale-[1.07] group-hover:-rotate-1 group-focus-visible:scale-[1.07]"
-                style={{ filter: 'drop-shadow(0 0 0px transparent)', transition: 'transform var(--motion-medium) var(--easing), filter var(--motion-medium) var(--easing)' }}
-                onMouseEnter={(e) => { e.currentTarget.style.filter = 'drop-shadow(0 0 14px rgba(0, 206, 201, 0.45))'; }}
-                onMouseLeave={(e) => { e.currentTarget.style.filter = 'drop-shadow(0 0 0px transparent)'; }}
-              />
-            </a>
-          </div>
+          <a href="/" className="group flex-shrink-0 flex items-center" aria-label="Wumi Health — home">
+            <img
+              src={wumiLogo}
+              alt="Wumi Health"
+              className="h-11 w-auto transition-transform duration-medium ease-wumi group-hover:scale-[1.07] group-hover:-rotate-1 group-focus-visible:scale-[1.07]"
+              style={{ filter: 'drop-shadow(0 0 0px transparent)', transition: 'transform var(--motion-medium) var(--easing), filter var(--motion-medium) var(--easing)' }}
+              onMouseEnter={(e) => { e.currentTarget.style.filter = 'drop-shadow(0 0 14px color-mix(in srgb, var(--signal-tide) 45%, transparent))'; }}
+              onMouseLeave={(e) => { e.currentTarget.style.filter = 'drop-shadow(0 0 0px transparent)'; }}
+            />
+          </a>
 
-          {/* Desktop Navigation */}
-          <nav className="hidden md:flex items-center space-x-8">
-            {navLinks.map((link, i) => (
-              <a key={link.href} href={link.href}
-                className="link-slide text-sm font-medium transition-colors duration-fast hover:text-mint-core"
-                style={{
-                  color: 'var(--text-muted)',
-                  transitionDelay: `${i * 40}ms`,
-                }}
-                onMouseEnter={(e) => { e.currentTarget.style.letterSpacing = '0.04em'; }}
-                onMouseLeave={(e) => { e.currentTarget.style.letterSpacing = '0em'; e.currentTarget.style.color = 'var(--text-muted)'; }}
+          {/* Desktop links — centered between logo and actions */}
+          <nav className="hidden md:flex items-center gap-1 mx-auto" aria-label="Primary">
+            {NAV_LINKS.map((link) => (
+              <Link
+                key={link.href}
+                to={link.href}
+                className={`nav-link ${isActive(link.href) ? 'nav-link--active' : ''}`}
+                aria-current={isActive(link.href) ? 'page' : undefined}
               >
                 {link.label}
-              </a>
+              </Link>
             ))}
           </nav>
 
-          {/* Theme toggle + Desktop CTA */}
-          <div className="hidden md:flex items-center space-x-3">
+          {/* Theme toggle + auth actions */}
+          <div className="hidden md:flex items-center gap-2 flex-shrink-0">
             <ThemeToggle />
             {user ? (
               <>
@@ -166,60 +160,82 @@ const Header = () => {
             )}
           </div>
 
-          {/* Mobile menu button */}
-          <div className="md:hidden flex items-center gap-1">
+          {/* Mobile: toggle + burger only */}
+          <div className="md:hidden flex items-center gap-1 flex-shrink-0 ml-auto">
             <ThemeToggle />
-            <Button variant="ghost" size="icon" onClick={() => setIsMenuOpen(!isMenuOpen)}>
+            <Button
+              variant="ghost"
+              size="icon"
+              aria-label={isMenuOpen ? 'Close menu' : 'Open menu'}
+              aria-expanded={isMenuOpen}
+              aria-controls="mobile-menu"
+              onClick={() => setIsMenuOpen(!isMenuOpen)}
+            >
               {isMenuOpen ? <X className="h-5 w-5" /> : <Menu className="h-5 w-5 icon-tumble" />}
             </Button>
           </div>
         </div>
 
-        {/* Mobile Navigation */}
+        {/* Mobile menu — glass dropdown below the pill */}
         {isMenuOpen && (
-          <div className="md:hidden pb-6" style={{ borderTop: '1px solid var(--hairline)' }}>
-            <div className="pt-4 space-y-1">
-              {navLinks.map((link, i) => (
-                <a key={link.href} href={link.href}
+          <div
+            id="mobile-menu"
+            className="md:hidden absolute inset-x-0 top-full mt-2 p-3"
+            style={{
+              pointerEvents: 'auto',
+              borderRadius: 'var(--radius-card)',
+              background: 'color-mix(in srgb, var(--canvas) 90%, transparent)',
+              backdropFilter: 'blur(22px) saturate(1.4)',
+              WebkitBackdropFilter: 'blur(22px) saturate(1.4)',
+              border: '1px solid var(--hairline)',
+              boxShadow: '0 18px 50px -12px color-mix(in srgb, var(--deep) 70%, transparent)',
+            }}
+          >
+            <nav aria-label="Mobile" className="space-y-1">
+              {NAV_LINKS.map((link, i) => (
+                <Link
+                  key={link.href}
+                  to={link.href}
                   onClick={() => setIsMenuOpen(false)}
-                  className="block px-3 py-2 font-medium rounded-lg transition-colors hover:bg-surface2"
+                  className="block px-3 py-2.5 font-medium rounded-lg transition-colors hover:bg-surface2"
                   style={{
-                    color: 'var(--text-muted)',
+                    color: isActive(link.href) ? 'var(--text)' : 'var(--text-muted)',
                     animation: `menu-rise 420ms var(--easing) ${i * 60}ms both`,
-                  }}>
+                  }}
+                >
                   {link.label}
-                </a>
+                </Link>
               ))}
               <style>{`@keyframes menu-rise { from { opacity: 0; transform: translateY(-8px); } to { opacity: 1; transform: translateY(0); } }`}</style>
-              <div className="pt-4 space-y-2 px-3">
-                {user ? (
-                  <>
-                    <Link to="/see-demo" className="block" onClick={() => setIsMenuOpen(false)}>
-                      <Button variant="outline" size="sm" className="w-full">Demo</Button>
+            </nav>
+            <div className="pt-3 mt-2 space-y-2 px-1" style={{ borderTop: '1px solid var(--hairline)' }}>
+              {user ? (
+                <>
+                  <Link to="/see-demo" className="block" onClick={() => setIsMenuOpen(false)}>
+                    <Button variant="outline" size="sm" className="w-full">Demo</Button>
+                  </Link>
+                  {isAdmin && (
+                    <Link to="/admin/access-requests" className="block" onClick={() => setIsMenuOpen(false)}>
+                      <Button variant="outline" size="sm" className="w-full">Admin</Button>
                     </Link>
-                    {isAdmin && (
-                      <Link to="/admin/access-requests" className="block" onClick={() => setIsMenuOpen(false)}>
-                        <Button variant="outline" size="sm" className="w-full">Admin</Button>
-                      </Link>
-                    )}
-                    <div className="px-3 py-2 text-sm" style={{ color: 'var(--text-muted)' }}>
-                      {user.email}
-                    </div>
-                    <Button variant="outline" size="sm" className="w-full" onClick={signOut}>
-                      Sign Out
-                    </Button>
-                  </>
-                ) : (
-                  <>
-                    <Link to="/signin" className="block" onClick={() => setIsMenuOpen(false)}>
-                      <Button variant="outline" size="sm" className="w-full">Sign In</Button>
-                    </Link>
-                    <Link to="/request-demo" className="block" onClick={() => setIsMenuOpen(false)}>
-                      <Button variant="hero" size="sm" className="w-full">Request Demo</Button>
-                    </Link>
-                  </>
-                )}
-              </div>
+                  )}
+                  <div className="px-3 py-2 text-sm truncate" style={{ color: 'var(--text-muted)' }}>
+                    {user.email}
+                  </div>
+                  <Button variant="outline" size="sm" className="w-full" onClick={signOut}>
+                    Sign Out
+                  </Button>
+                </>
+              ) : (
+                <>
+                  <Link to="/signin" className="block" onClick={() => setIsMenuOpen(false)}>
+                    <Button variant="outline" size="sm" className="w-full">Sign In</Button>
+                  </Link>
+                  <Link to="/request-demo" className="block" onClick={() => setIsMenuOpen(false)}>
+                    <Button variant="hero" size="sm" className="w-full">Request Demo</Button>
+                  </Link>
+                </>
+              )}
             </div>
           </div>
         )}
