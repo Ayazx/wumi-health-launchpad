@@ -41,10 +41,9 @@ export function BlurText({ children, className, delay = 0, stagger = 40, as = 's
     { ref: ref as never, className, 'aria-label': children },
     words.map((word, i) => {
       const isAccent = accentWord && word.replace(/[.,—]/g, '') === accentWord;
-      return (
+      return [
         <span
           key={i}
-          aria-hidden="true"
           className={isAccent ? 'accent-word' : undefined}
           style={{
             display: 'inline-block',
@@ -53,12 +52,12 @@ export function BlurText({ children, className, delay = 0, stagger = 40, as = 's
             transform: shown ? 'translateY(0)' : 'translateY(14px)',
             transition: `opacity 640ms var(--easing) ${delay + i * stagger}ms, filter 640ms var(--easing) ${delay + i * stagger}ms, transform 640ms var(--easing) ${delay + i * stagger}ms`,
             willChange: 'opacity, filter, transform',
-            marginRight: '0.26em',
           }}
         >
           {word}
-        </span>
-      );
+        </span>,
+        i < words.length - 1 ? ' ' : null,
+      ];
     })
   );
 }

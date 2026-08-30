@@ -81,12 +81,6 @@ const Index = () => {
             ].map((row, i) => (
               <BlurFade key={row.num} delay={i * 90}>
                 <div className="edit-row group">
-                  <span
-                    className="edit-row__num group-hover:text-brand-core transition-colors duration-fast"
-                    style={{ fontSize: 15, fontWeight: 600 }}
-                  >
-                    {row.num}
-                  </span>
                   <div>
                     <span className="inline-icon-row mb-3">
                       <row.icon />
@@ -161,15 +155,9 @@ const Index = () => {
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative">
           <BlurFade>
             <div className="acid-block rounded-card p-12 md:p-16">
-              <p
-                className="mono text-sm font-semibold mb-10"
-                style={{ color: 'rgba(4, 30, 35, 0.72)' }}
-              >
-                Built in the open · measured against the repository
-              </p>
               <div className="grid grid-cols-2 md:grid-cols-4">
                 {[
-                  { value: 6, suffix: '/13', label: 'Build phases closed' },
+                  { value: 6, suffix: '/13', label: 'Build phases closed', meta: 'measured against the repository' },
                   { value: 40, label: 'Tables under row-level security' },
                   { value: 748, label: 'Database security assertions passing' },
                   { value: 26, label: 'Tables with immutable audit' },
@@ -179,12 +167,13 @@ const Index = () => {
                       <NumberFlow
                         value={s.value}
                         className="mono text-6xl md:text-7xl font-medium mb-3"
-                        style={{ color: '#041e23' }}
+                        style={{ color: 'var(--acid-ink)' }}
                         suffix={s.suffix}
                         transformTiming={{ duration: 900, easing: 'cubic-bezier(0.22, 1, 0.36, 1)' }}
                       />
-                      <div className="text-sm mt-2" style={{ color: 'rgba(4, 30, 35, 0.72)' }}>
+                      <div className="text-sm mt-2" style={{ color: 'var(--acid-ink-muted)' }}>
                         {s.label}
+                        {s.meta && <span className="mono text-xs block mt-1">{s.meta}</span>}
                       </div>
                     </div>
                   </BlurFade>
@@ -198,18 +187,25 @@ const Index = () => {
       {/* Modules — bento, inline icons, varied spans */}
       <section className="py-section">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-          <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 mb-12">
-            <BlurFade className="lg:col-span-5">
-              <BlurText as="h2" className="text-h2" accentWord="live">
-                What's live today
-              </BlurText>
-            </BlurFade>
-            <BlurFade delay={100} className="lg:col-span-6 lg:col-start-7 self-end">
-              <p className="text-lead" style={{ color: 'var(--text-muted)' }}>
-                Six of thirteen phases closed. Each new module inherits the same security core —
-                scheduling, billing, messaging and analytics are next, and not claimed as shipped.
-              </p>
-            </BlurFade>
+          {/* Different header device than value section: hairline-topped, h2 left,
+              mono annotation right — no copy-paste rhythm */}
+          <div className="border-t pt-10 mb-12" style={{ borderColor: 'var(--hairline)' }}>
+            <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-end">
+              <BlurFade className="lg:col-span-6">
+                <BlurText as="h2" className="text-h2" accentWord="live">
+                  What's live today
+                </BlurText>
+              </BlurFade>
+              <BlurFade delay={100} className="lg:col-span-5 lg:col-start-8">
+                <p className="text-lead mb-3" style={{ color: 'var(--text-muted)' }}>
+                  Six of thirteen phases closed. Each new module inherits the same security core —
+                  scheduling, billing, messaging and analytics are next, and not claimed as shipped.
+                </p>
+                <p className="mono text-xs" style={{ color: 'var(--grad-text)' }}>
+                  security core inherited by every module
+                </p>
+              </BlurFade>
+            </div>
           </div>
 
           <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-6 gap-5">
@@ -268,8 +264,11 @@ const Index = () => {
         ))}
       />
 
-      {/* Closing statement + CTA */}
+      {/* Closing statement + CTA — gets the tide-glow atmosphere */}
       <section className="py-section bg-band grain relative overflow-hidden">
+        <div className="absolute inset-0 pointer-events-none" aria-hidden="true">
+          <div className="spotlight spotlight--a" style={{ opacity: 0.8 }}></div>
+        </div>
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative">
           <BlurFade>
             <BlurText
@@ -283,7 +282,7 @@ const Index = () => {
             <div className="flex flex-col sm:flex-row items-start gap-6">
               <Magnetic strength={9}>
                 <Link to="/request-demo">
-                  <Button variant="hero" size="xl" className="group">
+                  <Button variant="hero" size="xl" className="group btn-shine">
                     Request a demo
                     <ArrowRight className="ml-1 h-5 w-5 transition-transform group-hover:translate-x-1" />
                   </Button>

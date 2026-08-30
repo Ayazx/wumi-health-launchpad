@@ -13,6 +13,7 @@ import {
   Users,
 } from 'lucide-react';
 import { BlurFade } from '@/components/magic/BlurFade';
+import { BlurText } from '@/components/magic/BlurText';
 
 /* Product preview: an honest interface mock of the clinic OS, not a
    screenshot and not a claims surface. Data shown is illustrative. */
@@ -91,16 +92,20 @@ const DashboardPreview = () => {
     <section className="py-section relative overflow-hidden" aria-label="Product preview">
       <div className="absolute inset-0 bg-grid opacity-40 pointer-events-none"></div>
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative">
-        <BlurFade className="text-center mb-12">
-          <div className="eyebrow-chip mb-5">Inside the product</div>
-          <h2 className="text-h2 mb-6" style={{ color: 'var(--text)' }}>
-            One screen where the <span className="accent-word">whole clinic</span> meets
-          </h2>
-          <p className="text-lead max-w-3xl mx-auto" style={{ color: 'var(--text-muted)' }}>
-            Check-in, encounters, lab results and dispensing — every rail writes to the same
-            patient-owned record, each entry consent-checked and audited.
-          </p>
-        </BlurFade>
+        <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 mb-12">
+          <BlurFade className="lg:col-span-7">
+            <p className="mono text-xs mb-5" style={{ color: 'var(--text-muted)' }}>Inside the product</p>
+            <BlurText as="h2" className="text-h2 mb-6" accentWord="clinic">
+              One screen where the whole clinic meets
+            </BlurText>
+          </BlurFade>
+          <BlurFade delay={120} className="lg:col-span-4 lg:col-start-9 self-end">
+            <p className="text-lead" style={{ color: 'var(--text-muted)' }}>
+              Check-in, encounters, lab results and dispensing — every rail writes to the same
+              patient-owned record, each entry consent-checked and audited.
+            </p>
+          </BlurFade>
+        </div>
 
         <BlurFade delay={120}>
           <Tilt max={2.5} className="max-w-5xl mx-auto">

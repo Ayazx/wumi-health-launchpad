@@ -35,17 +35,15 @@ const Header = () => {
 
   useEffect(() => {
     let lastScrollY = window.scrollY;
-    let timeoutId: ReturnType<typeof setTimeout>;
 
     const handleScroll = () => {
       const currentScrollY = window.scrollY;
-      clearTimeout(timeoutId);
 
+      // Re-show only on scroll-up or near top — no mid-scroll resurrection
       if (currentScrollY < lastScrollY || currentScrollY < 100) {
         setIsVisible(true);
       } else if (Math.abs(currentScrollY - lastScrollY) > 10) {
         setIsVisible(false);
-        timeoutId = setTimeout(() => setIsVisible(true), 600);
       }
 
       setScrolled(currentScrollY > 24);
@@ -55,7 +53,6 @@ const Header = () => {
     window.addEventListener('scroll', handleScroll, { passive: true });
     return () => {
       window.removeEventListener('scroll', handleScroll);
-      clearTimeout(timeoutId);
     };
   }, []);
 
@@ -204,10 +201,9 @@ const Header = () => {
                   }}
                 >
                   {link.label}
-                </Link>
-              ))}
-              <style>{`@keyframes menu-rise { from { opacity: 0; transform: translateY(-8px); } to { opacity: 1; transform: translateY(0); } }`}</style>
-            </nav>
+                 </Link>
+               ))}
+             </nav>
             <div className="pt-3 mt-2 space-y-2 px-1" style={{ borderTop: '1px solid var(--hairline)' }}>
               {user ? (
                 <>

@@ -82,6 +82,7 @@
   --font-family: 'Satoshi', 'Inter', system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial;
   --font-nav: 'Satoshi', 'Inter', system-ui, sans-serif;
   --h1-size: clamp(42px, 5.4vw, 64px);
+  --h1-size-hero: clamp(48px, 6.8vw, 92px);
   --h2-size: clamp(30px, 4vw, 48px);
   --h3-size: 22px;
   --lead-size: 18px;
@@ -587,10 +588,21 @@
   /* Acid block — the drenched moment: signal color IS the surface */
   .acid-block {
     background: linear-gradient(115deg, #c7ff2e 0%, #a7e302 60%, #25c77a 130%);
-    color: #041e23;
+    color: var(--acid-ink);
+  }
+  :root {
+    --acid-ink: #041e23;
+    --acid-ink-muted: rgba(4, 30, 35, 0.72);
   }
   .acid-block .stat-cell + .stat-cell {
     border-left-color: rgba(4, 30, 35, 0.18);
+  }
+  /* Mobile: cells 1 and 3 sit at the container edge — no kiss border */
+  @media (max-width: 767px) {
+    .stat-cell:nth-child(odd) {
+      border-left: none;
+      padding-left: 0;
+    }
   }
 
   /* Floating pill navbar (premium standard: glass pill, hairline rim) */
@@ -639,13 +651,11 @@
     border-radius: var(--radius-pill);
     color: var(--text-muted);
     transition: color var(--motion-fast) var(--easing),
-      background var(--motion-fast) var(--easing),
-      letter-spacing var(--motion-medium) var(--easing);
+      background var(--motion-fast) var(--easing);
   }
   .nav-link:hover {
     color: var(--text);
     background: var(--chip);
-    letter-spacing: 0.03em;
   }
   .nav-link--active {
     color: var(--text);
@@ -667,27 +677,22 @@
     transition: color var(--motion-fast) var(--easing);
   }
 
-  /* Editorial row — hairline-divided list row (replaces icon-card grids). */
+  /* Editorial row — hairline-divided list row (replaces icon-card grids).
+     Two columns: title-block / description. Numbers live on the rail only. */
   .edit-row {
     display: grid;
-    grid-template-columns: 56px 1fr;
-    gap: 20px;
+    grid-template-columns: 1fr;
+    gap: 12px;
     padding: 28px 0;
     border-top: 1px solid var(--hairline);
     transition: background var(--motion-fast) var(--easing);
   }
   @media (min-width: 768px) {
     .edit-row {
-      grid-template-columns: 96px minmax(0, 5fr) minmax(0, 7fr);
+      grid-template-columns: minmax(0, 5fr) minmax(0, 7fr);
       gap: 32px;
       align-items: baseline;
     }
-  }
-  .edit-row__num {
-    font-family: 'JetBrains Mono', monospace;
-    font-size: 13px;
-    color: var(--grad-text);
-    font-variant-numeric: tabular-nums;
   }
 
   /* Oversized stat row — mono numerals, hairline separators, no boxes. */
@@ -729,35 +734,37 @@
   }
 
   /* Timeline rail — real sequence, staggered, mono numbers */
-  .rail-step {
-    position: relative;
-    padding-left: 44px;
-    padding-bottom: 40px;
-  }
-  .rail-step:last-child { padding-bottom: 0; }
-  .rail-step::before {
-    content: "";
-    position: absolute;
-    left: 11px;
-    top: 26px;
-    bottom: -4px;
-    width: 1px;
-    background: var(--hairline);
-  }
-  .rail-step:last-child::before { display: none; }
+  /* Rail step number — oversized so it never rhymes with editorial rows */
   .rail-step__num {
     position: absolute;
     left: 0;
     top: 0;
     font-family: 'JetBrains Mono', monospace;
-    font-size: 12px;
-    width: 23px;
-    height: 23px;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    border-radius: 50%;
+    font-size: 30px;
+    font-weight: 600;
+    width: auto;
+    height: auto;
     color: var(--grad-text);
-    background: var(--chip);
+    background: transparent;
+  }
+  .rail-step {
+    position: relative;
+    padding-left: 56px;
+    padding-bottom: 40px;
+  }
+  .rail-step::before {
+    content: "";
+    position: absolute;
+    left: 14px;
+    top: 42px;
+    bottom: -4px;
+    width: 1px;
+    background: var(--hairline);
+  }
+  .rail-step:last-child::before { display: none; }
+
+  @keyframes menu-rise {
+    from { opacity: 0; transform: translateY(-8px); }
+    to { opacity: 1; transform: translateY(0); }
   }
 }

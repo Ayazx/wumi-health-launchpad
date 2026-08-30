@@ -108,12 +108,12 @@ const Hero = ({ variant = 'trust' }: HeroProps) => {
             top: `${glow.y}%`,
             transform: 'translate(-50%, -50%)',
             filter: 'blur(110px)',
-            background: 'radial-gradient(circle, rgba(0,206,201,0.13), transparent 65%)',
+            background: 'radial-gradient(circle, color-mix(in srgb, var(--signal-tide) 13%, transparent), transparent 65%)',
           }}
         />
         <div
           className="absolute w-[480px] h-[300px] bottom-[-120px] left-[-100px]"
-          style={{ filter: 'blur(100px)', background: 'radial-gradient(circle, rgba(199,255,46,0.06), transparent 70%)' }}
+          style={{ filter: 'blur(100px)', background: 'radial-gradient(circle, color-mix(in srgb, var(--color-brand-core) 6%, transparent), transparent 70%)' }}
         />
       </div>
 
@@ -124,7 +124,7 @@ const Hero = ({ variant = 'trust' }: HeroProps) => {
             Pakistan-first · MENA next · pre-seed build
           </p>
 
-          <h1 className="text-h1 max-w-5xl leading-[1.04] mb-8" style={{ color: 'var(--text)', fontSize: 'clamp(48px, 6.8vw, 92px)' }}>
+          <h1 className="text-h1 max-w-5xl leading-[1.04] mb-8" style={{ color: 'var(--text)', fontSize: 'var(--h1-size-hero)' }}>
             {content.lines.map((line, i) => (
               <span className="reveal-line" key={i}>
                 <span style={{ '--line-i': i } as React.CSSProperties}>{line}{' '}</span>

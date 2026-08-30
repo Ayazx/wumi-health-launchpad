@@ -1,9 +1,12 @@
 import { Button } from '@/components/ui/button';
 import wumiLogo from '@/assets/wumi-logo-header.png';
+import { BlurFade } from '@/components/magic/BlurFade';
 import { Link } from 'react-router-dom';
-import { ArrowRight } from 'lucide-react';
+import { ArrowRight, Twitter } from 'lucide-react';
 
 const Footer = () => {
+  const year = new Date().getFullYear();
+
   return (
     <footer className="relative overflow-hidden" style={{ background: 'var(--deep)', borderTop: '1px solid var(--hairline)' }}>
       <div className="absolute top-0 left-0 right-0 h-px" style={{ background: 'linear-gradient(to right, transparent, var(--brand-ring), transparent)' }}></div>
@@ -33,50 +36,82 @@ const Footer = () => {
         </div>
       </div>
 
-      {/* Footer Links */}
-      <div style={{ borderTop: '1px solid var(--hairline)' }}>
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12">
-          <div className="grid grid-cols-1 md:grid-cols-4 gap-8">
-            {/* Company Info */}
-            <div className="md:col-span-2">
-              <img src={wumiLogo} alt="Wumi Health" className="h-8 w-auto mb-4" />
-              <p className="max-w-md text-body leading-relaxed" style={{ color: 'var(--text-muted)' }}>
-                The clinic operating system for Pakistan — one consent-governed health record
-                anchored to each patient's CNIC, with labs and pharmacies on the same rails.
+      {/* Colophon */}
+      <BlurFade>
+        <div style={{ borderTop: '1px solid var(--hairline)' }}>
+          <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12 md:py-16">
+            <div className="grid grid-cols-1 md:grid-cols-12 gap-10 md:gap-8">
+              {/* Brand block */}
+              <div className="md:col-span-6">
+                <Link to="/" className="inline-block" aria-label="Wumi Health home">
+                  <img src={wumiLogo} alt="Wumi Health" className="h-8 w-auto" />
+                </Link>
+                <p className="mt-4 max-w-md text-body leading-relaxed" style={{ color: 'var(--text-muted)' }}>
+                  One consent-governed health record for every Pakistani patient —
+                  with labs and pharmacies on the same rails.
+                </p>
+                <p
+                  className="mt-5 text-xs tracking-wider"
+                  style={{ fontFamily: "'JetBrains Mono', monospace", color: 'var(--text-muted)' }}
+                >
+                  Pre-seed build · 6/13 phases closed · Pakistan-first
+                </p>
+              </div>
+
+              {/* Product */}
+              <nav className="md:col-span-3" aria-label="Product">
+                <h3
+                  className="mb-4 text-xs font-semibold uppercase tracking-wider"
+                  style={{ fontFamily: "'JetBrains Mono', monospace", color: 'var(--text)' }}
+                >
+                  Product
+                </h3>
+                <ul className="space-y-3">
+                  <li><Link to="/" className="link-slide text-sm hover:[color:var(--text)] transition-colors" style={{ color: 'var(--text-muted)' }}>Home</Link></li>
+                  <li><Link to="/blog" className="link-slide text-sm hover:[color:var(--text)] transition-colors" style={{ color: 'var(--text-muted)' }}>Field Notes</Link></li>
+                  <li><Link to="/join-waitlist" className="link-slide text-sm hover:[color:var(--text)] transition-colors" style={{ color: 'var(--text-muted)' }}>Join the Waitlist</Link></li>
+                  <li><Link to="/request-demo" className="link-slide text-sm hover:[color:var(--text)] transition-colors" style={{ color: 'var(--text-muted)' }}>Request a Demo</Link></li>
+                </ul>
+              </nav>
+
+              {/* Company */}
+              <nav className="md:col-span-3" aria-label="Company">
+                <h3
+                  className="mb-4 text-xs font-semibold uppercase tracking-wider"
+                  style={{ fontFamily: "'JetBrains Mono', monospace", color: 'var(--text)' }}
+                >
+                  Company
+                </h3>
+                <ul className="space-y-3">
+                  <li><Link to="/about" className="link-slide text-sm hover:[color:var(--text)] transition-colors" style={{ color: 'var(--text-muted)' }}>About</Link></li>
+                  <li><Link to="/contact" className="link-slide text-sm hover:[color:var(--text)] transition-colors" style={{ color: 'var(--text-muted)' }}>Contact</Link></li>
+                </ul>
+              </nav>
+            </div>
+
+            {/* Connect + utility */}
+            <div className="mt-12 pt-8 flex flex-col sm:flex-row justify-between items-start sm:items-center gap-6" style={{ borderTop: '1px solid var(--hairline)' }}>
+              <div className="flex flex-wrap items-center gap-x-6 gap-y-3">
+                <a
+                  href="https://x.com/WumiHealth"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  aria-label="Wumi Health on X"
+                  className="link-slide icon-nudge inline-flex items-center gap-2 text-sm hover:[color:var(--text)] transition-colors"
+                  style={{ color: 'var(--text-muted)' }}
+                >
+                  <Twitter className="h-4 w-4" aria-hidden="true" />
+                  @WumiHealth
+                </a>
+                <p className="text-sm" style={{ color: 'var(--text-muted)' }}>Made in Pakistan</p>
+              </div>
+              <p className="text-sm" style={{ color: 'var(--text-muted)' }}>
+                © {year} Wumi Health. All rights reserved.
               </p>
             </div>
-
-            {/* Quick Links */}
-            <div>
-              <h3 className="font-semibold mb-4 text-sm uppercase tracking-widest" style={{ color: 'var(--text)' }}>Company</h3>
-              <ul className="space-y-2" style={{ color: 'var(--text-muted)' }}>
-                <li><a href="/about" className="link-slide hover:text-mint-core transition-colors">About</a></li>
-                <li><a href="/blog" className="link-slide hover:text-mint-core transition-colors">Field Notes</a></li>
-                <li><a href="/contact" className="link-slide hover:text-mint-core transition-colors">Contact</a></li>
-              </ul>
-            </div>
-
-            {/* Support */}
-            <div>
-              <h3 className="font-semibold mb-4 text-sm uppercase tracking-widest" style={{ color: 'var(--text)' }}>Get Involved</h3>
-              <ul className="space-y-2" style={{ color: 'var(--text-muted)' }}>
-                <li><Link to="/join-waitlist" className="link-slide hover:text-mint-core transition-colors">Join the Waitlist</Link></li>
-                <li><Link to="/request-demo" className="link-slide hover:text-mint-core transition-colors">Request a Demo</Link></li>
-                <li><Link to="/contact" className="link-slide hover:text-mint-core transition-colors">Partnerships</Link></li>
-              </ul>
-            </div>
-          </div>
-
-          <div className="mt-10 pt-8 flex flex-col md:flex-row justify-between items-center gap-4" style={{ borderTop: '1px solid var(--hairline)' }}>
-            <p className="text-sm" style={{ color: 'var(--text-muted)' }}>
-              © 2026 Wumi Health. All rights reserved.
-            </p>
-            <p className="text-sm" style={{ color: 'var(--text-muted)' }}>
-              Built in Pakistan · Patient records owned by patients
-            </p>
           </div>
         </div>
-      </div>
+      </BlurFade>
     </footer>
   );
 };
