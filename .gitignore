@@ -25,3 +25,5 @@ dist-ssr
 
 screens
 wumi-os/
+preview/
+.playwright-mcp/
