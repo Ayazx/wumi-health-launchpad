@@ -9,9 +9,9 @@ import ThemeToggle from '@/components/ThemeToggle';
 import { Magnetic } from '@/components/magic/Magnetic';
 
 const NAV_LINKS = [
-  { href: '/', label: 'Home' },
+  { href: '/', label: 'Product' },
+  { href: '/security', label: 'Security' },
   { href: '/about', label: 'About' },
-  { href: '/blog', label: 'Field Notes' },
   { href: '/contact', label: 'Contact' },
 ];
 
@@ -130,7 +130,7 @@ const Header = () => {
             <ThemeToggle />
             {user ? (
               <>
-                <Link to="/see-demo">
+                <Link to="/request-demo">
                   <Button variant="ghost" size="sm">Demo</Button>
                 </Link>
                 {isAdmin && (
@@ -150,7 +150,7 @@ const Header = () => {
                 </Link>
                 <Magnetic strength={6}>
                   <Link to="/request-demo">
-                    <Button variant="hero" size="sm">Request Demo</Button>
+                    <Button variant="hero" size="sm">Request a demo</Button>
                   </Link>
                 </Magnetic>
               </>
@@ -207,7 +207,7 @@ const Header = () => {
             <div className="pt-3 mt-2 space-y-2 px-1" style={{ borderTop: '1px solid var(--hairline)' }}>
               {user ? (
                 <>
-                  <Link to="/see-demo" className="block" onClick={() => setIsMenuOpen(false)}>
+                  <Link to="/request-demo" className="block" onClick={() => setIsMenuOpen(false)}>
                     <Button variant="outline" size="sm" className="w-full">Demo</Button>
                   </Link>
                   {isAdmin && (
@@ -228,7 +228,7 @@ const Header = () => {
                     <Button variant="outline" size="sm" className="w-full">Sign In</Button>
                   </Link>
                   <Link to="/request-demo" className="block" onClick={() => setIsMenuOpen(false)}>
-                    <Button variant="hero" size="sm" className="w-full">Request Demo</Button>
+                    <Button variant="hero" size="sm" className="w-full">Request a demo</Button>
                   </Link>
                 </>
               )}

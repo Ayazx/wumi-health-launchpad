@@ -96,7 +96,7 @@ const DashboardPreview = () => {
           <BlurFade className="lg:col-span-7">
             <p className="mono text-xs mb-5" style={{ color: 'var(--text-muted)' }}>Inside the product</p>
             <BlurText as="h2" className="text-h2 mb-6" accentWord="clinic">
-              One screen where the whole clinic meets
+              One screen. The whole clinic.
             </BlurText>
           </BlurFade>
           <BlurFade delay={120} className="lg:col-span-4 lg:col-start-9 self-end">

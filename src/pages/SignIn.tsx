@@ -58,7 +58,7 @@ const SignIn = () => {
       description: 'You have been signed in.',
     });
 
-    navigate('/see-demo');
+    navigate('/');
   };
 
   const resendVerification = async () => {

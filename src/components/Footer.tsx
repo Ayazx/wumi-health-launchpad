@@ -18,15 +18,14 @@ const Footer = () => {
             Bring your clinic onto the <span className="accent-word">record</span>
           </h2>
           <p className="text-lead max-w-2xl mx-auto" style={{ color: 'var(--text-muted)' }}>
-            Join the waitlist for early access — the first cohort of clinics goes live once
-            the pharmacy vertical closes.
+            See a live product and the security posture behind it — 20 minutes, your clinic's actual day.
           </p>
         </div>
 
         <div className="flex flex-col sm:flex-row gap-4 justify-center">
           <Button variant="hero" size="lg" className="group" asChild>
-            <Link to="/join-waitlist">
-              Join the Waitlist
+            <Link to="/request-demo">
+              Request a demo
               <ArrowRight className="ml-2 h-5 w-5 transition-transform group-hover:translate-x-1" />
             </Link>
           </Button>
@@ -54,7 +53,7 @@ const Footer = () => {
                   className="mt-5 text-xs tracking-wider"
                   style={{ fontFamily: "'JetBrains Mono', monospace", color: 'var(--text-muted)' }}
                 >
-                  Pre-seed build · 6/13 phases closed · Pakistan-first
+                  Pre-seed build · 6 of 13 phases closed · Pakistan first
                 </p>
               </div>
 
@@ -67,10 +66,9 @@ const Footer = () => {
                   Product
                 </h3>
                 <ul className="space-y-3">
-                  <li><Link to="/" className="link-slide text-sm hover:[color:var(--text)] transition-colors" style={{ color: 'var(--text-muted)' }}>Home</Link></li>
-                  <li><Link to="/blog" className="link-slide text-sm hover:[color:var(--text)] transition-colors" style={{ color: 'var(--text-muted)' }}>Field Notes</Link></li>
-                  <li><Link to="/join-waitlist" className="link-slide text-sm hover:[color:var(--text)] transition-colors" style={{ color: 'var(--text-muted)' }}>Join the Waitlist</Link></li>
-                  <li><Link to="/request-demo" className="link-slide text-sm hover:[color:var(--text)] transition-colors" style={{ color: 'var(--text-muted)' }}>Request a Demo</Link></li>
+                  <li><Link to="/" className="link-slide text-sm hover:[color:var(--text)] transition-colors" style={{ color: 'var(--text-muted)' }}>Product</Link></li>
+                  <li><Link to="/security" className="link-slide text-sm hover:[color:var(--text)] transition-colors" style={{ color: 'var(--text-muted)' }}>Security</Link></li>
+                  <li><Link to="/request-demo" className="link-slide text-sm hover:[color:var(--text)] transition-colors" style={{ color: 'var(--text-muted)' }}>Request a demo</Link></li>
                 </ul>
               </nav>
 

@@ -12,7 +12,7 @@ export default function AuthCallback() {
       
       if (session) {
         // User is signed in, redirect to demo page
-        navigate('/see-demo');
+        navigate('/');
       } else {
         // No session, redirect to sign in
         navigate('/signin');
@@ -25,7 +25,7 @@ export default function AuthCallback() {
     // Also listen for auth state changes
     const { data: { subscription } } = supabase.auth.onAuthStateChange((event, session) => {
       if (event === 'SIGNED_IN' && session) {
-        navigate('/see-demo');
+        navigate('/');
       }
     });
 

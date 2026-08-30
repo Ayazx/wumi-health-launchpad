@@ -24,13 +24,13 @@ type HeroCopy = Record<
 const heroContent: HeroCopy = {
   trust: {
     lines: [
-      <>One <span className="hot-word">record</span> for</>,
-      <>every Pakistani patient</>,
+      <>Every clinic, lab, and pharmacy</>,
+      <>writes to one record the patient <span className="hot-word">owns</span>.</>,
     ],
     subheadline:
-      "One consent-governed record anchored to each patient's CNIC. Clinics, labs and pharmacy write to it. The patient owns it.",
-    primaryCta: 'Join the Waitlist',
-    secondaryCta: 'See How It Works',
+      'Wumi is health records infrastructure for Pakistan — consent-governed, CNIC-anchored, enforced in the database itself.',
+    primaryCta: 'Request a demo',
+    secondaryCta: "See what's live",
   },
   urgency: {
     lines: [
@@ -39,19 +39,19 @@ const heroContent: HeroCopy = {
       <><span className="hot-word">shopping bag</span></>,
     ],
     subheadline:
-      'Records travel by hand — or not at all. Every encounter, lab result and prescription lands on one CNIC-anchored record the patient owns and controls.',
-    primaryCta: 'Join the Waitlist',
-    secondaryCta: 'See How It Works',
+      'Records travel by hand — or not at all. Wumi anchors every encounter, lab result and prescription to one record the patient owns.',
+    primaryCta: 'Request a demo',
+    secondaryCta: "See what's live",
   },
   clinician: {
     lines: [
-      <>The clinic OS built</>,
-      <><span className="hot-word">with clinicians,</span></>,
-      <>not just for them</>,
+      <>A clinic OS</>,
+      <>a physician <span className="hot-word">co-founds</span>,</>,
+      <>engineers ship</>,
     ],
     subheadline:
       'Co-founded by a practicing physician. Encounters, e-prescribing, test orders and structured lab results run in one consent-governed loop.',
-    primaryCta: 'Join the Waitlist',
+    primaryCta: 'Request a demo',
     secondaryCta: 'Meet the Team',
   },
 };
@@ -141,14 +141,14 @@ const Hero = ({ variant = 'trust' }: HeroProps) => {
           <div className="flex flex-col sm:flex-row items-start gap-6 mb-14">
             <Magnetic strength={9}>
               <Button variant="hero" size="xl" className="group pointer-events-auto" asChild>
-                <Link to="/join-waitlist">
+                <Link to="/request-demo">
                   {content.primaryCta}
                   <ArrowRight className="ml-1 h-5 w-5 transition-transform group-hover:translate-x-1" />
                 </Link>
               </Button>
             </Magnetic>
             <Link
-              to="/see-demo"
+              to="/security"
               className="link-slide inline-flex items-center text-base font-medium py-3 pointer-events-auto"
               style={{ color: 'var(--text)' }}
             >
@@ -161,7 +161,7 @@ const Hero = ({ variant = 'trust' }: HeroProps) => {
           <div className="mono text-xs flex flex-wrap items-center gap-x-5 gap-y-2" style={{ color: 'var(--text-muted)' }}>
             <span className="flex items-center">
               <span className="status-dot mr-2.5" style={{ background: 'var(--color-brand-300)', animation: 'pulse-dot 2.4s var(--easing) infinite' }} />
-              6/13 phases closed
+              6 of 13 phases closed
             </span>
             <span aria-hidden="true" className="w-px h-3 shrink-0" style={{ background: 'var(--text-muted)', opacity: 0.35 }} />
             <span>RLS on every table</span>

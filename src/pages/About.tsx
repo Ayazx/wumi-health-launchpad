@@ -1,6 +1,5 @@
 import { Link } from 'react-router-dom';
 import { ArrowRight } from 'lucide-react';
-import NumberFlow from '@number-flow/react';
 import Header from '@/components/Header';
 import Footer from '@/components/Footer';
 import { Button } from '@/components/ui/button';
@@ -39,13 +38,6 @@ const problems = [
     title: 'Lab results never reach the record',
     body: 'A report gets printed, handed over, filed at home. The treating clinician may never see it — and the next one certainly won’t.',
   },
-];
-
-const build = [
-  { value: 748, suffix: '', label: 'database security assertions' },
-  { value: 26, suffix: '', label: 'tables with immutable audit' },
-  { value: 40, suffix: '', label: 'tables under row-level security' },
-  { value: 6, suffix: '/13', label: 'build phases closed — honest roadmap for the rest' },
 ];
 
 const About = () => {
@@ -87,8 +79,8 @@ const About = () => {
                 </BlurText>
                 <BlurFade delay={200}>
                   <p className="text-lead max-w-md" style={{ color: 'var(--text-muted)' }}>
-                    Pakistan has world-class clinicians and world-class engineers. Between
-                    them sits a paper folder — and it breaks the chain every single time.
+                    The clinicians Pakistan trains. The engineers Pakistan exports. A paper
+                    folder sits between them — and it breaks the chain every single time.
                   </p>
                 </BlurFade>
               </div>
@@ -159,22 +151,23 @@ const About = () => {
               >
                 Security landed before features
               </BlurText>
-              <p className="text-lead max-w-2xl mb-12" style={{ color: 'rgba(4,30,35,0.72)' }}>
-                We built the parts you can’t see first. Consent is enforced in the database,
-                not an app setting. The patient grants access; denial always wins; every read is audited.
+              <p className="text-lead max-w-2xl mb-12" style={{ color: 'var(--acid-ink-muted)' }}>
+                We built the parts you can't see first. Identity, authorization, consent and
+                audit existed before any feature did.
               </p>
-              <div className="grid grid-cols-2 lg:grid-cols-4 gap-y-10">
-                {build.map((b) => (
-                  <div key={b.label} className="stat-cell pl-5 md:pl-7 border-l-2 first:border-l-0">
-                    <div className="mono text-4xl md:text-6xl font-medium mb-3">
-                      <NumberFlow value={b.value} />{b.suffix}
-                    </div>
-                    <p className="text-sm md:text-base font-medium max-w-[16ch]" style={{ color: 'rgba(4,30,35,0.72)' }}>{b.label}</p>
-                  </div>
+              <div className="grid grid-cols-1 md:grid-cols-3 gap-y-8 gap-x-10">
+                {[
+                  'The patient grants access; denial always wins.',
+                  'The audit trail is append-only — history cannot be edited.',
+                  'The invisible parts ship before the visible ones.',
+                ].map((line) => (
+                  <p key={line} className="text-base font-medium max-w-[28ch]" style={{ color: 'var(--acid-ink)' }}>
+                    {line}
+                  </p>
                 ))}
               </div>
-              <p className="mono text-sm mt-12 pt-6 border-t" style={{ borderColor: 'rgba(4,30,35,0.18)', color: 'rgba(4,30,35,0.72)' }}>
-                PHI is encrypted at rest. 7 of 13 phases open — we’ll tell you when the rest land.
+              <p className="mono text-sm mt-12 pt-6 border-t" style={{ borderColor: 'rgba(4,30,35,0.18)', color: 'var(--acid-ink-muted)' }}>
+                Full security posture on <Link to="/security" className="underline">wumihealth.com/security</Link>. 7 of 13 phases open — we'll tell you when the rest land.
               </p>
             </div>
           </BlurFade>
@@ -201,8 +194,8 @@ const About = () => {
                   </Button>
                 </Link>
               </Magnetic>
-              <Link to="/join-waitlist" className="link-slide inline-flex items-center text-base font-medium py-3" style={{ color: 'var(--text)' }}>
-                Or join the waitlist
+              <Link to="/contact" className="link-slide inline-flex items-center text-base font-medium py-3" style={{ color: 'var(--text)' }}>
+                Or write to us
                 <ArrowRight className="icon-nudge ml-2 h-4 w-4" style={{ color: 'var(--grad-text)' }} />
               </Link>
             </div>

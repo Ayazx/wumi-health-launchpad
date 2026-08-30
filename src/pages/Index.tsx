@@ -37,6 +37,57 @@ const Index = () => {
       {/* Product first — the clinic OS, on one screen */}
       <DashboardPreview />
 
+      {/* How it works — a real sequence on a rail */}
+      <section className="py-section">
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+          <div className="grid grid-cols-1 lg:grid-cols-12 gap-12">
+            <BlurFade className="lg:col-span-4">
+              <BlurText as="h2" className="text-h2 mb-6" accentWord="finish">
+                Three rails, one loop
+              </BlurText>
+              <p className="text-lead" style={{ color: 'var(--text-muted)' }}>
+                Clinic, labs, pharmacy — three rails writing to a single patient-owned record.
+                Every entry lands with a full audit trail.
+              </p>
+            </BlurFade>
+
+            <div className="lg:col-span-7 lg:col-start-6">
+              {[
+                {
+                  num: '1',
+                  icon: UserRound,
+                  title: 'Patient checks in by CNIC or QR',
+                  desc: 'No queues, no repeated forms. The clinician pulls up the longitudinal timeline — past encounters, results and prescriptions — instantly.',
+                },
+                {
+                  num: '2',
+                  icon: Stethoscope,
+                  title: 'Clinician documents and prescribes',
+                  desc: 'Encounters, e-prescriptions and test orders are written to the shared clinical core, each entry landing on the patient-owned record.',
+                },
+                {
+                  num: '3',
+                  icon: FlaskConical,
+                  title: 'Labs publish straight to the record',
+                  desc: 'Structured results arrive in the lab inbox, publish to the record and notify the patient — no phone calls, no lost paper slips.',
+                },
+              ].map((step, i) => (
+                <BlurFade key={step.num} delay={i * 110}>
+                  <div className="rail-step group">
+                    <span className="rail-step__num">{step.num}</span>
+                    <span className="inline-icon-row mb-3">
+                      <step.icon />
+                      <h3 className="text-h3" style={{ color: 'var(--text)' }}>{step.title}</h3>
+                    </span>
+                    <p className="leading-relaxed max-w-xl" style={{ color: 'var(--text-muted)' }}>{step.desc}</p>
+                  </div>
+                </BlurFade>
+              ))}
+            </div>
+          </div>
+        </div>
+      </section>
+
       {/* Value — editorial rows, hairline dividers, no icon boxes */}
       <section className="py-section bg-band grain relative overflow-hidden">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative">
@@ -95,57 +146,6 @@ const Index = () => {
                 </div>
               </BlurFade>
             ))}
-          </div>
-        </div>
-      </section>
-
-      {/* How it works — a real sequence on a rail */}
-      <section className="py-section">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-          <div className="grid grid-cols-1 lg:grid-cols-12 gap-12">
-            <BlurFade className="lg:col-span-4">
-              <BlurText as="h2" className="text-h2 mb-6" accentWord="finish">
-                One loop, start to finish
-              </BlurText>
-              <p className="text-lead" style={{ color: 'var(--text-muted)' }}>
-                Clinic, labs, pharmacy — three rails writing to a single patient-owned record.
-                Every entry lands with a full audit trail.
-              </p>
-            </BlurFade>
-
-            <div className="lg:col-span-7 lg:col-start-6">
-              {[
-                {
-                  num: '1',
-                  icon: UserRound,
-                  title: 'Patient checks in by CNIC or QR',
-                  desc: 'No queues, no repeated forms. The clinician pulls up the longitudinal timeline — past encounters, results and prescriptions — instantly.',
-                },
-                {
-                  num: '2',
-                  icon: Stethoscope,
-                  title: 'Clinician documents and prescribes',
-                  desc: 'Encounters, e-prescriptions and test orders are written to the shared clinical core, each entry landing on the patient-owned record.',
-                },
-                {
-                  num: '3',
-                  icon: FlaskConical,
-                  title: 'Labs publish straight to the record',
-                  desc: 'Structured results arrive in the lab inbox, publish to the record and notify the patient — no phone calls, no lost paper slips.',
-                },
-              ].map((step, i) => (
-                <BlurFade key={step.num} delay={i * 110}>
-                  <div className="rail-step group">
-                    <span className="rail-step__num">{step.num}</span>
-                    <span className="inline-icon-row mb-3">
-                      <step.icon />
-                      <h3 className="text-h3" style={{ color: 'var(--text)' }}>{step.title}</h3>
-                    </span>
-                    <p className="leading-relaxed max-w-xl" style={{ color: 'var(--text-muted)' }}>{step.desc}</p>
-                  </div>
-                </BlurFade>
-              ))}
-            </div>
           </div>
         </div>
       </section>
@@ -250,7 +250,7 @@ const Index = () => {
           'Consent-governed',
           'Clinic OS',
           'Labs on rails',
-          'Pharmacy-ready',
+          'Pharmacy rail in flight',
           'Immutable audit',
           'Patient-owned',
         ].map((t, i) => (
@@ -288,8 +288,8 @@ const Index = () => {
                   </Button>
                 </Link>
               </Magnetic>
-              <Link to="/join-waitlist" className="link-slide inline-flex items-center text-base font-medium py-3" style={{ color: 'var(--text)' }}>
-                Or join the waitlist
+              <Link to="/contact" className="link-slide inline-flex items-center text-base font-medium py-3" style={{ color: 'var(--text)' }}>
+                Or write to the founders
                 <ArrowRight className="icon-nudge ml-2 h-4 w-4" style={{ color: 'var(--grad-text)' }} />
               </Link>
             </div>
