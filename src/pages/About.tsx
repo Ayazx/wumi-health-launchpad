@@ -8,10 +8,19 @@ import { BlurText } from '@/components/magic/BlurText';
 import { BlurFade } from '@/components/magic/BlurFade';
 import { Magnetic } from '@/components/magic/Magnetic';
 
-const facts = [
-  { label: 'Friends', value: '15 years — since 3rd grade' },
-  { label: 'School', value: 'Together through A Levels' },
-  { label: 'Bootstrap', value: '$20K of their own — $10K each' },
+const founders = [
+  {
+    initials: 'MM',
+    name: 'Muhammed Musa',
+    role: 'Founder & CEO',
+    note: 'Ph.D. in Computer Science. Leads all of Wumi\'s engineering.',
+  },
+  {
+    initials: 'AA',
+    name: 'Ayaz Ahmed Awan, MD',
+    role: 'Co-founder',
+    note: 'Practicing physician. Every clinical workflow passes through clinician judgment before it ships.',
+  },
 ];
 
 const problems = [
@@ -29,31 +38,6 @@ const problems = [
     n: '03',
     title: 'Lab results never reach the record',
     body: 'A report gets printed, handed over, filed at home. The treating clinician may never see it — and the next one certainly won’t.',
-  },
-];
-
-const founders = [
-  {
-    initials: 'MM',
-    name: 'Muhammed Musa',
-    role: 'Founder & CEO',
-    rows: [
-      ['Education', 'Ph.D. in Computer Science'],
-      ['Day to day', 'Leads all of Wumi’s engineering'],
-      ['Stake', '51%'],
-    ],
-    note: 'Built the platform foundation-first — identity, authorization, consent and audit landed before features did.',
-  },
-  {
-    initials: 'AA',
-    name: 'Ayaz Ahmed Awan, MD',
-    role: 'Co-founder',
-    rows: [
-      ['Clinical', 'Practicing physician, 12+ publications — Annals of Medicine & Surgery, Cureus, JPMA'],
-      ['Operator', 'Founded MCORP, a profitable construction firm'],
-      ['Stake', '49%'],
-    ],
-    note: 'Every clinical workflow passes through practicing-clinician judgment before it ships.',
   },
 ];
 
@@ -137,22 +121,11 @@ const About = () => {
             Two people, one shared record
           </BlurText>
 
-          <BlurFade>
-            <div className="grid grid-cols-1 sm:grid-cols-3 gap-6 mb-14 pb-8 border-b" style={{ borderColor: 'var(--hairline)' }}>
-              {facts.map((f) => (
-                <div key={f.label}>
-                  <p className="mono text-xs uppercase tracking-widest mb-2" style={{ color: 'var(--grad-text)' }}>{f.label}</p>
-                  <p className="text-body font-medium" style={{ color: 'var(--text)' }}>{f.value}</p>
-                </div>
-              ))}
-            </div>
-          </BlurFade>
-
           <div className="grid grid-cols-1 lg:grid-cols-2 gap-8 max-w-5xl lg:max-w-none">
             {founders.map((f, i) => (
               <BlurFade key={f.initials} delay={i * 140} className={i === 1 ? 'lg:mt-12' : ''}>
                 <article className="ember-card ember-card-hover p-8 md:p-10 h-full">
-                  <div className="flex items-center gap-5 mb-8">
+                  <div className="flex items-center gap-5 mb-6">
                     <div
                       className="w-16 h-16 rounded-2xl flex items-center justify-center shrink-0"
                       style={{ background: 'var(--chip)', boxShadow: 'inset 0 0 0 1px var(--brand-ring)' }}
@@ -165,15 +138,6 @@ const About = () => {
                       <p className="mono text-xs uppercase tracking-widest mt-1" style={{ color: 'var(--text-muted)' }}>{f.role}</p>
                     </div>
                   </div>
-
-                  <dl className="mb-8">
-                    {f.rows.map(([k, v]) => (
-                      <div key={k} className="flex flex-col sm:flex-row sm:items-baseline gap-1 sm:gap-6 py-3 border-t" style={{ borderColor: 'var(--hairline)' }}>
-                        <dt className="mono text-xs uppercase tracking-widest shrink-0 sm:w-24" style={{ color: 'var(--text-muted)' }}>{k}</dt>
-                        <dd className="text-body sm:text-right sm:ml-auto" style={{ color: 'var(--text)' }}>{v}</dd>
-                      </div>
-                    ))}
-                  </dl>
 
                   <p className="text-body leading-relaxed" style={{ color: 'var(--text-muted)' }}>{f.note}</p>
                 </article>
