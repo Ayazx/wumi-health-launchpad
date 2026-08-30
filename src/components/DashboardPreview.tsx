@@ -1,4 +1,4 @@
-import { useState } from 'react';
+import { useState, useRef, useEffect } from 'react';
 import {
   Activity,
   ClipboardList,
@@ -65,6 +65,20 @@ type Tab = 'queue' | 'timeline' | 'labs';
 
 const DashboardPreview = () => {
   const [tab, setTab] = useState<Tab>('queue');
+  const frameRef = useRef<HTMLDivElement>(null);
+
+  // Aceternity-style pointer glow — drives --mx/--my on the frame
+  useEffect(() => {
+    const el = frameRef.current;
+    if (!el) return;
+    const onMove = (e: PointerEvent) => {
+      const r = el.getBoundingClientRect();
+      el.style.setProperty('--mx', `${e.clientX - r.left}px`);
+      el.style.setProperty('--my', `${e.clientY - r.top}px`);
+    };
+    el.addEventListener('pointermove', onMove);
+    return () => el.removeEventListener('pointermove', onMove);
+  }, []);
 
   const tabs: { id: Tab; label: string }[] = [
     { id: 'queue', label: 'Patient queue' },
@@ -88,7 +102,7 @@ const DashboardPreview = () => {
         </BlurFade>
 
         <BlurFade delay={120}>
-          <div className="dash-frame max-w-5xl mx-auto">
+          <div className="dash-frame pointer-glow max-w-5xl mx-auto" ref={frameRef}>
             {/* Browser chrome */}
             <div className="dash-chrome">
               <span className="dash-chrome__dot"></span>

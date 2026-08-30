@@ -510,4 +510,149 @@
     stroke-width: 2;
     stroke-linecap: round;
   }
+
+  /* --- De-slop pass: varied section grammar -------------------------------- */
+
+  /* Grain overlay — SVG turbulence, 3% opacity, pointer-safe. */
+  .grain::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+    opacity: 0.035;
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.8' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+  }
+
+  /* Pointer-tracking spotlight (Aceternity card) — --mx/--my driven. */
+  .pointer-glow {
+    position: relative;
+    overflow: hidden;
+  }
+  .pointer-glow::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+    opacity: 0;
+    transition: opacity var(--motion-slow) var(--easing);
+    background: radial-gradient(
+      420px circle at var(--mx, 50%) var(--my, 50%),
+      rgba(0, 206, 201, 0.10),
+      transparent 65%
+    );
+  }
+  [data-theme="light"] .pointer-glow::before {
+    background: radial-gradient(
+      420px circle at var(--mx, 50%) var(--my, 50%),
+      rgba(68, 120, 104, 0.08),
+      transparent 65%
+    );
+  }
+  .pointer-glow:hover::before { opacity: 1; }
+
+  /* Line-mask reveal — headline lines rise out of a clipped mask on load
+     (motion-primitives grammar, CSS-only, reduced-motion collapses). */
+  .reveal-line {
+    display: block;
+    overflow: hidden;
+  }
+  .reveal-line > * {
+    display: block;
+    transform: translateY(110%);
+    animation: line-rise 0.9s var(--easing) forwards;
+    animation-delay: calc(var(--line-i, 0) * 120ms + 80ms);
+  }
+  @keyframes line-rise {
+    to { transform: translateY(0); }
+  }
+
+  /* Editorial row — hairline-divided list row (replaces icon-card grids). */
+  .edit-row {
+    display: grid;
+    grid-template-columns: 56px 1fr;
+    gap: 20px;
+    padding: 28px 0;
+    border-top: 1px solid var(--hairline);
+    transition: background var(--motion-fast) var(--easing);
+  }
+  @media (min-width: 768px) {
+    .edit-row {
+      grid-template-columns: 96px minmax(0, 5fr) minmax(0, 7fr);
+      gap: 32px;
+      align-items: baseline;
+    }
+  }
+  .edit-row__num {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 13px;
+    color: var(--grad-text);
+    font-variant-numeric: tabular-nums;
+  }
+
+  /* Oversized stat row — mono numerals, hairline separators, no boxes. */
+  .stat-cell {
+    padding: 0 0 8px;
+  }
+  .stat-cell + .stat-cell {
+    border-left: 1px solid var(--hairline);
+  }
+  @media (min-width: 768px) {
+    .stat-cell { padding: 0 40px; }
+    .stat-cell:first-child { padding-left: 0; }
+  }
+
+  /* Inline icon row (replaces icon-in-rounded-container) */
+  .inline-icon-row {
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+  }
+  .inline-icon-row svg {
+    width: 18px;
+    height: 18px;
+    color: var(--grad-text);
+    flex-shrink: 0;
+  }
+
+  /* Status dot */
+  .status-dot {
+    width: 6px;
+    height: 6px;
+    border-radius: 50%;
+    display: inline-block;
+    flex-shrink: 0;
+  }
+
+  /* Timeline rail — real sequence, staggered, mono numbers */
+  .rail-step {
+    position: relative;
+    padding-left: 44px;
+    padding-bottom: 40px;
+  }
+  .rail-step:last-child { padding-bottom: 0; }
+  .rail-step::before {
+    content: "";
+    position: absolute;
+    left: 11px;
+    top: 26px;
+    bottom: -4px;
+    width: 1px;
+    background: var(--hairline);
+  }
+  .rail-step:last-child::before { display: none; }
+  .rail-step__num {
+    position: absolute;
+    left: 0;
+    top: 0;
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 12px;
+    width: 23px;
+    height: 23px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 50%;
+    color: var(--grad-text);
+    background: var(--chip);
+  }
 }

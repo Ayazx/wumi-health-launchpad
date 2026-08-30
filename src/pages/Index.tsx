@@ -3,21 +3,25 @@ import Footer from '@/components/Footer';
 import Hero from '@/components/Hero';
 import DashboardPreview from '@/components/DashboardPreview';
 import ScrollProgress from '@/components/ScrollProgress';
-import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/components/ui/card';
+import NumberFlow from '@number-flow/react';
+import { Button } from '@/components/ui/button';
 import { BlurFade } from '@/components/magic/BlurFade';
-import { NumberTicker } from '@/components/magic/NumberTicker';
 import {
   Fingerprint,
-  QrCode,
-  ShieldCheck,
-  Stethoscope,
   FlaskConical,
   Pill,
+  QrCode,
   ScrollText,
-  LockKeyhole,
+  ShieldCheck,
+  Stethoscope,
   UserRound,
-  ClipboardList,
+  ArrowRight,
 } from 'lucide-react';
+import { Link } from 'react-router-dom';
+
+/* Home — section grammar deliberately varied: statement hero → product
+   preview → editorial rows → real-sequence rail → oversized stats → bento.
+   One kicker max; no repeated eyebrow cadence. */
 
 const Index = () => {
   return (
@@ -25,62 +29,67 @@ const Index = () => {
       <ScrollProgress />
       <Header />
 
-      {/* Hero Section */}
       <Hero variant="trust" />
 
-      {/* Dashboard preview — the clinic OS on one screen */}
+      {/* Product first — the clinic OS, on one screen */}
       <DashboardPreview />
 
-      {/* Value Pillars Section */}
-      <section className="py-section bg-band relative overflow-hidden">
-        <div className="absolute inset-0 bg-grid opacity-60 pointer-events-none"></div>
+      {/* Value — editorial rows, hairline dividers, no icon boxes */}
+      <section className="py-section bg-band grain relative overflow-hidden">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative">
-          <BlurFade className="text-center mb-16">
-            <div className="eyebrow-chip mb-5">Why Wumi</div>
-            <h2 className="text-h2 mb-6" style={{ color: 'var(--text)' }}>
-              Records that follow the <span className="accent-word">patient</span>
-            </h2>
-            <p className="text-lead max-w-3xl mx-auto" style={{ color: 'var(--text-muted)' }}>
-              In most of Pakistan, a patient's medical history lives in paper files and shopping bags —
-              or nowhere at all. Wumi Health replaces that with one record the patient owns and every
-              provider they choose can act on.
-            </p>
-          </BlurFade>
+          <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 mb-4">
+            <BlurFade className="lg:col-span-5">
+              <h2 className="text-h2" style={{ color: 'var(--text)' }}>
+                Records that follow the <span className="accent-word">patient</span>
+              </h2>
+            </BlurFade>
+            <BlurFade delay={100} className="lg:col-span-6 lg:col-start-7 self-end">
+              <p className="text-lead" style={{ color: 'var(--text-muted)' }}>
+                In most of Pakistan, a patient's medical history lives in paper files and shopping
+                bags — or nowhere at all. Wumi replaces that with one record the patient owns and
+                every provider they choose can act on.
+              </p>
+            </BlurFade>
+          </div>
 
-          <div className="grid grid-cols-1 md:grid-cols-3 gap-8">
+          <div>
             {[
               {
+                num: '01',
                 icon: Fingerprint,
                 title: 'CNIC-anchored identity',
-                desc: 'Every record anchors to the patient\'s CNIC with a scannable QR health card — the same ID they already carry, verified at every encounter.',
-                chip: 'Identity core live',
+                desc: 'Every record anchors to the patient\'s CNIC with a scannable QR health card — the same ID they already carry, verified at every encounter. No registration queues, no repeated forms.',
+                meta: 'Identity core — live',
               },
               {
-                icon: LockKeyhole,
-                title: 'Consent-governed access',
-                desc: 'The patient decides who sees what. Permissions are enforced in the database itself — role defaults plus per-patient grants, denial always wins.',
-                chip: 'Enforced in row-level security',
-              },
-              {
+                num: '02',
                 icon: ShieldCheck,
+                title: 'Consent-governed access',
+                desc: 'The patient decides who sees what. Permissions are enforced in the database itself — role defaults plus per-patient grants, and denial always wins over any override.',
+                meta: 'Enforced in row-level security',
+              },
+              {
+                num: '03',
+                icon: ScrollText,
                 title: 'Security designed first',
-                desc: '748 passing database security assertions, an immutable append-only audit trail across 26 tables, and free-text PHI encrypted at rest.',
-                chip: 'Foundation-first architecture',
+                desc: '748 passing database security assertions, an immutable append-only audit trail across 26 tables, and free-text PHI encrypted at rest. The foundation shipped before the features.',
+                meta: 'Foundation-first architecture',
               },
-            ].map((pillar, i) => (
-              <BlurFade key={pillar.title} delay={i * 120}>
-                <div className="group ember-card ember-card-hover p-8 text-center h-full">
-                  <div className="w-20 h-20 rounded-3xl flex items-center justify-center mx-auto mb-6 transition-transform duration-medium ease-wumi group-hover:scale-110"
-                    style={{ background: 'var(--chip)' }}>
-                    <pillar.icon className="h-10 w-10 text-mint-core" />
+            ].map((row, i) => (
+              <BlurFade key={row.num} delay={i * 90}>
+                <div className="edit-row group">
+                  <span className="edit-row__num">{row.num}</span>
+                  <div>
+                    <span className="inline-icon-row mb-3">
+                      <row.icon />
+                      <h3 className="text-h3" style={{ color: 'var(--text)' }}>{row.title}</h3>
+                    </span>
+                    <p className="mono text-xs mt-2 md:hidden" style={{ color: 'var(--text-muted)' }}>{row.meta}</p>
                   </div>
-                  <h3 className="text-h3 font-semibold mb-4 transition-colors group-hover:text-mint-core" style={{ color: 'var(--text)' }}>
-                    {pillar.title}
-                  </h3>
-                  <p className="mb-6 leading-relaxed text-body" style={{ color: 'var(--text-muted)' }}>
-                    {pillar.desc}
-                  </p>
-                  <div className="eyebrow-chip">{pillar.chip}</div>
+                  <div className="self-center">
+                    <p className="leading-relaxed" style={{ color: 'var(--text-muted)' }}>{row.desc}</p>
+                    <p className="mono text-xs mt-3 hidden md:block" style={{ color: 'var(--grad-text)' }}>{row.meta}</p>
+                  </div>
                 </div>
               </BlurFade>
             ))}
@@ -88,136 +97,157 @@ const Index = () => {
         </div>
       </section>
 
-      {/* How It Works */}
-      <section className="py-section relative">
+      {/* How it works — a real sequence on a rail */}
+      <section className="py-section">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-          <BlurFade className="text-center mb-16">
-            <div className="eyebrow-chip mb-5">One connected loop</div>
-            <h2 className="text-h2 mb-6" style={{ color: 'var(--text)' }}>
-              Clinic, labs, pharmacy — <span className="accent-word">one record</span>
-            </h2>
-          </BlurFade>
+          <div className="grid grid-cols-1 lg:grid-cols-12 gap-12">
+            <BlurFade className="lg:col-span-4">
+              <h2 className="text-h2 mb-6" style={{ color: 'var(--text)' }}>
+                One loop, <span className="accent-word">end to end</span>
+              </h2>
+              <p className="text-lead" style={{ color: 'var(--text-muted)' }}>
+                Clinic, labs, pharmacy — three rails writing to a single patient-owned record.
+                Every entry lands with a full audit trail.
+              </p>
+            </BlurFade>
 
-          <div className="grid grid-cols-1 md:grid-cols-3 gap-12 relative">
-            <div className="hidden md:block absolute top-12 left-1/4 right-1/4 h-px" style={{ background: 'linear-gradient(to right, var(--chip), var(--brand-ring), var(--chip))' }}></div>
-
-            {[
-              {
-                step: '1', icon: UserRound,
-                title: 'Patient checks in by CNIC or QR',
-                desc: 'No registration queues, no repeated forms. The clinician pulls up the longitudinal timeline — past encounters, results and prescriptions — instantly.',
-              },
-              {
-                step: '2', icon: Stethoscope,
-                title: 'Clinician documents and prescribes',
-                desc: 'Encounters, e-prescriptions and test orders are written to the shared clinical core, each entry landing on the patient-owned record with a full audit trail.',
-              },
-              {
-                step: '3', icon: FlaskConical,
-                title: 'Labs publish straight to the record',
-                desc: 'Structured lab results arrive in the lab inbox, get published to the patient\'s record and notify them — no phone calls, no lost paper slips.',
-              },
-            ].map((item, i) => (
-              <BlurFade key={item.step} delay={i * 140}>
-                <div className="text-center relative group">
-                  <div className="w-24 h-24 rounded-full flex items-center justify-center mx-auto mb-8 relative z-10 transition-transform duration-medium ease-wumi group-hover:scale-110"
-                    style={{ background: 'var(--surface)', boxShadow: 'inset 0 0 0 1px var(--hairline), var(--lift-md)' }}>
-                    <item.icon className="h-9 w-9 text-mint-core" />
-                    <span className="absolute -top-1 -right-1 w-7 h-7 rounded-pill text-xs font-bold flex items-center justify-center"
-                      style={{ background: 'var(--grad)', color: 'var(--grad-ink)' }}>{item.step}</span>
+            <div className="lg:col-span-7 lg:col-start-6">
+              {[
+                {
+                  num: '1',
+                  icon: UserRound,
+                  title: 'Patient checks in by CNIC or QR',
+                  desc: 'No queues, no repeated forms. The clinician pulls up the longitudinal timeline — past encounters, results and prescriptions — instantly.',
+                },
+                {
+                  num: '2',
+                  icon: Stethoscope,
+                  title: 'Clinician documents and prescribes',
+                  desc: 'Encounters, e-prescriptions and test orders are written to the shared clinical core, each entry landing on the patient-owned record.',
+                },
+                {
+                  num: '3',
+                  icon: FlaskConical,
+                  title: 'Labs publish straight to the record',
+                  desc: 'Structured results arrive in the lab inbox, publish to the record and notify the patient — no phone calls, no lost paper slips.',
+                },
+              ].map((step, i) => (
+                <BlurFade key={step.num} delay={i * 110}>
+                  <div className="rail-step group">
+                    <span className="rail-step__num">{step.num}</span>
+                    <span className="inline-icon-row mb-3">
+                      <step.icon />
+                      <h3 className="text-h3" style={{ color: 'var(--text)' }}>{step.title}</h3>
+                    </span>
+                    <p className="leading-relaxed max-w-xl" style={{ color: 'var(--text-muted)' }}>{step.desc}</p>
                   </div>
-                  <h3 className="text-h3 font-semibold mb-4 transition-colors group-hover:text-mint-core" style={{ color: 'var(--text)' }}>
-                    {item.title}
-                  </h3>
-                  <p className="leading-relaxed" style={{ color: 'var(--text-muted)' }}>{item.desc}</p>
-                </div>
-              </BlurFade>
-            ))}
+                </BlurFade>
+              ))}
+            </div>
           </div>
         </div>
       </section>
 
-      {/* Build Status — verified engineering facts only (BUILD_FACTS.md) */}
-      <section className="py-16 bg-band relative overflow-hidden">
-        <div className="absolute inset-0 bg-grid opacity-40 pointer-events-none"></div>
+      {/* Build status — oversized mono numerals, NumberFlow */}
+      <section className="py-24 bg-deep relative overflow-hidden">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative">
-          <BlurFade className="text-center mb-12">
-            <p className="text-sm font-medium uppercase tracking-widest mb-8" style={{ color: 'var(--text-muted)' }}>
+          <BlurFade className="mb-12">
+            <p className="mono text-sm mb-10" style={{ color: 'var(--text-muted)' }}>
               Built in the open · measured against the repository
             </p>
-            <div className="grid grid-cols-2 md:grid-cols-4 gap-8 text-center">
-              <div>
-                <NumberTicker value={6} suffix="/13" className="text-3xl font-bold text-mint-core mb-2" />
-                <div style={{ color: 'var(--text-muted)' }}>Build phases closed</div>
-              </div>
-              <div>
-                <NumberTicker value={40} className="text-3xl font-bold text-mint-core mb-2" />
-                <div style={{ color: 'var(--text-muted)' }}>Tables under row-level security</div>
-              </div>
-              <div>
-                <NumberTicker value={748} className="text-3xl font-bold text-mint-core mb-2" />
-                <div style={{ color: 'var(--text-muted)' }}>Database security assertions passing</div>
-              </div>
-              <div>
-                <NumberTicker value={26} className="text-3xl font-bold text-mint-core mb-2" />
-                <div style={{ color: 'var(--text-muted)' }}>Tables with immutable audit</div>
-              </div>
+            <div className="grid grid-cols-2 md:grid-cols-4">
+              {[
+                { value: 6, suffix: '/13', label: 'Build phases closed' },
+                { value: 40, label: 'Tables under row-level security' },
+                { value: 748, label: 'Database security assertions passing' },
+                { value: 26, label: 'Tables with immutable audit' },
+              ].map((s, i) => (
+                <BlurFade key={s.label} delay={i * 80}>
+                  <div className="stat-cell">
+                    <NumberFlow
+                      value={s.value}
+                      className="mono text-5xl md:text-6xl font-medium mb-3"
+                      style={{ color: 'var(--color-brand-300)' }}
+                      suffix={s.suffix}
+                      transformTiming={{ duration: 900, easing: 'cubic-bezier(0.22, 1, 0.36, 1)' }}
+                    />
+                    <div className="text-sm mt-2" style={{ color: 'var(--text-muted)' }}>{s.label}</div>
+                  </div>
+                </BlurFade>
+              ))}
             </div>
           </BlurFade>
         </div>
       </section>
 
-      {/* Modules — bento grid (shadcnblocks/Aceternity pattern) */}
+      {/* Modules — bento, inline icons, varied spans */}
       <section className="py-section">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-          <BlurFade className="text-center mb-12">
-            <div className="eyebrow-chip mb-5">Platform modules</div>
-            <h2 className="text-h2 mb-4" style={{ color: 'var(--text)' }}>
-              What's <span className="accent-word">live</span> today
-            </h2>
-            <p className="text-lead" style={{ color: 'var(--text-muted)' }}>
-              Six of thirteen phases closed — each new module inherits the same security core
-            </p>
-          </BlurFade>
+          <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 mb-12">
+            <BlurFade className="lg:col-span-5">
+              <h2 className="text-h2" style={{ color: 'var(--text)' }}>
+                What's <span className="accent-word">live</span> today
+              </h2>
+            </BlurFade>
+            <BlurFade delay={100} className="lg:col-span-6 lg:col-start-7 self-end">
+              <p className="text-lead" style={{ color: 'var(--text-muted)' }}>
+                Six of thirteen phases closed. Each new module inherits the same security core —
+                scheduling, billing, messaging and analytics are next, and not claimed as shipped.
+              </p>
+            </BlurFade>
+          </div>
 
-          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-6 gap-6">
+          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-6 gap-5">
             {[
-              { icon: QrCode, title: 'Identity & Authorization', desc: 'CNIC-anchored identity with QR health cards, nine roles with database-enforced permissions, MFA before role routing.', status: 'Live', span: 'lg:col-span-2', featured: false },
-              { icon: ScrollText, title: 'FHIR-aligned Clinical Core', desc: 'Encounters, e-prescribing and test orders on a standards-aligned clinical core with consent built into row-level security.', status: 'Live', span: 'lg:col-span-2', featured: false },
-              { icon: UserRound, title: 'Patient Longitudinal Record', desc: 'A lifetime timeline with trends and a PIN-gated vault for sensitive entries — the record the patient holds.', status: 'Live', span: 'lg:col-span-2', featured: false },
-              { icon: Stethoscope, title: 'Clinician Workflow', desc: 'CNIC/QR lookup, encounter documentation, uploads and prescribing in one clinical loop.', status: 'Live', span: 'lg:col-span-3', featured: false },
-              { icon: FlaskConical, title: 'Labs Vertical', desc: 'Realtime order inbox, structured results, publish-to-record with patient notification.', status: 'Live', span: 'lg:col-span-3', featured: false },
+              { icon: QrCode, title: 'Identity & Authorization', desc: 'CNIC-anchored identity with QR health cards, nine roles with database-enforced permissions, MFA before role routing.', status: 'Live', span: 'lg:col-span-2' },
+              { icon: ScrollText, title: 'FHIR-aligned Clinical Core', desc: 'Encounters, e-prescribing and test orders on a standards-aligned clinical core with consent built into row-level security.', status: 'Live', span: 'lg:col-span-2' },
+              { icon: UserRound, title: 'Patient Longitudinal Record', desc: 'A lifetime timeline with trends and a PIN-gated vault for sensitive entries — the record the patient holds.', status: 'Live', span: 'lg:col-span-2' },
+              { icon: Stethoscope, title: 'Clinician Workflow', desc: 'CNIC/QR lookup, encounter documentation, uploads and prescribing in one clinical loop.', status: 'Live', span: 'lg:col-span-3' },
+              { icon: FlaskConical, title: 'Labs Vertical', desc: 'Realtime order inbox, structured results, publish-to-record with patient notification.', status: 'Live', span: 'lg:col-span-3' },
               { icon: Pill, title: 'Pharmacy Rail', desc: 'Prescriptions flow to dispensing with a fail-closed drug-interaction checker; dispense events land back on the record. The last rail before the first cohort goes live.', status: 'In flight', span: 'lg:col-span-6', featured: true },
             ].map((feature, i) => (
-              <BlurFade key={feature.title} delay={i * 90} className={feature.span}>
-                <Card className={`ember-card ember-card-hover border-0 h-full ${feature.featured ? 'relative overflow-hidden' : ''}`}
-                  style={feature.featured ? { boxShadow: 'inset 0 0 0 1px var(--brand-ring), var(--lift-md)' } : undefined}>
-                  {feature.featured && (
-                    <div className="absolute inset-0 pointer-events-none rounded-card"
-                      style={{ background: 'var(--surface-tint, linear-gradient(180deg, rgba(0,217,166,0.06), transparent))' }}></div>
-                  )}
-                  <CardHeader>
-                    <div className="flex items-start justify-between mb-4">
-                      <div className="w-12 h-12 rounded-lg flex items-center justify-center" style={{ background: 'var(--chip)' }}>
-                        <feature.icon className="h-6 w-6 text-mint-core" />
-                      </div>
-                      <span className="eyebrow-chip">{feature.status}</span>
-                    </div>
-                    <CardTitle className="text-xl" style={{ color: 'var(--text)' }}>{feature.title}</CardTitle>
-                  </CardHeader>
-                  <CardContent>
-                    <CardDescription className="text-base" style={{ color: 'var(--text-muted)' }}>{feature.desc}</CardDescription>
-                  </CardContent>
-                </Card>
+              <BlurFade key={feature.title} delay={i * 70} className={feature.span}>
+                <div
+                  className="ember-card ember-card-hover p-7 h-full"
+                  style={feature.featured ? { boxShadow: 'inset 0 0 0 1px var(--brand-ring), var(--lift-md)' } : undefined}
+                >
+                  <div className="flex items-center justify-between mb-4">
+                    <span className="inline-icon-row">
+                      <feature.icon />
+                      <h3 className="text-lg font-semibold" style={{ color: 'var(--text)' }}>{feature.title}</h3>
+                    </span>
+                    <span className="mono text-xs flex items-center gap-2 shrink-0" style={{ color: 'var(--text-muted)' }}>
+                      <span className="status-dot" style={{ background: feature.status === 'Live' ? 'var(--color-brand-300)' : 'var(--signal-tide)' }} />
+                      {feature.status}
+                    </span>
+                  </div>
+                  <p className="leading-relaxed" style={{ color: 'var(--text-muted)' }}>{feature.desc}</p>
+                </div>
               </BlurFade>
             ))}
           </div>
+        </div>
+      </section>
 
-          <BlurFade delay={200}>
-            <p className="text-center mt-10 text-sm flex items-center justify-center gap-2" style={{ color: 'var(--text-muted)' }}>
-              <ClipboardList className="h-4 w-4" />
-              Scheduling, billing, messaging and analytics extend the same core — not yet claimed as shipped.
-            </p>
+      {/* Closing statement + CTA */}
+      <section className="py-section bg-band grain relative overflow-hidden">
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative">
+          <BlurFade>
+            <h2 className="text-h2 max-w-3xl mb-10" style={{ color: 'var(--text)', fontSize: 'clamp(32px, 4.6vw, 56px)' }}>
+              If you run a clinic, a lab, or a pharmacy — <span className="accent-word">talk to us</span>
+            </h2>
+            <div className="flex flex-col sm:flex-row items-start gap-6">
+              <Link to="/request-demo">
+                <Button variant="hero" size="xl" className="group">
+                  Request a demo
+                  <ArrowRight className="ml-1 h-5 w-5 transition-transform group-hover:translate-x-1" />
+                </Button>
+              </Link>
+              <Link to="/join-waitlist" className="link-slide inline-flex items-center text-base font-medium py-3" style={{ color: 'var(--text)' }}>
+                Or join the waitlist
+                <ArrowRight className="icon-nudge ml-2 h-4 w-4" style={{ color: 'var(--grad-text)' }} />
+              </Link>
+            </div>
           </BlurFade>
         </div>
       </section>

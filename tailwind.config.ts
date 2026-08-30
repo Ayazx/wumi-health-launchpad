@@ -68,6 +68,7 @@ export default {
         },
         canvas: "var(--canvas)",
         band: "var(--band)",
+        deep: "var(--deep)",
         surface: {
           DEFAULT: "var(--surface)",
           2: "var(--surface2)",
