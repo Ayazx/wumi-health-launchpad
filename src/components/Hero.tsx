@@ -98,7 +98,7 @@ const Hero = ({ variant = 'trust' }: HeroProps) => {
   const lineCount = content.lines.length + 1; // + subheadline
 
   return (
-    <section className="pt-36 pb-20 relative overflow-hidden grain">
+    <section className="pt-36 pb-44 relative overflow-hidden grain">
       {/* Backdrop — one tide glow tracking the pointer + acid floor glow */}
       <div className="absolute inset-0 pointer-events-none" aria-hidden="true">
         <div

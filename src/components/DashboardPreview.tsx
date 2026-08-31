@@ -89,25 +89,9 @@ const DashboardPreview = () => {
   ];
 
   return (
-    <section className="py-section relative overflow-hidden" aria-label="Product preview">
-      <div className="absolute inset-0 bg-grid opacity-40 pointer-events-none"></div>
+    <section className="relative z-10 -mt-32" aria-label="Product preview">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative">
-        <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 mb-12">
-          <BlurFade className="lg:col-span-7">
-            <p className="mono text-xs mb-5" style={{ color: 'var(--text-muted)' }}>Inside the product</p>
-            <BlurText as="h2" className="text-h2 mb-6" accentWord="clinic">
-              One screen. The whole clinic.
-            </BlurText>
-          </BlurFade>
-          <BlurFade delay={120} className="lg:col-span-4 lg:col-start-9 self-end">
-            <p className="text-lead" style={{ color: 'var(--text-muted)' }}>
-              Check-in, encounters, lab results and dispensing — every rail writes to the same
-              patient-owned record, each entry consent-checked and audited.
-            </p>
-          </BlurFade>
-        </div>
-
-        <BlurFade delay={120}>
+        <BlurFade delay={60}>
           <Tilt max={2.5} className="max-w-5xl mx-auto">
             <div className="dash-frame pointer-glow" ref={frameRef}>
             {/* Browser chrome */}
