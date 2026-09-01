@@ -1,78 +1,79 @@
-# UI Resource Catalog — full sweep, verdicts
+# UI Resource Catalog — v2 full sweep
 
-Every resource from the brief, each with an explicit verdict. Nothing skipped
-silently: "PORT" = pattern hand-ported into `src/` (no dependency), "DEP" =
-installed, "REF" = inspiration/reference only, "SKIP" = explicitly not used,
-with reason.
+Every resource the owner has cited. Verdicts: **DEP** installed, **PORT** pattern hand-ported into `src/` (zero dep), **REF** used for inspiration/spec-checks, **SKIP** deliberately not used (reason given). Nothing silently dropped.
 
-## Component / pattern libraries
-
-| Resource | Verdict | Where it shows up |
+## Motion / interaction engines
+| Resource | Verdict | Where |
 |---|---|---|
-| collectui.com | REF | pattern-reference for form/CTA details |
-| cuedesign.space | REF | best-in-class bar for future blocks |
-| ui.aceternity.com | PORT (done) + PORT | border beam, grid backdrop, spotlight-card pointer glow → DashboardPreview |
-| watermelon.sh | REF | minimal/fast ethos |
-| 21st.dev | REF | community block reference |
-| shadcnstudio.com (800+ blocks) | REF | dashboard block anatomy reference |
-| reactbits.dev | PORT | animated text reveal (hero lines), counter patterns |
-| motion-primitives.com | PORT | staggered mask reveal, ease-out contract |
-| fancycomponents.dev | REF | "fun/weird" — too loud for clinical trust; revisit for launch page |
+| GSAP (+ScrollTrigger) | DEP | upcoming motion pass — scroll choreography (see docs/MOTION.md) |
+| Lenis (smooth scroll) | DEP | butter scroll — Linear/Aceternity scroll feel |
+| motion-primitives.com | PORT (done) | word-blur reveals → BlurText |
+| reactbits.dev | PORT (done) | BlurText, counters, text reveals |
+| magicui.design (Magic UI) | PORT (done) | BlurFade, BorderBeam, ticker lineage |
+| motion.dev / anime.js | SKIP | Motion lib + GSAP + Lenis = three runtimes; two run (GSAP owns scroll, CSS owns hover) |
+| kinetics.colorion.co | PORT | spring-style easing values cross-checked (we stay outExpo) |
+| animatedbuttons.colorion.co | PORT (done) | btn-shine specular sweep, press state |
+| transitions.dev | PORT (done) | hover transition inventory (nudge/tumble/shine) |
+| fancycomponents.dev | REF | deliberately unused for now (weird = wrong for clinical trust) |
+| FeralUI (physics React) | SKIP | spring physics conflicts with ease-out contract |
+| orbs/gooey/beam/metal (jakubantalik) | REF | orb = ambient "AI thinking" motif — reserved for a future AI-scribe page; beam pattern already ported as BorderBeam; gooey/metal rejected for register |
+
+## Component libraries / blocks
+| Resource | Verdict | Where |
+|---|---|---|
+| ui.shadcn.com (shadcn/ui) | IN USE | base primitives |
+| 21st.dev | REF | block anatomy |
+| shadcnstudio.com (800+ blocks) | REF | block anatomy |
+| reui.io/components | REF | table/grid patterns for DashboardPreview |
+| coss.com/ui (Cal.com) | REF | production design-system discipline; verified our state/rules coverage |
+| watermark: watermelon.sh | REF | minimal fast ethos |
+| Kibo UI / Skiper UI / Rare UI / Canvas UI / BEUI / beautifului.dev | REF | exotic component taxonomies (kanban, kanban-canvas); not installed (foreign aesthetics) |
+| collectui.com / cuedesign.space | REF | pattern recognititon reference |
+| component.gallery (95 systems) | REF | state-check vs 95 systems |
+| ui.aceternity.com | PORT (done) + REF | border beam, grid bg, spotlights, pointer-glow card |
 | pro.ui-layouts.com | REF | full-layout anatomy |
-| number-flow.barvian.me | DEP `@barvian/number-flow` | replaces NumberTicker on build stats |
-| component.gallery | REF | cross-system pattern cross-check |
-| reui.io/components | REF | data-grid/kanban anatomy for dashboard mock |
-| coss.com/ui (Cal.com design system) | REF | own-your-components ethos (already shadcn-based) |
-| designsystemchecklist.com | REF | token discipline checklist |
-| designsystems.one | REF | downloadable design.md convention — our system documented in this repo |
-| utopia.fyi | PORT (done) | fluid clamp() type scale already in tokens |
-| open-props.style | REF | we keep our own token layer; easing/shadow values cross-checked |
-| interfaces.rauno.me | PORT | interaction checklist applied: focus-visible ring, press states, arrow nudges, spring-free easing |
-| bg.ibelick.com | PORT | SVG noise grain overlay on canvas |
-| kinetics.colorion.co | PORT | spring-free CSS motion values used in reveal/press |
-| animatedbuttons.colorion.co | PORT | shine sweep + press scale on CTAs |
-| circleloaders.dominikakissi.com | REF | loading states (forms already use spinner) |
-| vibeindex.dev | REF | directory |
-| 404.colorion.co | PORT | NotFound page gets the pattern on next pass |
-| findergit.app | SKIP | macOS desktop tool, not web UI |
-| mantine.dev | SKIP | foreign design system — would break token coherence |
-| threeui.com (ThreeUI) | SKIP | 3D = costume for a clinical trust product; also removed the old Spline brain |
-| kokonut UI | REF | animated components reference |
-| motion.dev / anime.js | REF | CSS + tiny rAF covers our motion budget; no runtime dep |
-| particles casberry | SKIP | particles read gimmick for health data |
-| lottiefiles (icons) | SKIP | Lottie runtime for 3 icons = bloat; lucide + CSS covers |
-| iconsax animated | REF | animated-icon grammar |
-| fontawesome animate | SKIP | we're not on FA |
-| lucide-animated.com | PORT | icon nudge/tumble patterns |
-| itshover.com | PORT | hover micro-interaction grammar |
-| shadcn/ui | IN USE | base components |
-| Magic UI | PORT (done) | BlurFade, BorderBeam, ticker (ticker now → NumberFlow) |
-| Origin UI | REF | accessible form patterns |
-| Preline / DaisyUI | SKIP | foreign systems |
-| React Icons | SKIP | lucide already covers, one icon system |
-| TanStack Query / RHF / Zod / React Scan / React Email / MDX | ALREADY/N-A | app-stack concerns, present or not needed on marketing surface |
-| Tremor / Recharts / React Flow / Excalidraw | SKIP (deps) | dashboard mock charts hand-rolled as SVG — zero-dep, style-locked |
-| gooey.jakubantalik.com | REF | liquid effect too playful for clinical register |
-| beam.jakubantalik.com | PORT (done) | border beam already shipped |
-| metal.jakubantalik.com | SKIP | liquid-metal border = wrong register |
-| orbs.jakubantalik.com | REF | thinking-orb pattern reserved for AI-scribe feature page, later |
-| iconcreator.dev | REF | custom icon design when brand icons are drawn |
-| vibeprompts.dev | REF | section-prompt library |
-| hero galleries (supahero, seesaw, saaspo, searchsystem, same.energy) | REF | hero art direction references |
 
-## What actually changed in the build (summary)
+## Motion script / copy
+| Resource | Verdict | Notes |
+|---|---|---|
+| (creative-director agent) | OUTPUT | docs/MOTION.md — choreography + motion copy |
 
-1. **NumberFlow** on the 4 build stats (free, MIT, zero config).
-2. **Pointer-tracking spotlight glow** on the dashboard frame (Aceternity card).
-3. **Noise grain** canvas overlay (bg.ibelick pattern, inline SVG, no dep).
-4. **Staggered line-mask reveal** on hero headline (motion-primitives/reactbits pattern, CSS-only).
-5. **Interaction checklist applied** (rauno): consistent press, focus, nudge.
-6. **Spline brain removed** — decorative 3D was template residue, not product story.
+## Tokens / type / measure
+| Resource | Verdict | Notes |
+|---|---|---|
+| utopia.fyi | PORT (done) | fluid clamps live in tokens |
+| open-props.style | REF | easing/shadow cross-check |
+| designsystemchecklist.com | REF | spec completeness gate (drove DESIGN_SYSTEM.md sections) |
+| designsystems.one | REF | downloadable design.md convention |
+| interfaces.rauno.me | PORT (done) | interaction checklist (press, nudge, focus ring states) |
+| bg.ibelick.com | PORT (done) | noise grain overlay |
+| component.gallery | REF | see above |
+| number-flow.barvian.me | DEP (done) | @number-flow/react on stats |
+| bestfreefonts.com | REF | catalog reference when display font is revisited |
 
-## The actual slop fix (not libraries — grammar)
+## System-playbooks / skills (skills.sh + ui-skills)
+| Resource | Verdict | Notes |
+|---|---|---|
+| ui-skills.com (playbooks) | REF | audit playbook conventions folded into this catalog + spec |
+| impeccable | RUNNING | loaded skill; ban list enforced (gradient text, eyebrows, icon-boxes) |
+| stop-slop | PORT | its ban list == our design-system anti-patterns section |
+| taste / ui-ux-pro-max | REF | token/psych vocabulary (we keep our own) |
+| design.md (google-labs-code) | REF | our DESIGN_SYSTEM.md follows its structure |
+| awesome-design-md | REF | same |
+| voiceprint / humanizer / answer-first | REF | copy QA references for later content passes |
+| frontend-slides | SKIP | slides tooling, not site |
+| diagram-design / understand-anything / archify / i-have-adhd / hallmark | SKIP | unrelated domains |
 
-- Eyebrow chips removed from every section (one deliberate kicker max).
-- Icon-in-rounded-container above cards banned; inline icon + title rows.
-- Identical centered 3-col grids replaced by asymmetric editorial rows,
-  a real numbered sequence (only where order is real), oversized stat
-  typography, and a left/right alternating section rhythm.
+## Not in scope (explicit skips)
+| Resource | Reason |
+|---|---|
+| Mantine, Preline, DaisyUI, chakra/mui-family | Foreign design systems — would dismantle the token layer |
+| ThreeUI, particles/casberry, canvas-heavy 3D | Costume registers for a clinical infra product |
+| invoicegenerator.io, iconcreator.dev, findergit.app, lottiefiles, iconsax, fontawesome, React Icons | Offline tools or wrong icon system (Lucide is ours) |
+| vibeprompts.dev | Prompt templates; we have DESIGN_SPEC.md |
+| x-api, social-publisher | distribution tooling, not design |
+
+## Rules this catalog enforces
+1. Patterns port; dependencies don't (except GSAP + Lenis + number-flow, argued-for).
+2. Every PORT lands in `src/components/magic/` or `src/index.css` with a comment naming its origin.
+3. No foreign design system enters the codebase.
