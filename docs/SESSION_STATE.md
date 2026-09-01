@@ -20,6 +20,8 @@
   `localhost:5173/admin`, published site `localhost:3001`. Bun 1.4.0 installed via brew.
 - **MCP integration (KEY GATE):** MCP endpoint `http://localhost:3001/_instatic/mcp`,
   PAT (WRITE-scoped): `imcp_pat_TdmpGyxNCQjV7B5nyjrUCxLsZm8X2HmBxW_NhcEs8q4`.
+  (Config `~/.config/opencode/opencode.json` mcp.instatic updated to WRITE PAT
+  `imcp_pat_Tdmp...` — the old read-only PAT `imcp_pat_hR-...` is dead.)
   51 tools incl. mutations. **CRITICAL: mutations only work when the user has the Site
   editor tab open + signed in** (`siteConnected:true` in get_context; else tools return
   "Open the Site editor in a browser" error). MCP added to
