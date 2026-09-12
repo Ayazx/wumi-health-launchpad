@@ -27,3 +27,9 @@ screens
 wumi-os/
 preview/
 .playwright-mcp/
+
+# design-system working artifacts (not for deploy/repo)
+docs/__pycache__/
+docs/design-system/Final-Prototype/Screenshot*.png
+docs/design-system/Final-Prototype/shot-*.png
+docs/design-system/Final-Prototype/referance-material/
