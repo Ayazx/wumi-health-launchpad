@@ -463,6 +463,21 @@ spineUpdate();
   });
 })();
 
+/* scroll fallback — reveal failures are impossible, not just rare */
+(function () {
+  let raf = 0;
+  const check = () => {
+    raf = 0;
+    document.querySelectorAll('.rv-line:not(.in), .rise:not(.in), .wipe:not(.in), [data-masklines]:not(.in)').forEach(el => {
+      const r = el.getBoundingClientRect();
+      if (r.top < innerHeight - 24 && r.bottom > 0) el.classList.add('in');
+    });
+  };
+  addEventListener('scroll', () => { if (!raf) raf = requestAnimationFrame(check); }, { passive: true });
+  addEventListener('resize', () => { if (!raf) raf = requestAnimationFrame(check); }, { passive: true });
+  check();
+})();
+
 /* ============================================================
    TOASTS
    ============================================================ */

@@ -104,6 +104,22 @@ addEventListener('scroll', onScroll, { passive: true }); onScroll();
   }, { threshold: 0.2 });
   document.querySelectorAll('[data-masklines], [data-rise]').forEach(el => io.observe(el));
   addEventListener('load', () => setTimeout(() => document.querySelectorAll('.rv-line, .rise').forEach(el => el.classList.add('in')), 900));
+
+/* scroll fallback — reveal failures are impossible, not just rare */
+(function () {
+  let raf = 0;
+  const check = () => {
+    raf = 0;
+    document.querySelectorAll('.rv-line:not(.in), .rise:not(.in), .wipe:not(.in), [data-masklines]:not(.in)').forEach(el => {
+      const r = el.getBoundingClientRect();
+      if (r.top < innerHeight - 24 && r.bottom > 0) el.classList.add('in');
+    });
+  };
+  addEventListener('scroll', () => { if (!raf) raf = requestAnimationFrame(check); }, { passive: true });
+  addEventListener('resize', () => { if (!raf) raf = requestAnimationFrame(check); }, { passive: true });
+  check();
+})();
+
 })();
 </script>
 <script>

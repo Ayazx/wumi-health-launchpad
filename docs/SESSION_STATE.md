@@ -209,3 +209,9 @@ Next: user picks final set → React+Tailwind+shadcn port into site.
 - Logo 24→30px nav+footer on all pages.
 - Verified: wash tracks on all 6, text-effect reveals on 3 new pages, toggle swap+no-box, glowring, magnetic, rms, crb all pass; overflow 0 × 6 pages × 2 themes; console clean.
 - Deliberately unwired (no natural slot yet): spotlight-indicator, blur-glide-menu, transition-panel, in-view image grid, animated-background grid, text-loop, social icons (no accounts), download-ios (no app), next-dot-fill, cursor-follow-share, subscribe-shine, contact-details-reveal, motion-faqs (home FAQ is native) — all live in components.html when pages need them.
+
+## 2026-09-14 · DEPLOYED to production (wumihealth.com)
+- Commits: b0b73e8 (site build) + 26cd577 (deploy fix). Live: / = Living Ledger home; /security /about /contact /request-demo /404 all 200 with correct titles; og-*.png + self-hosted fonts served.
+- Deploy mechanics: vite closeBundle hook swaps SPA entry → dist/app.html, Ledger home → dist/index.html; vercel.json cleanUrls + SPA catch-all → /app.html. First push FAILED (invalid `check` prop in vercel.json rewrites — caught via `vercel pull` + local `vercel build`).
+- React app intact at /app.html (old home reachable via SPA routes only). Rollback = remove the closeBundle plugin + restore old vercel.json.
+- NOTE (uncommitted): src/ changes (deleted Blog/JoinWaitlist/AuthDebug per kill list, modified App/Header/Index/Contact) + package.json lockfile bumps remain uncommitted — founder's in-flight work, left out of this deploy on purpose.
