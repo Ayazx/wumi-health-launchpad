@@ -670,6 +670,21 @@ footer { border-top: 1px solid var(--line); padding: 40px 0 48px; position: rela
 .toast.deny .tdot { background: var(--deny); }
 
 /* ============================================================
+   AUDIENCE SPLIT — what each side gets
+   ============================================================ */
+.aud-grid { display:grid; grid-template-columns:1fr 1fr; gap:16px; margin-top:34px; }
+@media (max-width:767px){ .aud-grid { grid-template-columns:1fr; } }
+.aud-card { background:var(--s1); border:1px solid var(--line); border-radius:var(--r-lg); padding:26px 26px 22px; }
+.aud-card > .mono-label { margin-bottom:16px; }
+.aud-card ul { list-style:none; margin:0; padding:0; display:grid; gap:13px; }
+.aud-card li { display:grid; grid-template-columns:14px 1fr; gap:10px; align-items:baseline; }
+.aud-card li::before { content:"—"; color:var(--tide); font-family:var(--font-mono); font-size:12px; }
+.aud-card li b { display:block; font-weight:500; font-size:14.5px; color:var(--fg); }
+.aud-card li span { display:block; font-size:12.5px; color:var(--muted); line-height:1.55; margin-top:2px; }
+.next-strip { margin-top:26px; text-align:center; font-family:var(--font-mono); font-size:11px; letter-spacing:.06em; text-transform:uppercase; color:var(--meta); }
+.next-strip b { color:var(--fg-2); font-weight:500; }
+
+/* ============================================================
    MODULES BENTO — hover-feature-cards grammar
    ============================================================ */
 .hfc { display:grid; grid-template-columns:1fr 1fr; gap:12px; margin-top:34px; }
@@ -957,6 +972,34 @@ footer { border-top: 1px solid var(--line); padding: 40px 0 48px; position: rela
         </div>
       </div>
     </div>
+  </div>
+</section>
+
+<section class="section" aria-label="For clinics and patients">
+  <div class="container">
+    <h2 class="d2" data-masklines><span class="rv-line"><span>For your clinic. For your patients.</span></span></h2>
+    <p class="lead rise" data-rise style="margin-top:14px;">One system, two sides of the desk — each gets what it actually needs.</p>
+    <div class="aud-grid">
+      <div class="aud-card rise" data-rise>
+        <span class="mono-label">For the clinic</span>
+        <ul>
+          <li><div><b>EHR-grade clinical core</b><span>Encounters, e-prescriptions and orders on one patient record — one screen.</span></div></li>
+          <li><div><b>Labs on rails</b><span>Results publish straight to the record the moment they're signed. No re-keying, no phone calls.</span></div></li>
+          <li><div><b>Access that can't leak</b><span>Staff see only what the patient granted — audited on every entry.</span></div></li>
+          <li><div><b>Fewer moving parts</b><span>One record per patient. No duplicate files, no lost history to chase.</span></div></li>
+        </ul>
+      </div>
+      <div class="aud-card rise" data-rise>
+        <span class="mono-label">For the patient</span>
+        <ul>
+          <li><div><b>Own your record</b><span>It follows you to any clinic, for life. Leaving a provider never means leaving your history.</span></div></li>
+          <li><div><b>One source of truth</b><span>Every visit, test and prescription in a single timeline.</span></div></li>
+          <li><div><b>You decide who sees what</b><span>Grant per scope, revoke any time — denial always wins.</span></div></li>
+          <li><div><b>Your history in your pocket</b><span>A QR health card anchored to your CNIC.</span></div></li>
+        </ul>
+      </div>
+    </div>
+    <p class="next-strip rise" data-rise>Next on the rails: <b>scheduling · billing &amp; coding · revenue-cycle tooling · AI-assisted workflows · messaging · analytics · patient app</b></p>
   </div>
 </section>
 
