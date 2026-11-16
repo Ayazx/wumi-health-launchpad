@@ -15,6 +15,10 @@ const NAV_LINKS = [
   { href: '/contact', label: 'Contact' },
 ];
 
+// The clinic workstation is a separate app with its own password + TOTP sign-in. The CTA exists only
+// when a deployment URL has been configured; a link to nothing is worse than no link.
+const WORKSTATION_URL: string | undefined = import.meta.env.VITE_WORKSTATION_URL;
+
 const Header = () => {
   const [isMenuOpen, setIsMenuOpen] = useState(false);
   const [isVisible, setIsVisible] = useState(true);
@@ -105,9 +109,6 @@ const Header = () => {
               src={wumiLogo}
               alt="Wumi Health"
               className="h-11 w-auto transition-transform duration-medium ease-wumi group-hover:scale-[1.07] group-hover:-rotate-1 group-focus-visible:scale-[1.07]"
-              style={{ filter: 'drop-shadow(0 0 0px transparent)', transition: 'transform var(--motion-medium) var(--easing), filter var(--motion-medium) var(--easing)' }}
-              onMouseEnter={(e) => { e.currentTarget.style.filter = 'drop-shadow(0 0 14px color-mix(in srgb, var(--signal-tide) 45%, transparent))'; }}
-              onMouseLeave={(e) => { e.currentTarget.style.filter = 'drop-shadow(0 0 0px transparent)'; }}
             />
           </a>
 
@@ -128,9 +129,14 @@ const Header = () => {
           {/* Theme toggle + auth actions */}
           <div className="hidden md:flex items-center gap-2 flex-shrink-0">
             <ThemeToggle />
+            {WORKSTATION_URL && (
+              <a href={WORKSTATION_URL} target="_blank" rel="noopener noreferrer">
+                <Button variant="outline" size="sm">Clinic sign-in</Button>
+              </a>
+            )}
             {user ? (
               <>
-                <Link to="/request-demo">
+                <Link to="/demo">
                   <Button variant="ghost" size="sm">Demo</Button>
                 </Link>
                 {isAdmin && (
@@ -205,11 +211,17 @@ const Header = () => {
                ))}
              </nav>
             <div className="pt-3 mt-2 space-y-2 px-1" style={{ borderTop: '1px solid var(--hairline)' }}>
+              {WORKSTATION_URL && (
+                <a href={WORKSTATION_URL} target="_blank" rel="noopener noreferrer" className="block"
+                   onClick={() => setIsMenuOpen(false)}>
+                  <Button variant="outline" size="sm" className="w-full">Clinic sign-in</Button>
+                </a>
+              )}
               {user ? (
-                <>
-                  <Link to="/request-demo" className="block" onClick={() => setIsMenuOpen(false)}>
-                    <Button variant="outline" size="sm" className="w-full">Demo</Button>
-                  </Link>
+              <>
+                <Link to="/demo" className="block" onClick={() => setIsMenuOpen(false)}>
+                  <Button variant="outline" size="sm" className="w-full">Demo</Button>
+                </Link>
                   {isAdmin && (
                     <Link to="/admin/access-requests" className="block" onClick={() => setIsMenuOpen(false)}>
                       <Button variant="outline" size="sm" className="w-full">Admin</Button>
