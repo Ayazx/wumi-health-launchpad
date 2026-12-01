@@ -1,5 +1,11 @@
 {
   "cleanUrls": true,
+  "redirects": [
+    { "source": "/login", "destination": "https://app.wumihealth.com/login", "permanent": false },
+    { "source": "/app", "destination": "https://app.wumihealth.com/", "permanent": false },
+    { "source": "/app/:path*", "destination": "https://app.wumihealth.com/:path*", "permanent": false },
+    { "source": "/portal", "destination": "https://app.wumihealth.com/", "permanent": false }
+  ],
   "rewrites": [
     { "source": "/(.*)", "destination": "/app.html" }
   ]

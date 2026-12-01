@@ -155,15 +155,18 @@ const auroraState = { hero: { swell: 0, px: .5, py: .5, tx: .5, ty: .5 }, close:
 function mountAurora(id, state) {
   const canvas = document.getElementById(id);
   if (!canvas) return;
+  let currentLight = document.documentElement.getAttribute('data-theme') === 'light' ? 1 : 0;
   animSurface(canvas, FRAG_AURORA, (ctx, t) => {
     const { gl, uniforms } = ctx;
     state.px = lerp(state.px, state.tx, 0.06);
     state.py = lerp(state.py, state.ty, 0.06);
+    const targetLight = document.documentElement.getAttribute('data-theme') === 'light' ? 1 : 0;
+    currentLight = REDUCED ? targetLight : lerp(currentLight, targetLight, 0.08);
     gl.uniform2f(uniforms.uRes, canvas.width, canvas.height);
     gl.uniform1f(uniforms.uTime, t);
     gl.uniform1f(uniforms.uSwell, state.swell);
     gl.uniform2f(uniforms.uPointer, state.px, state.py);
-    gl.uniform1f(uniforms.uLight, document.documentElement.getAttribute('data-theme') === 'light' ? 1 : 0);
+    gl.uniform1f(uniforms.uLight, currentLight);
   });
 }
 mountAurora('auroraHero', auroraState.hero);
@@ -1337,12 +1340,31 @@ if (REDUCED) {
   const btn = document.getElementById('themeToggle');
   if (!btn) return;
   const meta = document.querySelector('meta[name="theme-color"]');
+  const syncSiteThemeCookie = (theme) => {
+    try {
+      const host = location.hostname || '';
+      const isProd = host === 'wumihealth.com' || host.endsWith('.wumihealth.com');
+      document.cookie = 'wumi_site_theme=' + theme + '; Path=/; Max-Age=31536000; SameSite=Lax' + (isProd ? '; Domain=.wumihealth.com; Secure' : '');
+    } catch (e) {}
+  };
+  const syncAppSigninLinks = (theme) => {
+    document.querySelectorAll('a[data-app-signin]').forEach((a) => {
+      try {
+        const u = new URL(a.getAttribute('href') || 'https://app.wumihealth.com/login', location.origin);
+        u.searchParams.set('theme', theme);
+        a.setAttribute('href', u.toString());
+      } catch (e) {}
+    });
+  };
   const apply = (light) => {
+    const theme = light ? 'light' : 'dark';
     if (light) document.documentElement.setAttribute('data-theme', 'light');
     else document.documentElement.removeAttribute('data-theme');
     btn.setAttribute('aria-pressed', String(light));
     btn.setAttribute('aria-label', light ? 'Switch to dark theme' : 'Switch to light theme');
     if (meta) meta.setAttribute('content', light ? '#f1f4ef' : '#0b0d0e');
+    syncSiteThemeCookie(theme);
+    syncAppSigninLinks(theme);
   };
   apply(document.documentElement.getAttribute('data-theme') === 'light');
   btn.addEventListener('click', () => {
