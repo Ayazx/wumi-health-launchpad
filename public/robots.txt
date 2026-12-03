@@ -2,7 +2,6 @@ User-agent: *
 Allow: /
 
 # Disallow technical folders
-Disallow: /assets/
 Disallow: /node_modules/
 Disallow: /dist/
 Disallow: /src/

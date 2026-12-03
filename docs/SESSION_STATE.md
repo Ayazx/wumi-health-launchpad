@@ -1,4 +1,15 @@
-# WUMI WEBSITE — SESSION STATE (2026-09-10)
+# WUMI WEBSITE — SESSION STATE (2026-12-03)
+
+## DONE: Hybrid Marketing Website Replacement & Production Deploy (2026-12-03)
+- **Replaced old marketing frontend with `Wumi-Health-Hybrid-Website/site/`:**
+  - Replaced `public/` (`home.html`, `security.html`, `about.html`, `contact.html`, `request-demo.html`, `404.html`, `assets/shell-*`, `type-motion.*`, `product-demo.*`, `consent-demo.*`, `rails-demo.*`, `patient-phone.*`, `home-motion.js`, `home-polish.css`, `hero-optics.css`, `secondary.*`, `security-polish.*`, `theme.js`, `fonts/mobile/`, `og-*.png`, `robots.txt`, `sitemap.xml`; removed obsolete `public/assets/wumi.js` and `public/vendor/`).
+  - Updated `vite.config.ts`, `vercel.json`, `package.json`, `package-lock.json`, `README.md`, `.env.example`, `scripts/portable.mjs`, `tests/marketing-build.test.mjs`, and synced `src/` to clean `HEAD` baseline.
+  - Preserved `.env` (`gqztkqgqqcboykoimwqv` Supabase + `VITE_WORKSTATION_URL=https://app.wumihealth.com/login`), `supabase/` functions & migrations (`submit-demo-request`, `get-access-state`, `grant-demo-access`, `admin-create-user`, `submit-contact`), `secondary.js` `submit-demo-request` endpoint, and `app.wumihealth.com` auth/portal redirects (`/signin`, `/signup`, `/login`, `/app`, `/portal`).
+- **Verified & Deployed:**
+  - `npm run typecheck`: PASS (`tsc -p tsconfig.app.json --noEmit && tsc -p tsconfig.node.json --noEmit`).
+  - `npm run build`: PASS (`vite build`, 4.57s).
+  - `npm test`: **7/7 PASS** (`tests/marketing-build.test.mjs`).
+  - Deployed to Vercel production (`https://wumi-health-launchpad-rnvwplg1w-mcorpltc.vercel.app`, aliased to `https://wumihealth.com`) and verified HTTP 200 on `/`, `/security`, `/about`, `/contact`, `/request-demo` plus 307 redirects for `/login`, `/signin`, `/signup`, `/demo`, `/app`, `/portal`.
 
 ## Active: NEW B2B site (two parallel tracks) — root `SESSION_STATE.md` holds resume checklist
 - Track A hand-built: `docs/design-system/site/v2/` (Vite+TS+vgpu). ink.ts WGSL shader
@@ -215,3 +226,12 @@ Next: user picks final set → React+Tailwind+shadcn port into site.
 - Deploy mechanics: vite closeBundle hook swaps SPA entry → dist/app.html, Ledger home → dist/index.html; vercel.json cleanUrls + SPA catch-all → /app.html. First push FAILED (invalid `check` prop in vercel.json rewrites — caught via `vercel pull` + local `vercel build`).
 - React app intact at /app.html (old home reachable via SPA routes only). Rollback = remove the closeBundle plugin + restore old vercel.json.
 - NOTE (uncommitted): src/ changes (deleted Blog/JoinWaitlist/AuthDebug per kill list, modified App/Header/Index/Contact) + package.json lockfile bumps remain uncommitted — founder's in-flight work, left out of this deploy on purpose.
+
+## 2026-09-14 · reveal-fallback fix + CIOS content plan v1 (CONTENT_PLAN.md)
+- **Reveal bug fixed** ("below The record was never yours sometimes doesn't load"): problem rows were clip-path-hidden until an IO batch fired; fast scroll could miss it. Added a scroll/resize rAF fallback that force-reveals anything inside the viewport on all 6 pages (home via wumi.js). Verified: rows reveal under worst-case jump-scrolling; 0 visible-but-unrevealed elements.
+- **CIOS content room** (SEO strategist + dual-audience copywriter + adversarial round, 10 fixes): **docs/design-system/CONTENT_PLAN.md** — SEO spec (titles/metas/keyword map/schema), per-page final copy (keep/change), repetition-kill matrix (one home per sentence — "Denial always wins" → /security, hash-chain → /security, pricing/migration → /request-demo, human-reads → /contact), internal-link map, canon-sync step for CONTENT.md, TSX deltas. Patient coverage added (rd patient line, persona relabel, about lead split). Founder decision recorded: home H1 stays prototype version (SEO carried in title/meta) — SEO alternate documented.
+- Content plan is a PROPOSAL — page copy changes await founder approval. og:image metas fixed to og-home.png (repo + deploy copy). Deployed via 374c77c.
+
+## 2026-09-14 · audience-split value section on home (founder direction)
+- New home section "For your clinic. For your patients." — two-column benefit panel: clinic (EHR-grade clinical core, labs on rails, access that can't leak, fewer moving parts) / patient (own your record, one source of truth, you decide who sees what, history in your pocket) + Next-strip naming billing & coding, revenue-cycle tooling, AI-assisted workflows as roadmap.
+- Honesty ruling applied: founder's draft promised billing/coding/RCM/AI as current offers — those are unshipped per BUILD_FACTS/STRUCTURE, so they're presented as labeled roadmap ("Next on the rails"), not offers. "Reduced delays" mechanized ("results publish the moment they're signed"). CONTENT_PLAN §2.6 updated.

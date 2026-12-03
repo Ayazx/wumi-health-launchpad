@@ -1,12 +1,17 @@
 {
   "cleanUrls": true,
   "redirects": [
+    { "source": "/product", "destination": "/#product", "permanent": false },
+    { "source": "/demo", "destination": "/request-demo", "permanent": false },
+    { "source": "/signin", "destination": "https://app.wumihealth.com/login", "permanent": false },
+    { "source": "/signup", "destination": "https://app.wumihealth.com/register", "permanent": false },
     { "source": "/login", "destination": "https://app.wumihealth.com/login", "permanent": false },
     { "source": "/app", "destination": "https://app.wumihealth.com/", "permanent": false },
     { "source": "/app/:path*", "destination": "https://app.wumihealth.com/:path*", "permanent": false },
     { "source": "/portal", "destination": "https://app.wumihealth.com/", "permanent": false }
   ],
   "rewrites": [
-    { "source": "/(.*)", "destination": "/app.html" }
+    { "source": "/auth/callback", "destination": "/app.html" },
+    { "source": "/admin/access-requests", "destination": "/app.html" }
   ]
 }
