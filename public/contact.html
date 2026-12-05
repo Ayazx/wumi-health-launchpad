@@ -8,6 +8,8 @@
 <meta name="description" content="Tell Wumi about your clinic, lab or pharmacy, or email the team directly.">
 <link rel="canonical" href="https://wumihealth.com/contact">
 <meta property="og:type" content="website">
+<meta property="og:site_name" content="Wumi Health">
+<meta property="og:url" content="https://wumihealth.com/contact">
 <meta property="og:title" content="Contact — Wumi Health">
 <meta property="og:description" content="Tell Wumi about your clinic, lab or pharmacy, or email the team directly.">
 <meta property="og:image" content="https://wumihealth.com/og-contact.png">
@@ -15,6 +17,7 @@
 <link rel="icon" href="/favicon.ico" sizes="64x64">
 <link rel="apple-touch-icon" href="/apple-touch-icon.png">
 <script src="/assets/theme.js"></script>
+<link rel="preload" href="/assets/type-motion.js" as="script">
 <link rel="preload" href="/fonts/Geist.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="/fonts/fonts.css">
 <link rel="stylesheet" href="/assets/secondary.css">
@@ -36,7 +39,7 @@
   <div class="sec-panel"><div class="sec-panel-top"><h2>Write to Wumi</h2><p>Prepare a draft here, then send it from your email app.</p></div><form class="sec-form" data-inquiry="contact" method="post" action="mailto:hello@wumihealth.com" enctype="text/plain">
   <div class="sec-fields"><div class="sec-field sec-wide"><label for="field-role">What describes your work?</label><select id="field-role" name="role"><option>I run a clinic</option><option>I work in a lab</option><option>I run a pharmacy</option><option>I am a clinician</option><option>Something else</option></select></div><div class="sec-field"><label for="field-name">Your name</label><input id="field-name" name="name" type="text" autocomplete="name" required maxlength="130"></div><div class="sec-field"><label for="field-email">Work email</label><input id="field-email" name="email" type="email" autocomplete="email" required maxlength="254"></div><div class="sec-field sec-wide"><label for="field-org">Organization <small>(optional)</small></label><input id="field-org" name="org" type="text" autocomplete="organization" maxlength="180"></div><div class="sec-field sec-wide"><label for="field-notes">Your question</label><textarea id="field-notes" name="notes" maxlength="1500" aria-describedby="sec-form-hint" required rows="4"></textarea></div></div>
   <p class="sec-hint" id="sec-form-hint">Please leave patient names, ID numbers and medical details out of your message.</p>
-  <button type="submit" class="sec-btn sec-primary" data-submit>Prepare email draft<span aria-hidden="true">↗</span></button>
+  <button type="submit" class="sec-btn sec-primary" data-submit data-primary-cta>Prepare email draft<span aria-hidden="true">↗</span></button>
   <p class="sec-feedback" role="status" aria-live="polite" tabindex="-1" data-feedback></p>
   <div class="sec-draft" hidden data-draft>
     <label for="prepared-draft">Prepared email</label>

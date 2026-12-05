@@ -1,5 +1,8 @@
 /* Scaled workstation shell. Color values mirror hospital-web/src/app/globals.css. */
 [data-product-demo] { min-width: 0; }
+/* Hold the demo's place until its script mounts it, so the text under it does not jump on load.
+   shortcut: a fixed 1000px (the mounted demo is 1055px at its shortest); if the script never runs the space stays empty. */
+[data-wumi-js] [data-product-demo]:empty { min-height: 1000px; }
 .wd-demo {
   --wd-base:#f7f7f1; --wd-band:#f1f8dd; --wd-card:#fff; --wd-field:#f0f2ea; --wd-hover:#eef2e6;
   --wd-line:rgba(10,10,10,.12); --wd-edge:rgba(10,10,10,.24); --wd-ink:#0a0a0a; --wd-ink2:#1d1f24; --wd-muted:#525a54;

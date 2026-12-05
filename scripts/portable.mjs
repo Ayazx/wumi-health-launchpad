@@ -1,7 +1,7 @@
 // Portable copy of the public site: the same six pages with relative links.
 // It opens from a folder (double-click index.html), under any sub-path and as a
 // multi-file preview. The hosted build in dist/ keeps its root-absolute URLs.
-//   node scripts/portable.mjs [outDir]      (run after `npm run build`)
+//   npm run portable      (builds first, then writes dist-portable/)
 import fs from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
@@ -9,7 +9,7 @@ import { fileURLToPath } from 'node:url';
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const dist = path.join(root, 'dist');
 const source = path.join(root, 'public');
-const out = path.resolve(process.argv[2] || path.join(root, 'dist-portable'));
+const out = path.join(root, 'dist-portable');
 const pages = { '': 'index.html', security: 'security.html', about: 'about.html', contact: 'contact.html', 'request-demo': 'request-demo.html', product: 'index.html#product', demo: 'request-demo.html' };
 
 if (!fs.existsSync(path.join(dist, 'index.html'))) throw new Error('Run `npm run build` first: dist/index.html is missing.');
@@ -43,7 +43,7 @@ for (const name of fs.readdirSync(path.join(out, 'assets'))) {
   if (name.endsWith('.css')) fs.writeFileSync(file, fs.readFileSync(file, 'utf8').replace(/url\((['"]?)\/(fonts|assets)\//g, 'url($1../$2/'));
   if (name.endsWith('.js')) fs.writeFileSync(file, fs.readFileSync(file, 'utf8').replace(/(["'])\/assets\//g, '$1assets/'));
 }
-for (const icon of ['favicon.ico', 'favicon.png', 'favicon-64.png', 'apple-touch-icon.png']) {
+for (const icon of ['favicon.ico', 'apple-touch-icon.png']) {
   fs.copyFileSync(path.join(source, icon), path.join(out, icon));
 }
 

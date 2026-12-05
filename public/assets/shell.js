@@ -64,9 +64,10 @@
       observer.observe(product);
     }
     // One lime action per viewport (Wumi Preview Offline): the header button is an
-    // outline while the page's own primary action is on screen.
+    // outline while the page's own primary action is on screen. The product demo redraws
+    // its buttons, so the whole demo counts while any of it is in view.
     const request = header.querySelector('.wumi-request');
-    const primary = [...document.querySelectorAll('[data-primary-cta]')];
+    const primary = [...document.querySelectorAll('[data-primary-cta], [data-product-demo]')];
     if (request && primary.length && window.IntersectionObserver) {
       const shown = new Set();
       const quiet = new IntersectionObserver((entries) => {

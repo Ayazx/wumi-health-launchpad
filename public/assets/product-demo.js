@@ -64,6 +64,10 @@
     reason: 'Blood pressure follow-up', note: 'Review home readings and recent lab results.', events: []
   });
   const labels = {pending:'Pending', granted:'Access granted', denied:'Request declined', revoked:'Access revoked', expired:'Grant expired'};
+  // Sample dates follow the visitor's calendar, so the 7-day grant never reads as already expired.
+  const now = new Date(), two = (n) => String(n).padStart(2, '0');
+  const today = now.getFullYear() + '-' + two(now.getMonth() + 1) + '-' + two(now.getDate());
+  const expiry = new Date(now.getFullYear(), now.getMonth(), now.getDate() + 7).toLocaleDateString('en-GB', {day:'numeric', month:'short'});
   const vitalReadings = [
     ['Blood pressure','124/79','mmHg','pulse'], ['Heart rate','72','beats/min','heart'],
     ['SpO₂','99','%','wind'], ['Temperature','—','','temp']
@@ -88,7 +92,7 @@
       <div class="wd-vital"><div class="wd-vital-head"><span class="wd-label">${label}</span>${icon(glyph)}</div>
         <p><b>${value}</b> <small>${unit}</small></p>
         <span class="wd-count">${unit ? '1 reading' : 'No readings yet'}</span>
-        <time>${unit ? '2026-12-03 09:45' : '—'}</time></div>`).join('')}</div></div>`;
+        <time>${unit ? today + ' 09:45' : '—'}</time></div>`).join('')}</div></div>`;
   }
 
   const soapTemplates = {
@@ -116,7 +120,7 @@
     let lab = `<p>labs not granted. Prior lab reports stay closed until the patient approves the request.</p>${action('see-access','View patient’s access controls')}`;
     if (s.grant === 'granted') {
       lab = s.reportOpen ? `${notice('Signed report opened')}<p>Complete blood count · North Clinic laboratory</p><p class="wd-small">The patient can review this read in access history.</p>`
-        : `<p>labs granted, read only, until 10 Dec.</p>${action('read','Open signed report')}`;
+        : `<p>labs granted, read only, until ${expiry}.</p>${action('read','Open signed report')}`;
     }
     const progress = s.encounter === 'signed' ? 'Signed &amp; closed' : 'In progress';
     const list = entries => `<ul class="wd-list">${entries.map(x=>`<li>${x}</li>`).join('')}</ul>`;
@@ -133,7 +137,7 @@
     const active = s.grant === 'granted';
     const request = `<div class="wd-request-person"><div><strong>North Clinic</strong><p>Requested scope: Labs</p></div>
       ${badge(labels[s.grant],active ? 'success' : s.grant === 'pending' ? 'accent' : 'neutral')}</div>
-      ${pair('Access level','Read only')}${pair(active ? 'Expires' : s.grant === 'expired' ? 'Expired on' : 'Expires in',active || s.grant === 'expired' ? '10 Dec' : '7 days')}
+      ${pair('Access level','Read only')}${pair(active ? 'Expires' : s.grant === 'expired' ? 'Expired on' : 'Expires in',active || s.grant === 'expired' ? expiry : '7 days')}
       ${s.grant === 'pending' ? `<div class="wd-actions">${action('deny','Decline')}${action('allow','Approve request',true)}</div>` : active ? action('revoke','Revoke') : ''}`;
     const vault = `<div class="wd-box-pair"><div class="wd-box"><span class="wd-label">Vault PIN status</span><strong>${icon('pin')} PIN configured</strong></div>
       <div class="wd-box"><span class="wd-label">Protected items</span><b>1</b></div></div><p class="wd-small">Vaulted entries appear as “Protected record” in timelines and stay hidden from routine provider reads.</p>`;

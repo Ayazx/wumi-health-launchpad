@@ -28,7 +28,7 @@ function renderPage(name: string) {
     if (tag === "header") {
       const current = 'data-page="' + name + '"';
       template = template.replace(current, current + ' aria-current="page"');
-    }
+    } else template = template.replace(/©\s*\d{4}/, "© " + new Date().getFullYear());
     const slot = new RegExp("(<" + tag + "\\b[^>]*\\bdata-wumi-" + tag + "[^>]*>)\\s*(</" + tag + ">)", "i");
     html = html.replace(slot, (_, start: string, end: string) => start + template + end);
   }
@@ -108,6 +108,8 @@ function marketingPages(): Plugin {
 }
 
 export default defineConfig(({ mode }) => ({
+  // No single-page fallback: a missing file answers 404 in dev and preview, as it does on the host.
+  appType: "mpa",
   server: { host: "::", port: 8080 },
   plugins: [react(), mode === "development" && componentTagger(), marketingPages()].filter(Boolean),
   resolve: { alias: { "@": path.resolve(__dirname, "./src") } },

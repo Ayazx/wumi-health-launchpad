@@ -6,7 +6,7 @@
   <title>Wumi Health — The patient decides who sees what</title>
   <meta name="description" content="Wumi connects clinic visits and lab results in a patient-held record. Patients can grant access to specific parts of their record and review their access history.">
   <link rel="canonical" href="https://wumihealth.com/">
-  <meta name="theme-color" content="#0a1311">
+  <meta name="theme-color" content="#0b0d0e">
   <meta property="og:type" content="website">
   <meta property="og:site_name" content="Wumi Health">
   <meta property="og:url" content="https://wumihealth.com/">
@@ -17,6 +17,7 @@
   <link rel="icon" href="/favicon.ico" sizes="64x64">
   <link rel="apple-touch-icon" href="/apple-touch-icon.png">
   <script src="/assets/theme.js"></script>
+  <link rel="preload" href="/assets/type-motion.js" as="script">
   <link rel="preload" href="/fonts/Geist.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="/fonts/fonts.css">
   <link rel="stylesheet" href="/assets/home-polish.css">
@@ -117,8 +118,11 @@
           <noscript><div class="hp-nojs"><h2>Consent request</h2><p>In this example, a clinic asks to read a signed lab report. The patient can approve or decline the request. Enable JavaScript to try both outcomes.</p></div></noscript>
         </div>
       </div>
-      <div class="mq hp-verbs" data-marquee role="group" aria-label="What a Wumi record keeps track of">
-        <div class="mq-glide"><ul class="mq-run"><li>Request</li><li>Approve</li><li>Decline</li><li>Revoke</li><li>View</li><li>Order</li><li>Prescribe</li><li>Sign</li><li>Accept</li><li>Hold</li><li>Scan</li><li>Review</li></ul></div>
+      <div class="hp-verbs-row">
+        <div class="mq hp-verbs" data-marquee role="group" aria-label="What a Wumi record keeps track of">
+          <div class="mq-glide"><ul class="mq-run"><li>Request</li><li>Approve</li><li>Decline</li><li>Revoke</li><li>View</li><li>Order</li><li>Prescribe</li><li>Sign</li><li>Accept</li><li>Hold</li><li>Scan</li><li>Review</li></ul></div>
+        </div>
+        <button type="button" class="tm-pause" data-tm-pause aria-pressed="false" aria-label="Pause motion" title="Pause motion" hidden></button>
       </div>
     </section>
 
@@ -157,7 +161,7 @@
       <div class="hp-wrap hp-thesis-grid">
         <div class="hp-thesis-copy">
           <div class="hp-thesis-statement">
-            <h2 id="thesis-title" data-masklines aria-label="A medical record should belong to the person it describes."><span aria-hidden="true">A medical record should belong to</span><br><span class="roller" aria-hidden="true" data-roller data-roller-hold="[data-patient-phone]" data-phrases='["the person it describes.","the patient.","no clinic.","no database."]'><span class="r-out">the person it describes.</span><span class="r-in">the person it describes.</span></span></h2>
+            <h2 id="thesis-title" data-masklines aria-label="A medical record should belong to the person it describes."><span aria-hidden="true">A medical record should belong to</span> <br><span class="roller" aria-hidden="true" data-roller data-roller-hold="[data-patient-phone]" data-phrases='["the person it describes.","the patient.","no clinic.","no database."]'><span class="r-out" data-phrase="the person it describes."></span><span class="r-in">the person it describes.</span></span></h2>
           </div>
           <div class="hp-principles">
             <article data-rise><h3>For your clinic.</h3><p>Bring encounter notes, test orders and signed results together. A clinician can request the parts of a patient’s history needed for a visit.</p></article>
@@ -173,7 +177,7 @@
         <div class="hp-info-heading"><h2 id="faq-title" data-masklines>What clinics ask.</h2></div>
         <div class="hp-questions">
           <details data-rise><summary>What do we need to run Wumi?</summary><p>Clinic OS runs in a modern browser. During onboarding, the team can walk through how your clinicians, front desk and lab work together.</p></details>
-          <details data-rise><summary>Who owns the record?</summary><p>The patient holds the record. Each participating clinic contributes its encounters, and patients manage sharing through the portal.</p></details>
+          <details data-rise><summary>Who owns the record?</summary><p>The patient holds the record. Each clinic that joins contributes its encounters, and patients manage sharing through the portal.</p></details>
           <details data-rise><summary>What happens when a patient declines a request?</summary><p>In the example above, declining the lab request keeps that clinic from opening the signed report. A refused read opens nothing. Each read the patient has permitted leaves a receipt they can review.</p></details>
           <details data-rise><summary>What about the files we already have?</summary><p>Onboarding works through your existing paper files with your clinic. <a href="/contact">Tell us about your records.</a></p></details>
           <details data-rise><summary>How do labs and pharmacy connect?</summary><p>The clinic can order a test for a lab to complete or route a prescription to a pharmacy. In the sample pharmacy inbox, you can accept a prescription and place a safety hold.</p></details>

@@ -7,9 +7,9 @@ import Header from '@/components/Header';
 
 export default function AuthDebug() {
   const { user, loading } = useAuth();
-  const [session, setSession] = useState<any>(null);
-  const [profile, setProfile] = useState<any>(null);
-  const [roles, setRoles] = useState<any[]>([]);
+  const [session, setSession] = useState<unknown>(null);
+  const [profile, setProfile] = useState<unknown>(null);
+  const [roles, setRoles] = useState<unknown[]>([]);
   const [isAdmin, setIsAdmin] = useState<boolean | null>(null);
 
   useEffect(() => {

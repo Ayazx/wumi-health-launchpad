@@ -131,6 +131,20 @@
     queueCheck();
   }
 
+  /* ---------- motion that runs by itself: one pause control, and the system setting ---------- */
+  // Each looping effect adds the function that starts or stops it.
+  const calm = matchMedia('(prefers-reduced-motion: reduce)');
+  const loops = [];
+  let paused = false, resting = false;
+  // Reduced motion switched on while the page is open: stop for this visit and show everything at
+  // rest. Checked here as well as on the change event, which a page with no frames left may not get.
+  const still = () => {
+    if (calm.matches && !resting) { resting = true; root.removeAttribute('data-tm'); }
+    return paused || resting;
+  };
+  // Checks the setting first, so a change mid-visit stops the loops that are off screen too.
+  const refresh = () => { still(); loops.forEach((sync) => sync()); };
+
   /* ---------- rolling phrase (Offline thesisRoller) ---------- */
   for (const roller of all('[data-roller]')) {
     const phrases = JSON.parse(roller.dataset.phrases || '[]');
@@ -138,6 +152,7 @@
     if (!live || !current || phrases.length < 2) continue;
     let index = 0, timer = 0, seen = false, held = false;
     const step = () => {
+      if (still()) return sync();
       index = (index + 1) % phrases.length;
       const old = current.cloneNode(true);
       old.className = 'r-old';
@@ -147,6 +162,7 @@
       current.style.filter = 'blur(4px)';
       current.style.opacity = '0';
       current.textContent = phrases[index];
+      void current.offsetWidth; // commit the start state, or the first change can land as a cut
       old.style.transition = 'transform .55s ' + EXPO + ', opacity .4s, filter .55s ' + EXPO;
       requestAnimationFrame(() => {
         old.style.transform = 'translateY(-110%) rotateX(40deg)';
@@ -161,12 +177,13 @@
     };
     // The phrase rolls only while it is on screen and nothing nearby is being used.
     const sync = () => {
-      const run = seen && !held && !document.hidden;
+      const run = seen && !held && !document.hidden && !still();
       if (run && !timer) timer = setInterval(step, 2600);
       else if (!run && timer) { clearInterval(timer); timer = 0; }
     };
     new IntersectionObserver(([entry]) => { seen = entry.isIntersecting; sync(); }, { threshold: 0.6 }).observe(roller);
     document.addEventListener('visibilitychange', sync);
+    loops.push(sync);
     const neighbour = roller.dataset.rollerHold && document.querySelector(roller.dataset.rollerHold);
     if (neighbour) {
       const hold = (value) => () => { held = value; sync(); };
@@ -201,7 +218,7 @@
     };
     const tick = () => {
       frame = 0;
-      if (!visible || document.hidden || !runWidth) return;
+      if (!visible || document.hidden || !runWidth || still()) return;
       if (!dragging) {
         const target = 0.55 + boost;
         velocity = lerp(velocity, Math.sign(velocity || -1) * target, 0.06);
@@ -213,7 +230,8 @@
       }
       frame = requestAnimationFrame(tick);
     };
-    const wake = () => { if (!frame && visible && !document.hidden) frame = requestAnimationFrame(tick); };
+    const wake = () => { if (!frame && visible && !document.hidden && !still()) frame = requestAnimationFrame(tick); };
+    loops.push(wake);
     measure();
     addEventListener('resize', measure, { passive: true });
     document.fonts?.ready.then(measure);
@@ -247,6 +265,17 @@
       lastScroll = scrollY;
     }, { passive: true });
   }
+
+  const pause = document.querySelector('[data-tm-pause]');
+  if (pause && loops.length) {
+    pause.hidden = false;
+    pause.addEventListener('click', () => {
+      paused = !paused;
+      pause.setAttribute('aria-pressed', String(paused));
+      refresh();
+    });
+  }
+  calm.addEventListener('change', refresh);
 
   if (live) root.setAttribute('data-tm', 'ready');
 })();

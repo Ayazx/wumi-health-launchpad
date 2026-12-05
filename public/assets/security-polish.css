@@ -40,7 +40,7 @@ body.security-page {margin:0;background:var(--wumi-ground,#0b0e0e);color:var(--w
 .security-page .sp-copy h2,.security-page .sp-limits-heading h2 {font-size:var(--wumi-d2-size);line-height:1.04}
 .sp-copy>p.sp-fine {margin-top:22px;font-size:14px;max-width:44ch}
 /* The product-status note from Wumi Preview Offline: what exists today, next to the illustration. */
-.sp-copy>p.sp-built {margin-top:22px;padding:2px 0 2px 16px;border-left:2px solid var(--sp-accent);font-size:14px;line-height:1.55;max-width:44ch}
+.sp-copy>p.sp-built {margin-top:22px;padding-top:14px;border-top:1px solid var(--sp-line);font-size:14px;line-height:1.55;max-width:44ch}
 .sp-built strong {display:block;color:var(--wumi-ink);font-weight:600}
 .sp-chain-section {background:linear-gradient(110deg,var(--sp-plate),var(--wumi-ground) 98%)}
 .sp-chain {overflow:hidden;border:1px solid var(--sp-line);border-radius:14px;background:var(--wumi-ground,#0b0e0e)}

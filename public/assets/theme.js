@@ -45,4 +45,6 @@
   window.addEventListener('storage', (event) => {
     if (event.key === key || event.key === null) apply(savedTheme());
   });
+  // A page restored by Back keeps its old state, so pick up a theme chosen on the page just left.
+  window.addEventListener('pageshow', (event) => { if (event.persisted) apply(savedTheme()); });
 })();

@@ -47,9 +47,13 @@
       if (demo && data.notes) lines.push('', 'What I’d like to see:', data.notes);
       const body = lines.join('\n');
       draftText.value = 'To: ' + inbox + '\nSubject: ' + subject + '\n\n' + body;
-      emailLink.href = 'mailto:' + inbox + '?subject=' + encodeURIComponent(subject) + '&body=' + encodeURIComponent(body);
+      const link = 'mailto:' + inbox + '?subject=' + encodeURIComponent(subject);
+      const full = link + '&body=' + encodeURIComponent(body);
+      // Some mail apps cut or refuse a link past about 2,000 characters. The draft box still holds the whole message.
+      const long = full.length > 1900;
+      emailLink.href = long ? link : full;
       draftPanel.hidden = false;
-      announce(message);
+      announce(message + (long ? ' Your message is long, so copy the draft into the email.' : ''));
     }
 
     function resetFeedback(event) {

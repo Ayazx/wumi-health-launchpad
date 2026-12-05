@@ -54,6 +54,8 @@
       '<div class="wc-history-scroll"><table><caption class="wc-sr">Sample access receipts, newest first</caption><thead><tr><th scope="col">Actor &amp; time</th><th scope="col">Action &amp; basis</th><th scope="col">Outcome</th></tr></thead><tbody data-wc-history></tbody></table></div></details></section>',
       '<span class="wc-sr" aria-live="polite" aria-atomic="true" data-wc-announce></span>'
     ].join('');
+    // On Home the compact sample sits directly under the h1, so its headings read one level up.
+    if (root.dataset.consentDemo === 'compact') root.querySelectorAll('h3,h4').forEach(h => h.setAttribute('aria-level', h.tagName === 'H3' ? '2' : '3'));
     const get = name => root.querySelector('[data-wc-'+name+']');
     const select = root.querySelector('select');
     scopes.forEach((scope, i) => select.add(new Option(scope.name, String(i))));

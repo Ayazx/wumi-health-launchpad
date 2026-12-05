@@ -245,12 +245,18 @@ body {
   border-left-color: var(--hp-fine);
   transform: translate(calc(var(--hp-x,0)*-5px),calc(var(--hp-y,0)*-5px)) rotate(-.8deg);
 }
+.hp-verbs-row { position: relative; z-index: 2; display: flex; align-items: center; border-top: 1px solid var(--hp-line); }
 .hp-verbs {
-  z-index: 2;
-  border-top: 1px solid var(--hp-line);
+  flex: 1;
+  min-width: 0;
   mask-image: linear-gradient(90deg, transparent, #000 12%, #000 88%, transparent);
 }
+/* The pause icon ends on the page's right edge. */
+.hp-verbs-row .tm-pause { margin-inline-end: max(4px, calc((100% - var(--wumi-wrap)) / 2 - 17px)); }
 .hp-verbs .mq-run { text-transform: uppercase; }
+/* Not gliding: the verbs wrap inside the page width, where the edge fade would only hide them. */
+:root:not([data-tm]) .hp-verbs { mask-image: none; }
+:root:not([data-tm]) .hp-verbs .mq-glide { width: var(--wumi-wrap); margin-inline: auto; }
 .hp-section { padding: clamp(76px, 7.7vw, 122px) 0; }
 .hp-section-heading { margin-bottom: clamp(30px, 3.2vw, 48px); }
 .hp-section-heading h2, .hp-info-heading h2, .hp-thesis-statement h2,

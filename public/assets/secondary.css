@@ -110,7 +110,8 @@ body {margin:0; background:var(--wumi-ground,#0b0d0e); color:var(--wumi-ink,#f4f
 .sec-form textarea {resize:vertical; min-height:96px;}
 .sec-form select {color-scheme:dark;}
 :root[data-theme="light"] .sec-form select {color-scheme:light;}
-.sec-hint {margin:9px 0 22px!important; color:var(--sec-muted); font-size:.83rem; line-height:1.45;}
+.sec-hint {margin:9px 0 22px!important; color:var(--sec-muted); font-size:.83rem; line-height:1.45; overflow-wrap:anywhere;}
+.sec-hint + .sec-hint {margin-top:-14px!important;} /* two notes read as one block: 22px - 14px = 8px between them */
 .sec-form [data-submit] {
   min-inline-size:0;
   max-inline-size:100%;

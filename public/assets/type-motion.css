@@ -59,6 +59,7 @@
    over it, so nothing around the heading moves when the words change. */
 .roller { display: block; position: relative; overflow: hidden; padding-block: .12em .2em; margin-block: -.12em -.2em; }
 .roller .r-out { display: block; visibility: hidden; }
+.roller .r-out::before { content: attr(data-phrase); }
 .roller .r-in, .roller .r-old { display: block; position: absolute; left: 0; right: 0; top: .12em; }
 
 /* Ledger-verb marquee (Offline #marquee). */
@@ -69,6 +70,33 @@
 .mq-run li { display: inline-flex; align-items: center; padding: 0 4px; }
 .mq-run li::after { content: ""; width: 4px; height: 4px; border-radius: 50%; background: var(--wumi-accent); opacity: .75; margin: 0 18px 0 22px; flex: 0 0 auto; }
 
+/* One control stops and restarts everything that moves by itself (the marquee and the rolling
+   phrase). It is shown only while they run. The icon is drawn with borders: bars, then a triangle. */
+.tm-pause { flex: none; display: grid; place-items: center; inline-size: 44px; block-size: 44px; padding: 0; border: 0; border-radius: 50%; background: none; color: var(--wumi-muted); cursor: pointer; }
+.tm-pause::before { content: ""; box-sizing: border-box; inline-size: 10px; block-size: 12px; border-inline: 3px solid currentColor; }
+.tm-pause[aria-pressed="true"]::before { inline-size: 0; border-block: 6px solid transparent; border-inline: 10px solid currentColor; border-inline-end: 0; }
+.tm-pause:hover { color: var(--wumi-ink); }
+.tm-pause:focus-visible { outline: 2px solid var(--wumi-focus); outline-offset: -4px; }
+:root:not([data-tm]) .tm-pause, .tm-pause[hidden] { display: none; }
+/* Forced colours drop the background, so the control gets its own solid patch over the picture. */
+@media (forced-colors: active) { .tm-pause { background: ButtonFace; border: 1px solid ButtonText; color: ButtonText; } }
+
 @media (prefers-reduced-motion: reduce) {
   .mq-glide { transform: none !important; }
+}
+/* When the band is not gliding (reduced motion, no JavaScript, or the script never took over)
+   the verbs wrap, so none is cut off beyond the edge. */
+:root:not([data-tm]) .mq { height: auto; min-height: 56px; padding-block: 14px; cursor: auto; }
+:root:not([data-tm]) .mq-glide { width: auto; }
+:root:not([data-tm]) .mq-run { flex-wrap: wrap; white-space: normal; row-gap: 12px; }
+:root:not([data-tm]) .mq-run[aria-hidden] { display: none; } /* the loop's spare copies */
+
+/* Paper and full-page captures show every phrase, even if the script's print handler never ran. */
+@media print {
+  [data-tm] :is(.rv-line > span, .rv-w > span, .wipe, .rise) { transform: none !important; opacity: 1 !important; filter: none !important; clip-path: none !important; transition: none !important; }
+}
+
+/* High-contrast modes paint a backplate behind each word box, which covered the descenders of the line above. */
+@media (forced-colors: active) {
+  .rv-done .rv-w, .rv-done .rv-w > span { display: inline; padding: 0; margin: 0; overflow: visible; }
 }
