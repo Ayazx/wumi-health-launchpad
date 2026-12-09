@@ -6,6 +6,11 @@ const corsHeaders = {
   "Access-Control-Allow-Headers": "authorization, x-client-info, apikey, content-type",
 };
 
+// Visitor text goes into HTML email: escape it, and cap it so the form cannot carry a payload.
+const esc = (v: unknown, max = 200) =>
+  String(v ?? "").slice(0, max).replace(/[&<>"']/g, (c) => `&#${c.charCodeAt(0)};`);
+const EMAIL_RE = /^[^\s@<>"]{1,64}@[^\s@<>"]{1,190}\.[a-z]{2,}$/i;
+
 interface DemoRequestPayload {
   name: string;
   email: string;
@@ -40,7 +45,9 @@ serve(async (req: Request): Promise<Response> => {
     const payload: DemoRequestPayload = await req.json();
 
     // Validate required fields
-    if (!payload.name || !payload.email || !payload.org) {
+    if (!payload.name || !payload.email || !payload.org || !EMAIL_RE.test(String(payload.email))
+      || String(payload.name).length > 120 || String(payload.org).length > 160
+      || String(payload.notes ?? "").length > 2000 || String(payload.phone ?? "").length > 40) {
       return new Response(
         JSON.stringify({ error: "Missing required fields: name, email, org" }),
         { status: 400, headers: { ...corsHeaders, "Content-Type": "application/json" } }
@@ -91,26 +98,15 @@ serve(async (req: Request): Promise<Response> => {
             from: fromEmail,
             to: [payload.email],
             subject: "Thanks for your demo request!",
-            html: `
-              <h2>Hello ${payload.name}!</h2>
-              <p>Thank you for requesting a demo of Wumi Health.</p>
-              <p><strong>We'll get back to you within 24 hours.</strong></p>
-              <p>Here's what you submitted:</p>
-              <ul>
-                <li><strong>Company:</strong> ${payload.org}</li>
-                <li><strong>Email:</strong> ${payload.email}</li>
-                ${payload.notes ? `<li><strong>Notes:</strong> ${payload.notes}</li>` : ""}
-              </ul>
-              <p>No spam, just product love.</p>
-              <p>Best regards,<br>The Wumi Health Team</p>
-            `,
+            // Fixed text only: echoing visitor input to a typed-in address made this a relay.
+            text: "Hello,\n\nThank you for requesting a demo of Wumi Health. We'll get back to you within 24 hours.\n\nIf you did not make this request, you can ignore this email.\n\nThe Wumi Health Team",
           }),
         });
 
         if (!userEmailResponse.ok) {
           console.error("Failed to send user email:", await userEmailResponse.text());
         } else {
-          console.log("User receipt email sent to:", payload.email);
+          console.log("User receipt email sent");
         }
 
         // Send admin notification
@@ -125,15 +121,15 @@ serve(async (req: Request): Promise<Response> => {
             body: JSON.stringify({
               from: fromEmail,
               to: adminEmails,
-              subject: `New Demo Request from ${payload.org}`,
+              subject: `New Demo Request from ${String(payload.org).slice(0, 80).replace(/[\r\n]/g, " ")}`,
               html: `
                 <h2>New Demo Request</h2>
                 <ul>
-                  <li><strong>Name:</strong> ${payload.name}</li>
-                  <li><strong>Email:</strong> ${payload.email}</li>
-                  <li><strong>Company:</strong> ${payload.org}</li>
-                  ${payload.phone ? `<li><strong>Phone:</strong> ${payload.phone}</li>` : ""}
-                  ${payload.notes ? `<li><strong>Notes:</strong> ${payload.notes}</li>` : ""}
+                  <li><strong>Name:</strong> ${esc(payload.name, 120)}</li>
+                  <li><strong>Email:</strong> ${esc(payload.email, 254)}</li>
+                  <li><strong>Company:</strong> ${esc(payload.org, 160)}</li>
+                  ${payload.phone ? `<li><strong>Phone:</strong> ${esc(payload.phone, 40)}</li>` : ""}
+                  ${payload.notes ? `<li><strong>Notes:</strong> ${esc(payload.notes, 2000)}</li>` : ""}
                   <li><strong>User ID:</strong> ${userId || "Anonymous"}</li>
                   <li><strong>Request ID:</strong> ${demoRequest.id}</li>
                 </ul>
@@ -153,7 +149,7 @@ serve(async (req: Request): Promise<Response> => {
       }
     } else {
       console.log("⚠️ RESEND_API_KEY not set. Emails not sent (logged instead):");
-      console.log(`User receipt email would be sent to: ${payload.email}`);
+      console.log("User receipt email would be sent");
       if (adminNotifyEmails) {
         console.log(`Admin notification would be sent to: ${adminNotifyEmails}`);
       }
